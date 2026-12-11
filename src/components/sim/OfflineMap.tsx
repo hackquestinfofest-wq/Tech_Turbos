@@ -52,6 +52,24 @@ function roadLines(pack: Pack) {
 
 const cache = new WeakMap<Pack, ReturnType<typeof roadLines>>();
 
+/**
+ * A redraw, zoom step or mouse move can be queued just before a map is removed
+ * (React mounts, removes and mounts again in development). Leaflet then draws on
+ * a canvas that is gone and throws on clearRect. Skip drawing once it is gone.
+ */
+type CanvasDraw = Record<string, (this: { _ctx?: CanvasRenderingContext2D }, ...a: unknown[]) => unknown>;
+const proto = L.Canvas.prototype as unknown as CanvasDraw & { __guarded?: boolean };
+if (!proto.__guarded) {
+  for (const name of ["_redraw", "_clear", "_draw", "_update", "_updatePoly", "_updateCircle", "_fillStroke", "_onClick", "_onMouseMove", "_handleMouseHover"]) {
+    const original = proto[name];
+    if (typeof original !== "function") continue;
+    proto[name] = function (...a) {
+      return this._ctx ? original.apply(this, a) : undefined;
+    };
+  }
+  proto.__guarded = true;
+}
+
 export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes = [], pins = [], label, zoneLabel, className }: OfflineMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -74,8 +92,11 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
     overlay.current = L.layerGroup().addTo(m);
     map.current = m;
     return () => {
+      m.off();
+      m.stop();
       m.remove();
       map.current = null;
+      overlay.current = null;
     };
     // The map is created once; later prop changes are handled below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -104,7 +125,7 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
         .addTo(o);
       if (p.onClick) m.on("click", p.onClick);
     }
-  }, [zones, routes, pins, zoneLabel]);
+  }, [pack, zones, routes, pins, zoneLabel]);
 
   return <div ref={box} role="region" aria-label={label} className={className ?? "h-full w-full"} style={{ background: "#F4F8FC" }} />;
 }
