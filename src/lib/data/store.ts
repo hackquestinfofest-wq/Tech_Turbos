@@ -19,7 +19,7 @@ export interface AppState {
 
 const EMPTY: Snapshot = {
   villages: [], roads: [], facilities: [], reports: [], verifications: [], alerts: [],
-  routes: [], audit: [], volunteers: [], alertRules: [], notificationLog: [],
+  routes: [], audit: [], volunteers: [], alertRules: [], notificationLog: [], conflicts: [],
 };
 
 /** What the static HTML was rendered with; used for hydration so it always matches. */
@@ -80,7 +80,8 @@ export async function hydrate(opts: { demo: boolean }) {
   setState({
     ready: true,
     demo: opts.demo,
-    snapshot: snapshot ?? EMPTY,
+    // Fill in collections added in later versions of the app.
+    snapshot: { ...EMPTY, ...snapshot },
     outbox: await listOutbox(),
     refreshedAt: Date.now(),
   });

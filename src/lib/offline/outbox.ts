@@ -30,6 +30,8 @@ export interface OutboxEntry {
   audit?: AuditEntry;
   /** How the entry reached this phone */
   via?: "app" | "courier" | "nearby" | "hub";
+  /** Set when this entry was saved into a courier file, so a copy may arrive by another route */
+  exportedAt?: number;
 }
 
 export async function enqueue(entry: OutboxEntry) {

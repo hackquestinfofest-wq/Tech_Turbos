@@ -115,3 +115,23 @@ export interface AuditEntry {
   to?: string;
   at: number;
 }
+
+/**
+ * A change that reached the server after a newer verified check (SPEC.md ›
+ * OFFLINE AND SYNC: conflicts are kept, not discarded). It is stored for
+ * review and never applied over the newer check.
+ */
+export interface ConflictRecord {
+  id: string;
+  kind: "roadUpdate" | "verification";
+  roadId: string;
+  villageId: string;
+  /** What the late change said */
+  claimed: string;
+  clientTimestamp: number;
+  deviceId: string;
+  /** When the newer check on the server was made */
+  serverVerifiedAt: number;
+  detectedAt: number;
+  reporterUid: string | null;
+}

@@ -164,3 +164,37 @@ describe("user profiles", () => {
     await assertFails(setDoc(doc(who.resident(), "users/res-1"), { language: "hi", role: "super_admin" }));
   });
 });
+
+describe("late changes (conflict records)", () => {
+  const late = (uid: string, villageId = "shelwadi") => ({
+    kind: "verification", roadId: "r-shel", villageId, claimed: "open", clientTimestamp: 1_000,
+    deviceId: "dev-1", serverVerifiedAt: 5_000, detectedAt: 6_000, reporterUid: uid,
+  });
+
+  it("a volunteer keeps their own late check, which nobody can change or delete", async () => {
+    await assertSucceeds(setDoc(doc(who.volunteer(), "conflicts/c-1"), late("vol-1")));
+    await assertFails(updateDoc(doc(who.volunteer(), "conflicts/c-1"), { claimed: "blocked" }));
+    await assertFails(deleteDoc(doc(who.superAdmin(), "conflicts/c-1")));
+  });
+
+  it("cannot be written in someone else's name, for another village, or by residents", async () => {
+    await assertFails(setDoc(doc(who.volunteer(), "conflicts/c-2"), late("vol-2")));
+    await assertFails(setDoc(doc(who.volunteer(), "conflicts/c-3"), late("vol-1", "kasarde")));
+    await assertFails(setDoc(doc(who.resident(), "conflicts/c-4"), late("res-1")));
+  });
+
+  it("staff of the village can read them; residents cannot", async () => {
+    await seed(env, { "conflicts/c-9": late("vol-1") });
+    await assertSucceeds(getDoc(doc(who.villageAdmin(), "conflicts/c-9")));
+    await assertSucceeds(getDoc(doc(who.viewer(), "conflicts/c-9")));
+    await assertFails(getDoc(doc(who.resident(), "conflicts/c-9")));
+  });
+});
+
+describe("reports carried by a courier file", () => {
+  it("the first copy to arrive wins; a second copy cannot overwrite it", async () => {
+    const carried = { ...report("carrier-1"), reporterRole: "unverified", source: "courier" };
+    await assertSucceeds(setDoc(doc(who.resident("carrier-1"), "reports/rep-carried"), carried));
+    await assertFails(setDoc(doc(who.resident("res-1"), "reports/rep-carried"), report("res-1")));
+  });
+});

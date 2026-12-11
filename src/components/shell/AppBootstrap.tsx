@@ -3,7 +3,7 @@ import { useLocale } from "next-intl";
 import { useEffect } from "react";
 import { getFirebase } from "@/lib/firebase/client";
 import { isFirebaseConfigured } from "@/lib/firebase/config";
-import { hydrate } from "@/lib/data/store";
+import { getState, hydrate, updateSnapshot } from "@/lib/data/store";
 import { logError } from "@/lib/monitor";
 import { getSession } from "@/lib/session";
 import { startSync } from "@/lib/sync/engine";
@@ -40,7 +40,13 @@ export function AppBootstrap() {
           startSync(new FirestoreUplink(fb, () => getSession().uid));
           startLiveData();
         } else {
-          startSync(new DemoUplink());
+          startSync(
+            new DemoUplink(
+              400,
+              (roadId) => getState().snapshot.roads.find((r) => r.id === roadId)?.verifiedAt ?? null,
+              (record) => updateSnapshot((s) => ({ ...s, conflicts: [record, ...s.conflicts.filter((c) => c.id !== record.id)] })),
+            ),
+          );
         }
       } catch (error) {
         logError(error, { where: "bootstrap" });

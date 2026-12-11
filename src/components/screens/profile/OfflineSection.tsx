@@ -22,6 +22,7 @@ export function OfflineSection() {
   const [saved, setSaved] = useState(() => typeof window !== "undefined" && isMapSaved(villageId));
   const [error, setError] = useState<UserErrorKind | null>(null);
   const pending = outbox.filter((e) => e.syncStatus === "saved" || e.syncStatus === "queued").length;
+  const late = outbox.filter((e) => e.syncStatus === "conflict").length;
 
   async function download() {
     if (!village) return;
@@ -59,6 +60,11 @@ export function OfflineSection() {
           <p className="text-base text-ink-muted" data-testid="pending-count">
             {pending > 0 ? t("profile.pending", { count: pending }) : t("profile.allSent")}
           </p>
+          {late > 0 && (
+            <p className="text-base text-ink-muted" data-testid="late-count">
+              {t("profile.conflicts", { count: late })}
+            </p>
+          )}
         </div>
         {pending > 0 && (
           <Button variant="outline" onClick={() => void flush()}>

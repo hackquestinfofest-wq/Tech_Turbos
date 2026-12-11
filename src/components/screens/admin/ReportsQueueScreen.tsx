@@ -12,6 +12,7 @@ import { useNow } from "@/hooks/useRelativeTime";
 import { useRoadStatuses } from "@/hooks/useRoadStatuses";
 import { roadQueue } from "@/lib/admin";
 import { useAppState } from "@/lib/data/store";
+import { LateChanges } from "./LateChanges";
 import { ReportGroupCard } from "./ReportGroupCard";
 
 export function ReportsQueueScreen() {
@@ -58,6 +59,7 @@ function ReportsQueueBody() {
           render={(group) => <ReportGroupCard group={group} onDone={setMessage} />}
         />
       )}
+      <LateChanges villageIds={village === "all" ? scope.ids : [village]} />
     </>
   );
 }

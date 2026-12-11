@@ -12,7 +12,7 @@
   Next.js · TypeScript · Tailwind CSS · Firebase · Leaflet · Offline-first PWA · Capacitor
 </p>
 
-> **Status:** in active development. The resident app, offline reporting, volunteer verification, admin panel and AI assistant are built; the SMS and courier layers and the road-risk model are being built next. See [`PROGRESS.md`](PROGRESS.md).
+> **Status:** in active development. The resident app, offline reporting, volunteer verification, admin panel, AI assistant, SMS reporting and courier files are built; the road-risk model and alerts are being built next. See [`PROGRESS.md`](PROGRESS.md).
 
 ---
 

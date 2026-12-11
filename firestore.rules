@@ -101,6 +101,21 @@ service cloud.firestore {
     }
 
     // Audit log: append-only, readable by admins.
+    // Late changes (SPEC.md › OFFLINE AND SYNC: conflicts are kept, not
+    // discarded). Written by the person whose change arrived late; read by staff.
+    match /conflicts/{id} {
+      allow create: if (isVolunteer(request.resource.data.villageId)
+                        || isVillageAdmin(request.resource.data.villageId))
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.kind in ['roadUpdate', 'verification']
+        && request.resource.data.roadId is string
+        && request.resource.data.clientTimestamp is int
+        && request.resource.data.serverVerifiedAt is int
+        && request.resource.data.deviceId is string;
+      allow read: if isStaff(resource.data.villageId);
+      allow update, delete: if false;
+    }
+
     match /auditLog/{id} {
       allow create: if (isVillageAdmin(request.resource.data.villageId)
                         || isVolunteer(request.resource.data.villageId))

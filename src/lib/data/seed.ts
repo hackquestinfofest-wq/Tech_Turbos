@@ -5,6 +5,7 @@
 import type {
   AlternateRoute,
   AuditEntry,
+  ConflictRecord,
   Facility,
   Report,
   Road,
@@ -66,6 +67,8 @@ export interface Snapshot {
   volunteers: Volunteer[];
   alertRules: AlertRule[];
   notificationLog: NotificationLogEntry[];
+  /** Late changes kept for review (staff only) */
+  conflicts: ConflictRecord[];
 }
 
 const SHELWADI: [number, number] = [15.99, 73.7];
@@ -174,5 +177,10 @@ export function createSeed(now = Date.now()): Snapshot {
     { id: "rule-conflict", villageId: "shelwadi", kind: "conflict", minutes: 0, notify: ["volunteers"], escalateAfterMinutes: 45, escalateTo: ["Sarpanch"], enabled: true },
   ];
 
-  return { villages, roads, facilities, reports, verifications, alerts, routes, audit, volunteers, alertRules, notificationLog };
+  // A volunteer's check that reached the server after the admin's newer one.
+  const conflicts: ConflictRecord[] = [
+    { id: "ob-late-1", kind: "verification", roadId: "r-kasarde", villageId: "shelwadi", claimed: "blocked",
+      clientTimestamp: now - 3 * H, deviceId: "dev-sample-volunteer", serverVerifiedAt: now - 1 * H, detectedAt: now - 40 * M, reporterUid: "vol-asha" },
+  ];
+  return { villages, roads, facilities, reports, verifications, alerts, routes, audit, volunteers, alertRules, notificationLog, conflicts };
 }

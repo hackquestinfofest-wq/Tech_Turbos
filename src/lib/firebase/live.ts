@@ -9,7 +9,7 @@ import { getSession } from "../session";
 import { getFirebase } from "./client";
 
 const COLLECTIONS: (keyof Snapshot)[] = ["villages", "roads", "facilities", "alerts", "routes"];
-const STAFF_COLLECTIONS: (keyof Snapshot)[] = ["reports", "verifications", "audit", "volunteers", "alertRules", "notificationLog"];
+const STAFF_COLLECTIONS: (keyof Snapshot)[] = ["reports", "verifications", "audit", "volunteers", "alertRules", "notificationLog", "conflicts"];
 const NAMES: Partial<Record<keyof Snapshot, string>> = { audit: "auditLog" };
 
 export async function startLiveData() {

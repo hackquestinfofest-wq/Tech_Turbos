@@ -247,7 +247,7 @@
     "courierHint": "Save reports to a file and bring it to a place with signal.",
     "exportBundle": "Save reports to file",
     "importBundle": "Open reports file",
-    "imported": "{count, plural, one {# report added} other {# reports added}}",
+    "imported": "{count, plural, one {# report added.} other {# reports added.}}",
     "account": "Account",
     "role": "Using as",
     "roleResident": "Resident",
@@ -255,7 +255,12 @@
     "roleVillageAdmin": "Village admin",
     "roleSuperAdmin": "Super admin",
     "roleViewer": "Service provider",
-    "demoRoleHint": "Sample mode: choose a role to try each screen."
+    "demoRoleHint": "Sample mode: choose a role to try each screen.",
+    "exportCount": "{count, plural, one {Save # report to file} other {Save # reports to file}}",
+    "courierNothing": "No reports are waiting. Everything on this phone has been sent.",
+    "exported": "{count, plural, one {# report saved to a file.} other {# reports saved to a file.}} Bring it to a place with signal and open it in SaarthiLink.",
+    "importSkipped": "{count, plural, one {# was already on this phone or could not be used.} other {# were already on this phone or could not be used.}}",
+    "conflicts": "{count, plural, one {# change arrived after a newer check. It is kept for a volunteer to review.} other {# changes arrived after a newer check. They are kept for a volunteer to review.}}"
   },
   "auth": {
     "title": "Sign in",
@@ -440,7 +445,10 @@
       "role": "Role changed",
       "villages": "Villages changed",
       "alertRule": "Alert rule changed"
-    }
+    },
+    "lateTitle": "Changes that arrived late",
+    "lateHint": "These were made before the road's latest check, so they did not change it. They are kept for review.",
+    "lateItem": "said {claimed} {made}; newer check {checked}"
   },
   "examples": {
     "title": "Component examples",

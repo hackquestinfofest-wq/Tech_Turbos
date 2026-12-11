@@ -117,3 +117,28 @@
   3. Put the function's URL in `.env.local` as `NEXT_PUBLIC_ASSISTANT_URL` and rebuild.
 - Gemini model names change often: check `gemini-3.5-flash-lite` against the live models page before deploying, and set `GEMINI_MODEL` if needed.
 - Until it is deployed, the app shows the offline fallback (saved answers and nearest saved places).
+
+## Phase 5: Offline and backup layers ✅
+
+**Built**
+- **Offline queue** (layer 1): every write already had a client timestamp, device id and sync status (saved, queued, synced, conflict). New: **conflict records**. A volunteer check or status change that reaches the server after a newer check is kept in `conflicts`, never applied over the newer one. Profile tells the person their change is kept for review; admins see "Changes that arrived late" on the Reports screen. Works the same in sample mode.
+- **Courier file** (layer 5), in Profile › Share without internet:
+  - "Save N reports to file" writes waiting reports to a JSON file in the phone's Downloads. They stay waiting on that phone too.
+  - "Open reports file" adds another phone's reports to this phone's queue, with their original time and device id, and sends them with the next sync. Opening the same file twice adds nothing. Reports are stored and forwarded: an imported report can be saved to a file again.
+  - Files are checked strictly; carried reports count as unverified (DECISIONS #35–37).
+- **SMS** (layer 4): `BLOCK <ROAD>` / `OPEN <ROAD>` parser (`src/lib/sms/parse.ts`) using the road SMS codes set in Roads and services, and a `smsWebhook` Cloud Function that saves the report and replies by SMS.
+- **Phone-to-phone** (layer 2) and **village hub** (layer 3): interfaces with stubs and TODO notes in `src/lib/sync/layers.ts`.
+
+**Tested**
+- Vitest: 132 tests, all passing. New:
+  - SMS: "BLOCK <ROAD>", "OPEN <ROAD>", case and spacing, missing road, other texts, road matching, webhook replies under 160 characters, volunteer trust, gateway field names.
+  - Courier: file contents, strict import checks, trust downgrade, import once only, export keeps reports waiting.
+  - Conflicts: what counts as late, the record kept, sample-mode uplink.
+  - Layer stubs and the fallback uplink.
+- Firestore rules against the emulator: 29 tests. New: conflict records can be created only in your own name and village, nobody can change or delete them, only staff read them; a report carried by file cannot be overwritten by a second copy.
+- Playwright: 65 passed, 40 skipped (phone-only tests on other sizes). New `courier` test on a 390px phone: report offline → save to file → open on a second phone → added once → a bad file gets a plain message; admins see late changes. Phone tests repeated 3 times with no failures.
+
+**Left**
+- SMS needs a gateway account, DLT registration and `firebase functions:secrets:set SMS_WEBHOOK_SECRET` before it can be used.
+- Phone-to-phone (Nearby Connections plugin) and the village hub are stubs.
+- Conflict records can be read by admins but not yet marked "reviewed".

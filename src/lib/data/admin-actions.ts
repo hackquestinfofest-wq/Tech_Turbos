@@ -106,11 +106,7 @@ export async function setFacilityApproval(facilityId: string, approved: boolean)
 }
 
 /** Normalises an Indian mobile number to +91XXXXXXXXXX, or null if it is not one. */
-export function normalisePhone(input: string): string | null {
-  const digits = input.replace(/\D/g, "");
-  const local = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-  return /^[6-9]\d{9}$/.test(local) ? `+91${local}` : null;
-}
+export { normalisePhone } from "../phone";
 
 export async function inviteVolunteer(name: string, phone: string, villageId: string) {
   const volunteer: Volunteer = {

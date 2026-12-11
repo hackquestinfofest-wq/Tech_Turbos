@@ -56,6 +56,8 @@ export function audit(action: string, target: string, villageId: string, from?: 
 }
 
 export interface WriteOptions {
+  /** Keep an outbox id from another phone (courier import), so it is never added twice */
+  id?: string;
   kind: OutboxKind;
   recordId: string;
   payload: Record<string, unknown>;
@@ -74,7 +76,7 @@ export async function write(opts: WriteOptions): Promise<OutboxEntry> {
     return withStatusAlerts(s, next, now);
   });
   const entry: OutboxEntry = {
-    id: newId("ob"),
+    id: opts.id ?? newId("ob"),
     kind: opts.kind,
     recordId: opts.recordId,
     payload: opts.payload,
