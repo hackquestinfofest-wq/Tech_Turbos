@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { useAppState } from "@/lib/data/store";
 import { kmToRoad } from "@/lib/geo";
 import { useHere } from "@/lib/location";
+import { ReplyAlert } from "./ReplyAlert";
 import { SosCard } from "./SosCard";
 import { useSession } from "@/lib/session";
 import type { Road } from "@/lib/types";
@@ -54,6 +55,7 @@ export function HomeScreen() {
     <>
       <h1 className="sr-only">{t("home.title")}</h1>
       <NetworkBanner />
+      <ReplyAlert />
       <SosCard />
 
       <section aria-labelledby="village-title" className="card relative flex flex-col gap-5 overflow-hidden bg-grad-soft p-5 md:p-8">

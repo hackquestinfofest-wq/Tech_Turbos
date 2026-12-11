@@ -640,6 +640,7 @@
     "queueBattery": "battery {b}",
     "queueSent": "sent {time} ({ago})",
     "queueReplied": "Roads sent",
-    "sendFailed": "Could not send. Check that the hub is on and try again."
+    "sendFailed": "Could not send. Check that the hub is on and try again.",
+    "replyOpen": "Tap to see the roads to a safe place."
   }
 }

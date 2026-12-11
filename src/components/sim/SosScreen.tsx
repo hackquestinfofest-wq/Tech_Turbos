@@ -81,6 +81,10 @@ export function SosScreen() {
     <div className="flex flex-col gap-4">
       <h1 className="font-display text-3xl font-bold text-ink">{t("sosTitle")}</h1>
       <DataAge pack={pack} now={now} />
+      {/* The answer comes first: once the control room replies, its roads are the top of the screen. */}
+      {sent && reply && pack.status === "ready" && <ControlReply reply={reply} packet={sent.packet} pack={pack.pack} blocked={pack.blocked} now={now} />}
+      {sent && <SosStatus sent={sent} now={now} />}
+      {sent?.channel && !reply && <p className="rounded-2xl bg-active p-3 text-base text-deep" data-testid="waiting-reply">{t("waitingReply")}</p>}
       <p className="text-base text-ink">{t("sosIntro")}</p>
 
       <HoldButton onFire={() => void send()} label={t("holdLabel")} holdingLabel={(s) => t("holding", { s })} />
@@ -114,9 +118,6 @@ export function SosScreen() {
         <Switch checked={injured} onCheckedChange={setInjured} />
       </label>
 
-      {sent && <SosStatus sent={sent} now={now} />}
-      {sent && reply && pack.status === "ready" && <ControlReply reply={reply} packet={sent.packet} pack={pack.pack} blocked={pack.blocked} now={now} />}
-      {sent?.channel && !reply && <p className="rounded-2xl bg-active p-3 text-base text-deep" data-testid="waiting-reply">{t("waitingReply")}</p>}
 
       <section className="rounded-3xl border border-line p-4 text-base">
         <h2 className="text-lg font-semibold text-ink">{t("beaconTitle")}</h2>
