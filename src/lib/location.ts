@@ -19,10 +19,10 @@ const emit = () => listeners.forEach((l) => l());
 
 function adopt(at: LatLng) {
   const v = nearestVillage(getState().snapshot.villages, at);
-  // "My village" follows the GPS; the villages a staff role looks after stay as they are.
+  // "My village" follows the GPS and comes first; the other villages a staff role looks after stay.
   if (!v) return;
   const { villages } = getSession();
-  setSession({ villageId: v.id, villages: villages.includes(v.id) ? villages : [...villages, v.id] });
+  setSession({ villageId: v.id, villages: [v.id, ...villages.filter((id) => id !== v.id)] });
 }
 
 /** Asks the device for its position once, then picks the nearest village. */

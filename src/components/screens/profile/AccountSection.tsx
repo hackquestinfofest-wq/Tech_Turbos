@@ -23,7 +23,7 @@ export function AccountSection() {
   const tn = useTranslations("nav");
   const ta = useTranslations("auth");
   const demo = useAppState((s) => s.demo);
-  const { role } = useSession();
+  const { role, villageId } = useSession();
 
   return (
     <section aria-labelledby="account" className="flex flex-col gap-3 card p-5">
@@ -31,7 +31,7 @@ export function AccountSection() {
       {demo ? (
         <div className="flex flex-col gap-2">
           <label htmlFor="role" className="text-base font-medium text-ink">{t("role")}</label>
-          <Select value={role} onValueChange={(r) => setSession({ role: r as Role, uid: r === "resident" ? null : `demo-${r}`, villages: ["shelwadi", "kasarde"] })}>
+          <Select value={role} onValueChange={(r) => setSession({ role: r as Role, uid: r === "resident" ? null : `demo-${r}`, villages: staffVillages(villageId) })}>
             <SelectTrigger id="role" className="w-full rounded-full sm:max-w-sm">
               <SelectValue />
             </SelectTrigger>
@@ -64,4 +64,9 @@ export function AccountSection() {
       )}
     </section>
   );
+}
+
+/** A staff role looks after the village GPS found first, plus the two sample villages that hold demo data. */
+function staffVillages(gpsVillage: string) {
+  return [gpsVillage, ...["shelwadi", "kasarde"].filter((v) => v !== gpsVillage)];
 }
