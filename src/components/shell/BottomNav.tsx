@@ -22,6 +22,7 @@ export function BottomNav() {
   const staff = STAFF_ROLES.includes(role);
 
   const destination = (item: NavItem) => {
+    const label = item.href === "/assistant" ? "assistantShort" : item.label;
     const active = isActive(pathname, item.href);
     return (
       <Link
@@ -32,7 +33,7 @@ export function BottomNav() {
         <span className={cn("flex h-8 w-14 items-center justify-center rounded-full transition-colors", active ? "bg-secondary-container" : "group-hover:bg-state-hover")}>
           <item.icon aria-hidden className={cn("size-6", active ? "text-brand-dark" : "text-ink-muted")} strokeWidth={active ? 2.4 : 2} />
         </span>
-        <span className={cn("max-w-full truncate text-base leading-tight", active ? "font-bold text-ink" : "text-ink-muted")}>{t(item.label)}</span>
+        <span className={cn("max-w-full truncate text-base leading-tight", active ? "font-bold text-ink" : "text-ink-muted")}>{t(label)}</span>
       </Link>
     );
   };

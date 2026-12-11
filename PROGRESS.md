@@ -17,3 +17,17 @@
 
 **Left**
 - Firestore emulator needs Java 21+ (machine has 1.8).
+
+## Phase 1: Design system and layout ✅
+
+**Built**
+- Responsive shell (`src/components/shell`): Gmail-style Material 3. Navigation drawer with a "Compose"-style Report button from 768px; M3 navigation bar with a centre FAB under 768px; More sheet for staff; pill top bar with village name, network status and profile avatar; skip link; 1200px max content width.
+- Shared components (`src/components/common`): StatusPill, RoadCard (card and list-row variants), BottomSheet, EmptyState, ErrorMessage (takes a message kind, never an Error), NetworkBanner + NetworkPill, SyncBadge, ConfirmDialog, ShowMoreList (5 then "Show more"), PageHeader.
+- Examples page at `/[locale]/examples/` showing every component in each state.
+
+**Tested**
+- Vitest: a test file for every shared component plus role-based navigation (52 tests in total, all passing).
+- In the browser at 360, 390, 768 and 1440px: no horizontal scroll and no overflowing or cut-off navigation labels in en, hi, mr or kok at 360px.
+
+**Left**
+- The 1024px breakpoint is covered by the Playwright viewport matrix in Phase 2/7.
