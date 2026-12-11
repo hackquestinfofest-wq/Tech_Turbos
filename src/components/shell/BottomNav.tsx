@@ -40,8 +40,8 @@ export function BottomNav() {
   };
 
   return (
-    <nav aria-label={t("main")} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
-      <ul className="grid grid-cols-5 items-end px-1 py-1">
+    <nav aria-label={t("main")} className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+      <ul className="grid grid-cols-5 items-end rounded-[28px] border border-line bg-background/90 px-1 py-1 shadow-[0_12px_40px_-12px_rgb(10_91_196_/_0.35)] backdrop-blur-xl">
         <li>{destination(byHref("/"))}</li>
         <li>{destination(byHref("/assistant"))}</li>
         <li className="flex justify-center">

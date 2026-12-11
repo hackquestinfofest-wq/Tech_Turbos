@@ -44,7 +44,7 @@ function GoTo({ at }: { at: LatLng }) {
 
 export default function RoadMap({ center, roads, statusOf, alternates = [], onSelectRoad, label, zoom = 14, interactive = true, you, youLabel }: RoadMapProps) {
   return (
-    <div role="region" aria-label={label} className="h-full w-full overflow-hidden rounded-3xl">
+    <div role="region" aria-label={label} className="road-map h-full w-full overflow-hidden rounded-3xl">
       <MapContainer
         center={center}
         zoom={zoom}
@@ -56,6 +56,7 @@ export default function RoadMap({ center, roads, statusOf, alternates = [], onSe
       >
         <TileLayer url={TILE_URL} attribution="&copy; OpenStreetMap" maxZoom={18} />
         {you && <GoTo at={you} />}
+        {you && <CircleMarker center={you} radius={22} interactive={false} pathOptions={{ stroke: false, fillColor: tokens.simPrimary, fillOpacity: 0.18 }} />}
         {you && (
           <CircleMarker center={you} radius={9} pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: tokens.simPrimary, fillOpacity: 1 }}>
             {youLabel && <Tooltip permanent direction="top" offset={[0, -10]}>{youLabel}</Tooltip>}
@@ -63,6 +64,14 @@ export default function RoadMap({ center, roads, statusOf, alternates = [], onSe
         )}
         {alternates.map((line, i) => (
           <Polyline key={`alt-${i}`} positions={line} pathOptions={{ color: tokens.periwinkle, weight: 7, opacity: 0.85 }} />
+        ))}
+        {roads.map((road) => (
+          <Polyline
+            key={`case-${road.id}`}
+            positions={road.geometry}
+            interactive={false}
+            pathOptions={{ color: "#FFFFFF", weight: statusOf(road.id) === "blocked" ? 11 : 9, opacity: 0.95, lineCap: "round" }}
+          />
         ))}
         {roads.map((road) => {
           const status = statusOf(road.id);

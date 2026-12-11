@@ -46,7 +46,7 @@ next-env.d.ts
 *-debug.log
 firebase-export-*/
 # capacitor
-android/
+# android/ is tracked: MainActivity holds the page-routing fix (DECISIONS #64)
 ios/
 # tests
 /test-results/

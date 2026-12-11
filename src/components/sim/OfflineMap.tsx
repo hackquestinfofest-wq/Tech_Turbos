@@ -27,12 +27,15 @@ export interface OfflineMapProps {
 }
 
 // Leaflet draws on a canvas, where CSS variables do not work.
-const ROAD = ["#5C6BC0", "#7986CB", "#90A4AE", "#B0BEC5", "#CFD8DC", "#D7DCE0"];
-const WIDTH = [3, 2.5, 2, 1.6, 1.1, 1];
+// A modern street-map look: light land, white roads with a soft outline, main roads warm yellow.
+const LAND = "#EEF2F7";
+const ROAD = ["#FFCF6B", "#FFE49A", "#FFFFFF", "#FFFFFF", "#FFFFFF"];
+const CASE = ["#E3A945", "#E6C46A", "#C9D2DE", "#D3DAE4", "#DCE2EA"];
+const WIDTH = [5, 4, 3.2, 2.6, 1.8];
 const DANGER = "#C62828";
 const NO_SIGNAL = "#6B6B7B";
-const ROUTE = "#1565C0";
-const PIN = { me: "#1565C0", sos: "#C62828", place: "#2E7D32" };
+const ROUTE = "#1A73E8";
+const PIN = { me: "#1A73E8", sos: "#C62828", place: "#2E7D32" };
 
 /** Road lines grouped by class (major roads) and by 0.1° cell (minor roads), built once per pack. */
 function roadLines(pack: Pack) {
@@ -85,9 +88,22 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
     m.setView(center, zoom);
     let lines = cache.get(pack);
     if (!lines) cache.set(pack, (lines = roadLines(pack)));
-    const style = (cls: number): L.PolylineOptions => ({ renderer, color: ROAD[cls], weight: WIDTH[cls], interactive: false, smoothFactor: 1.5 });
-    for (let cls = 3; cls >= 0; cls--) L.polyline(lines.major[cls], style(cls)).addTo(m);
-    const minor = L.layerGroup(lines.minor.map((l) => L.polyline(l, style(4))));
+    const style = (cls: number, casing: boolean): L.PolylineOptions => ({
+      renderer,
+      color: casing ? CASE[cls] : ROAD[cls],
+      weight: casing ? WIDTH[cls] + 2 : WIDTH[cls],
+      lineCap: "round",
+      lineJoin: "round",
+      interactive: false,
+      smoothFactor: 1.5,
+    });
+    const minor = L.layerGroup([
+      ...lines.minor.map((l) => L.polyline(l, style(4, true))),
+      ...lines.minor.map((l) => L.polyline(l, style(4, false))),
+    ]);
+    // Outlines of every major class first, then fills, so crossings join cleanly.
+    for (let cls = 3; cls >= 0; cls--) L.polyline(lines.major[cls], style(cls, true)).addTo(m);
+    for (let cls = 3; cls >= 0; cls--) L.polyline(lines.major[cls], style(cls, false)).addTo(m);
     const sync = () => (m.getZoom() >= 13 ? minor.addTo(m) : minor.remove());
     m.on("zoomend", sync);
     sync();
@@ -143,16 +159,21 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
         .bindTooltip(zoneLabel?.(z) ?? z.place)
         .addTo(o);
     }
-    for (const r of routes) L.polyline(r.points, { color: ROUTE, weight: r.main ? 6 : 4, opacity: r.main ? 0.95 : 0.45 }).addTo(o);
+    for (const r of [...routes].sort((a, b) => Number(a.main) - Number(b.main))) {
+      const w = r.main ? 7 : 5;
+      L.polyline(r.points, { color: "#FFFFFF", weight: w + 4, opacity: r.main ? 1 : 0.7, lineCap: "round", lineJoin: "round" }).addTo(o);
+      L.polyline(r.points, { color: r.main ? ROUTE : "#8AB4F8", weight: w, opacity: 1, lineCap: "round", lineJoin: "round" }).addTo(o);
+    }
     for (const p of pins) {
-      const m = L.circleMarker(p.at, { radius: p.selected ? 11 : 8, color: "#FFFFFF", weight: 3, fillColor: PIN[p.kind], fillOpacity: 1 })
+      if (p.kind === "me") L.circleMarker(p.at, { radius: 22, stroke: false, fillColor: PIN.me, fillOpacity: 0.18, interactive: false }).addTo(o);
+      const m = L.circleMarker(p.at, { radius: p.selected ? 12 : 9, color: "#FFFFFF", weight: 3, fillColor: PIN[p.kind], fillOpacity: 1 })
         .bindTooltip(p.label)
         .addTo(o);
       if (p.onClick) m.on("click", p.onClick);
     }
   }, [pack, zones, routes, pins, zoneLabel]);
 
-  return <div ref={box} role="region" aria-label={label} className={className ?? "h-full w-full"} style={{ background: "#F4F8FC" }} />;
+  return <div ref={box} role="region" aria-label={label} className={className ?? "h-full w-full"} style={{ background: LAND }} />;
 }
 
 export type { SafePlace };

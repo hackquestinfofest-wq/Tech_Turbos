@@ -1,5 +1,6 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
+import { registerServiceWorker } from "@/lib/sw";
 import { useEffect } from "react";
 import { MapPinned, Phone, Siren, TriangleAlert } from "@/components/icons";
 import { AppLogo } from "@/components/shell/AppLogo";
@@ -31,7 +32,7 @@ export function SimShell({ children }: { children: React.ReactNode }) {
   const setLarge = (v: boolean) => setLargeRaw(v ? "1" : "0");
   // Install the service worker so every screen and the map pack work in airplane mode.
   useEffect(() => {
-    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    registerServiceWorker();
   }, []);
   useEffect(() => {
     document.documentElement.style.fontSize = large ? "118.75%" : "";
@@ -41,16 +42,19 @@ export function SimShell({ children }: { children: React.ReactNode }) {
   }, [large]);
 
   return (
-    <div className="sim flex min-h-dvh flex-col bg-background text-body">
-      <header className="sticky top-0 z-30 flex items-center gap-1.5 border-b border-line bg-background/95 px-3 py-2 backdrop-blur">
-        <AppLogo className="hidden size-9 min-[420px]:block" />
-        <span className="truncate rounded-full bg-active px-3 py-1 text-base font-semibold text-deep">{control ? t("controlBadge") : t("simBadge")}</span>
+    <div className="sim flex min-h-dvh flex-col text-body">
+      <header className="sticky top-0 z-30 bg-grad-brand pt-[env(safe-area-inset-top)] text-background shadow-glow">
+        <div className={cn("mx-auto flex items-center gap-1.5 px-3 py-2.5", control ? "max-w-[1400px]" : "max-w-[640px]")}>
+        <span className="hidden size-10 items-center justify-center rounded-2xl bg-background/95 shadow-sm min-[420px]:flex">
+          <AppLogo className="size-8" />
+        </span>
+        <span className="truncate rounded-full border border-background/30 bg-background/15 px-3 py-1 text-base font-semibold backdrop-blur">{control ? t("controlBadge") : t("simBadge")}</span>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             aria-pressed={large}
             onClick={() => setLarge(!large)}
-            className="min-h-12 min-w-12 rounded-full border border-line px-3 text-base font-semibold text-deep"
+            className={cn("min-h-12 min-w-12 rounded-full border border-background/30 px-3 text-base font-semibold transition-colors", large ? "bg-background text-deep" : "bg-background/15")}
           >
             <span aria-hidden>Aa</span>
             <span className="sr-only">{t("largeText")}</span>
@@ -60,33 +64,39 @@ export function SimShell({ children }: { children: React.ReactNode }) {
             id="sim-lang"
             value={locale}
             onChange={(e) => router.replace(pathname, { locale: e.target.value })}
-            className="min-h-12 rounded-full border border-line bg-background px-2 text-base"
+            className="min-h-12 rounded-full border border-background/30 bg-background/15 px-2 text-base font-semibold text-background [&>option]:text-ink"
           >
             {routing.locales.map((l) => (
               <option key={l} value={l}>{LANG[l] ?? l}</option>
             ))}
           </select>
-          <a href="tel:112" className="flex min-h-12 items-center gap-1 rounded-full bg-status-blocked px-3 text-base font-bold text-background">
+          <a href="tel:112" className="flex min-h-12 items-center gap-1 rounded-full bg-status-blocked px-3 text-base font-bold text-background shadow-md ring-2 ring-background/70">
             <Phone aria-hidden className="size-5" />
             112
           </a>
+        </div>
         </div>
       </header>
       <main id="main" tabIndex={-1} className={cn("mx-auto flex w-full flex-1 flex-col gap-4 px-3 pt-3 outline-none", control ? "max-w-[1400px] pb-6" : "max-w-[640px] pb-28")}>
         {children}
       </main>
       {!control && (
-        <nav aria-label={t("nav")} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-background pb-[env(safe-area-inset-bottom)]">
-          <ul className="mx-auto grid max-w-[640px] grid-cols-3">
+        <nav aria-label={t("nav")} className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <ul className="mx-auto grid max-w-[640px] grid-cols-3 gap-1 rounded-[28px] border border-line bg-background/90 p-1.5 shadow-[0_12px_40px_-12px_rgb(13_71_161_/_0.35)] backdrop-blur-xl">
             {TABS.map(({ href, key, icon: Icon }) => {
               const active = pathname.startsWith(href);
               return (
                 <li key={href}>
-                  <Link href={href} aria-current={active ? "page" : undefined} className="flex min-h-16 flex-col items-center justify-center gap-1">
-                    <span className={cn("flex h-8 w-14 items-center justify-center rounded-full", active ? "bg-active text-brand" : "text-ink-muted")}>
-                      <Icon aria-hidden filled={active} className="size-6" />
-                    </span>
-                    <span className={cn("text-base leading-tight", active ? "font-semibold text-brand" : "text-ink-muted")}>{t(key)}</span>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[22px] transition-all",
+                      active ? "bg-grad-brand text-background shadow-glow" : "text-ink-muted hover:bg-state-hover",
+                    )}
+                  >
+                    <Icon aria-hidden filled={active} className="size-6" />
+                    <span className={cn("max-w-full px-1 text-center text-base leading-tight", active && "font-semibold")}>{t(key)}</span>
                   </Link>
                 </li>
               );

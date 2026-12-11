@@ -177,3 +177,8 @@
 - All Goa villages load from the map pack; the phone's GPS picks the nearest one. No village picker, no "Add village" (#60).
 - Red SOS button in the top bar on every resident screen, and an SOS card at the top of Home.
 - Checks: tsc, eslint, vitest 159/159, Playwright 76 passed (54 skipped by screen size).
+
+## Android app and modern look (2026-12-12)
+- Debug APK built with Capacitor; white screen on launch fixed (page routing in `MainActivity`, no service worker in the app). `android/` now tracked.
+- New look for the simulation shell, tab bars, cards and both maps (DECISIONS #64–65).
+- Checks: tsc, eslint, vitest 159/159, `npm run build`, Gradle `assembleDebug`.

@@ -1,5 +1,6 @@
 "use client";
 import { useLocale } from "next-intl";
+import { registerServiceWorker } from "@/lib/sw";
 import { useEffect } from "react";
 import { getFirebase } from "@/lib/firebase/client";
 import { isFirebaseConfigured } from "@/lib/firebase/config";
@@ -62,9 +63,7 @@ export function AppBootstrap() {
       }
     })();
 
-    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch((error) => logError(error, { where: "sw" }));
-    }
+    registerServiceWorker((error) => logError(error, { where: "sw" }));
   }, []);
 
   return null;
