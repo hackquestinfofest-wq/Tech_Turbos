@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { HubAddress } from "./HubAddress";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LocateFixed } from "@/components/icons";
 import { Switch } from "@/components/ui/switch";
@@ -138,6 +139,7 @@ export function SosScreen() {
         <Switch checked={practice} onCheckedChange={setPractice} />
       </label>
       <p className="text-base text-ink-muted">{t("noPromise")}</p>
+      {hub && hub.kind !== "server" && <HubAddress hub={hub} />}
     </div>
   );
 }

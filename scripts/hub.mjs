@@ -5,6 +5,7 @@
 import { createServer } from "node:http";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { networkInterfaces } from "node:os";
 
 const root = join(process.cwd(), "out");
 const dataDir = join(process.cwd(), "hub-data");
@@ -96,4 +97,9 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end();
   }
-}).listen(port, "0.0.0.0", () => console.log(`Village hub (simulation) on http://localhost:${port}/en/control/`));
+}).listen(port, "0.0.0.0", () => {
+  console.log(`Village hub (simulation) on http://localhost:${port}/en/control/`);
+  // The address to type into the Android app ("Village hub address"), one per network card.
+  for (const list of Object.values(networkInterfaces()))
+    for (const a of list ?? []) if (a.family === "IPv4" && !a.internal) console.log(`  On the phone, hub address: ${a.address}:${port}`);
+});

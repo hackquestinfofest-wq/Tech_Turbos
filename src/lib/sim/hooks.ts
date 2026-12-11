@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { findHub, type Hub } from "./hub";
+import { HUB_CHANGED, findHub, type Hub } from "./hub";
 import { loadPack, type LatLng, type Pack } from "./pack";
 import { SAMPLE_ZONES, blockedEdges } from "./zones";
 
@@ -102,7 +102,10 @@ export function usePosition(practice: boolean): { fix: Fix | null; denied: boole
 export function useHub(): Hub | null {
   const [hub, setHub] = useState<Hub | null>(null);
   useEffect(() => {
-    void findHub().then(setHub);
+    const look = () => void findHub().then(setHub);
+    look();
+    window.addEventListener(HUB_CHANGED, look);
+    return () => window.removeEventListener(HUB_CHANGED, look);
   }, []);
   return hub;
 }

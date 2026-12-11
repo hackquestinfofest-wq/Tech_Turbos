@@ -2,7 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { registerServiceWorker } from "@/lib/sw";
 import { useEffect } from "react";
-import { MapPinned, Phone, Siren, TriangleAlert } from "@/components/icons";
+import { ChevronLeft, MapPinned, Phone, Siren, TriangleAlert } from "@/components/icons";
 import { AppLogo } from "@/components/shell/AppLogo";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -23,6 +23,7 @@ const LANG: Record<string, string> = { en: "EN", hi: "हिं", mr: "मरा
 /** Three-tab shell for the simulation: SOS, Safe places, Danger zones. 112 is always on screen. */
 export function SimShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("sim");
+  const tNav = useTranslations("nav");
   const pathname = usePathname();
   const router = useRouter();
   const locale = useLocale();
@@ -45,10 +46,15 @@ export function SimShell({ children }: { children: React.ReactNode }) {
     <div className="sim flex min-h-dvh flex-col text-body">
       <header className="sticky top-0 z-30 bg-grad-brand pt-[env(safe-area-inset-top)] text-background shadow-glow">
         <div className={cn("mx-auto flex items-center gap-1.5 px-3 py-2.5", control ? "max-w-[1400px]" : "max-w-[640px]")}>
-        <span className="hidden size-10 items-center justify-center rounded-2xl bg-background/95 shadow-sm min-[420px]:flex">
-          <AppLogo className="size-8" />
-        </span>
-        <span className="truncate rounded-full border border-background/30 bg-background/15 px-3 py-1 text-base font-semibold backdrop-blur">{control ? t("controlBadge") : t("simBadge")}</span>
+        <Link
+          href="/"
+          className="flex min-h-12 shrink-0 items-center gap-1 rounded-full border border-background/30 bg-background/15 pr-3 pl-2 text-base font-semibold"
+        >
+          <ChevronLeft aria-hidden className="size-5" />
+          <AppLogo className="hidden size-7 rounded-full bg-background min-[420px]:block" />
+          {tNav("home")}
+        </Link>
+        <span className="hidden truncate rounded-full border border-background/30 bg-background/15 px-3 py-1 text-base font-semibold backdrop-blur min-[440px]:inline">{control ? t("controlBadge") : t("simBadge")}</span>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <button
             type="button"

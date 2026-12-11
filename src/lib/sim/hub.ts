@@ -82,11 +82,39 @@ export const serverHub: Hub = serverHubAt("");
  * development (npm run dev) also the hub on port 8080 of the same computer, so a
  * phone tab and a control-room tab share one hub whichever port they were opened on.
  */
+const HUB_KEY = "sl-hub-url";
+export const HUB_CHANGED = "sl-hub-changed";
+
+/** "192.168.0.10:8080" -> "http://192.168.0.10:8080"; empty clears it. */
+export function normalizeHubAddress(raw: string): string {
+  const s = raw.trim().replace(/\/+$/, "");
+  if (!s) return "";
+  return /^https?:\/\//i.test(s) ? s : `http://${s}`;
+}
+
+/** A hub address typed in by hand (the Android app cannot find the laptop hub by itself). */
+export function getHubAddress(): string {
+  try {
+    return localStorage.getItem(HUB_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function setHubAddress(raw: string): void {
+  const v = normalizeHubAddress(raw);
+  if (v) localStorage.setItem(HUB_KEY, v);
+  else localStorage.removeItem(HUB_KEY);
+  window.dispatchEvent(new Event(HUB_CHANGED));
+}
+
 function hubBases(): string[] {
   const bases = [""];
+  const typed = getHubAddress();
   const set = process.env.NEXT_PUBLIC_HUB_URL;
   if (set) bases.unshift(set.replace(/\/$/, ""));
   else if (process.env.NODE_ENV !== "production" && location.port !== "8080") bases.push(`${location.protocol}//${location.hostname}:8080`);
+  if (typed) bases.unshift(typed);
   return bases;
 }
 

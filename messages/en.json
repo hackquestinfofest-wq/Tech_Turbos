@@ -665,6 +665,11 @@
     "allowLocation": "If your browser asks, allow location. No GPS here? Use the practice position in Valpoi.",
     "usePractice": "Use practice position",
     "fromHereTitle": "Roads from where you are",
-    "fromHereBody": "Worked out on this phone from your GPS position, on its own Goa map, to the nearest safe places. Danger zones are avoided."
+    "fromHereBody": "Worked out on this phone from your GPS position, on its own Goa map, to the nearest safe places. Danger zones are avoided.",
+    "hubAddress": "Village hub address",
+    "hubAddressHelp": "On the laptop running the hub, it is shown when the hub starts, for example 192.168.0.109:8080. The phone and laptop must be on the same Wi-Fi.",
+    "hubConnect": "Connect",
+    "hubConnected": "Connected to the hub.",
+    "hubNotReached": "Could not reach the hub at that address. Check the address and the Wi-Fi."
   }
 }

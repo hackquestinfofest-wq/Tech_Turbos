@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { HubAddress } from "./HubAddress";
 import { useEffect, useMemo, useState } from "react";
 import { Send } from "@/components/icons";
 import { useHub, useNow, usePack } from "@/lib/sim/hooks";
@@ -91,6 +92,7 @@ export function ControlScreen() {
     <div className="flex flex-col gap-4">
       <h1 className="font-display text-3xl font-bold text-ink">{t("controlTitle")}</h1>
       <p className="text-base">{hub?.kind === "server" ? t("hubServer") : t("hubLocal")}</p>
+      {hub?.kind !== "server" && <HubAddress hub={hub} />}
       {error && <p role="alert" className="rounded-2xl bg-status-unverified/15 p-3 text-base font-semibold text-ink">{t("hubLost")}</p>}
       <div className="grid gap-4 lg:grid-cols-[minmax(320px,420px)_1fr]">
         <SosQueue items={items} selected={selected} onSelect={setSelected} now={now} />

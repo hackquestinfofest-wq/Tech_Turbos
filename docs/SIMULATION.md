@@ -76,3 +76,9 @@ The control room's reply is also one short line, `SLR|AB12CD|512,88,140|20260714
 ## Using the dev server
 
 With `npm run dev` (port 3000) running next to `npm run hub` (port 8080), every page uses the hub on port 8080, so the phone and the control room can be in different browsers. Without the hub, each browser keeps its own queue and only tabs in the same browser see each other.
+
+## Using the Android app with the laptop hub
+1. On the laptop: `npm run hub`. It prints `On the phone, hub address: 192.168.x.x:8080`.
+2. Phone and laptop on the same Wi-Fi. If Windows asks whether Node.js may use the network, allow it on private networks.
+3. In the app, open SOS (or Control room), scroll to "Village hub address", type that address and tap Connect.
+4. Open the control room on the laptop at `http://localhost:8080/en/control/`. SOS calls from the phone appear there.
