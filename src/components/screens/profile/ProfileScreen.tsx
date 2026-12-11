@@ -32,6 +32,7 @@ function ProfileBody() {
   return (
     <>
       <PageHeader title={t("profile.title")} />
+      <AccountSection />
       <section className="grid gap-5 card p-5 md:grid-cols-2">
         <Field id="lang" label={t("profile.language")}>
           <Select value={locale} onValueChange={(l) => router.replace(pathname, { locale: l as Locale })}>
@@ -77,7 +78,6 @@ function ProfileBody() {
         </div>
       </section>
 
-      <AccountSection />
     </>
   );
 }

@@ -30,7 +30,7 @@ function Gate({ roles, children }: { roles: Role[]; children: React.ReactNode })
     <div data-testid="staff-gate">
       <EmptyState
         icon={ShieldCheck}
-        message={t("admin.noAccess")}
+        message={demo ? t("admin.noAccessSim") : t("admin.noAccess")}
         action={
           <Button asChild>
             <Link href={demo ? "/profile" : "/signin"}>{demo ? t("auth.chooseRole") : t("nav.signIn")}</Link>

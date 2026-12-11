@@ -17,7 +17,7 @@ const ROLE_LABEL: Record<Role, string> = {
   viewer: "roleViewer",
 };
 
-/** Account. In sample mode a role picker lets every screen be tried (DECISIONS.md #10). */
+/** Account. In simulation (sample) mode a role picker replaces sign-in (DECISIONS.md #10, #59). */
 export function AccountSection() {
   const t = useTranslations("profile");
   const tn = useTranslations("nav");
@@ -42,6 +42,11 @@ export function AccountSection() {
             </SelectContent>
           </Select>
           <p className="text-base text-ink-muted">{t("demoRoleHint")}</p>
+          {role !== "resident" && (
+            <Button asChild variant="outline" className="self-start">
+              <Link href="/control">{t("openControlRoom")}</Link>
+            </Button>
+          )}
         </div>
       ) : (
         <p className="text-base text-ink">{t("role")}: {t(ROLE_LABEL[role])}</p>

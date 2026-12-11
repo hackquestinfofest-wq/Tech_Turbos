@@ -272,12 +272,13 @@
     "roleVillageAdmin": "Village admin",
     "roleSuperAdmin": "Super admin",
     "roleViewer": "Service provider",
-    "demoRoleHint": "Sample mode: choose a role to try each screen.",
+    "demoRoleHint": "Simulation: choose any role to try its screens. No sign-in needed.",
     "exportCount": "{count, plural, one {Save # report to file} other {Save # reports to file}}",
     "courierNothing": "No reports are waiting. Everything on this phone has been sent.",
     "exported": "{count, plural, one {# report saved to a file.} other {# reports saved to a file.}} Bring it to a place with signal and open it in SaarthiLink.",
     "importSkipped": "{count, plural, one {# was already on this phone or could not be used.} other {# were already on this phone or could not be used.}}",
-    "conflicts": "{count, plural, one {# change arrived after a newer check. It is kept for a responder to review.} other {# changes arrived after a newer check. They are kept for a responder to review.}}"
+    "conflicts": "{count, plural, one {# change arrived after a newer check. It is kept for a responder to review.} other {# changes arrived after a newer check. They are kept for a responder to review.}}",
+    "openControlRoom": "Open the control room"
   },
   "auth": {
     "title": "Sign in",
@@ -472,7 +473,8 @@
     "pendingOpenItem": "marked open by {name} {time}",
     "approveOpen": "Approve open",
     "keepStatus": "Keep current status",
-    "aResponder": "a responder"
+    "aResponder": "a responder",
+    "noAccessSim": "This page is for responders and panchayat staff. Choose that role in Profile to see it."
   },
   "examples": {
     "title": "Component examples",

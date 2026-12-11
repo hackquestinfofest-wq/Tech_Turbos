@@ -10,8 +10,11 @@ export const firebaseConfig = {
 
 export const useEmulators = process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true";
 
-/** Forces sample data even when Firebase values are present (used for end-to-end test builds). */
-export const sampleMode = process.env.NEXT_PUBLIC_SAMPLE_MODE === "true";
+/**
+ * Simulation (sample data, no sign-in, any role from Profile) is the default, even when
+ * Firebase values are present. Set NEXT_PUBLIC_SAMPLE_MODE=false to use Firebase.
+ */
+export const sampleMode = process.env.NEXT_PUBLIC_SAMPLE_MODE !== "false";
 
 export function isFirebaseConfigured() {
   return !sampleMode && Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
