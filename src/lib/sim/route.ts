@@ -13,7 +13,24 @@ const SPEED: Record<Mode, number[]> = {
 export interface Step {
   road: string;
   metres: number;
+  /** Where this step ends: the next turn, or the safe place. */
+  at: LatLng;
+  /** How this step starts, from the end of the step before. */
+  turn: "start" | "left" | "right" | "straight";
 }
+
+/** Compass bearing in degrees from a to b. */
+function bearing(a: LatLng, b: LatLng): number {
+  const r = Math.PI / 180;
+  const y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r);
+  const x = Math.cos(a[0] * r) * Math.sin(b[0] * r) - Math.sin(a[0] * r) * Math.cos(b[0] * r) * Math.cos((b[1] - a[1]) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+
+/** A change of direction of more than this at a junction is a turn. */
+const TURN_DEG = 45;
+/** Steps shorter than this are folded into the one before, so guidance is not a list of tiny bends. */
+const MIN_STEP_M = 40;
 
 export interface Route {
   place: SafePlace;
@@ -165,14 +182,25 @@ function build(g: Graph, from: LatLng, startNode: number, end: number, via: Int3
   const steps: Step[] = [];
   let total = 0;
   let at = startNode;
+  let heading: number | null = null;
   for (const e of edges) {
-    points.push(...edgePoints(g, e, at));
+    const pts = edgePoints(g, e, at);
+    points.push(...pts);
     at = g.ea[e] === at ? g.eb[e] : g.ea[e];
     total += g.len[e];
     const road = g.names[g.name[e]];
     const last = steps[steps.length - 1];
-    if (last && last.road === road) last.metres += g.len[e];
-    else steps.push({ road, metres: g.len[e] });
+    const end: LatLng = [g.lat[at], g.lon[at]];
+    const inHeading = pts.length > 1 ? bearing(pts[0], pts[1]) : heading;
+    const change = heading === null || inHeading === null ? 0 : ((inHeading - heading + 540) % 360) - 180;
+    const turned = Math.abs(change) > TURN_DEG;
+    if (last && last.road === road && (!turned || last.metres < MIN_STEP_M)) {
+      last.metres += g.len[e];
+      last.at = end;
+    } else {
+      steps.push({ road, metres: g.len[e], at: end, turn: !last ? "start" : !turned ? "straight" : change < 0 ? "left" : "right" });
+    }
+    if (pts.length > 1) heading = bearing(pts[pts.length - 2], pts[pts.length - 1]);
   }
   points.push([place.lat, place.lon]);
   const floodZones = zones.filter(floods);

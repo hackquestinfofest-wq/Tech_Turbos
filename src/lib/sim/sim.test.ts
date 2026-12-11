@@ -110,7 +110,11 @@ describe("routing", () => {
 
   it("never passes through a danger zone", () => {
     const [r] = findRoutes(g, [15.5, 74.0], places, blockedEdges(g, [zone]), [zone], { mode: "car" });
-    expect(r.steps.map((s) => s.road)).toEqual(["Road B"]);
+    expect(new Set(r.steps.map((s) => s.road))).toEqual(new Set(["Road B"]));
+    // The detour goes round the zone: each change of direction is its own step.
+    expect(r.steps[0].turn).toBe("start");
+    expect(r.steps.slice(1).every((s) => s.turn === "left" || s.turn === "right")).toBe(true);
+    expect(r.steps.at(-1)!.at).toEqual([15.5, 74.02]);
     expect(r.points.some((p) => inZone(p, zone))).toBe(false);
   });
 

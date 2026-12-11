@@ -72,3 +72,7 @@ The control room's reply is also one short line, `SLR|AB12CD|512,88,140|20260714
 - [ ] **GPS.** Under tree cover and in a valley: time to first fix and reported accuracy.
 - [ ] **Danger zones.** Replace the sample zones with data that has a source and a reviewing authority (district disaster management, WRD, PWD).
 - [ ] **Safe places.** Have the panchayat confirm which schools are designated shelters.
+
+## Using the dev server
+
+With `npm run dev` (port 3000) running next to `npm run hub` (port 8080), every page uses the hub on port 8080, so the phone and the control room can be in different browsers. Without the hub, each browser keeps its own queue and only tabs in the same browser see each other.

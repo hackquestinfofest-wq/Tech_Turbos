@@ -31,7 +31,10 @@ const save = async () => {
 };
 const idOf = (p) => p.split("|")[2];
 
-const json = (res, status, body) => res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store" }).end(JSON.stringify(body));
+// The app's dev server (another port) uses this hub too, so the API allows other origins.
+// It holds simulation data only and runs on the laptop's own network.
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+const json = (res, status, body) => res.writeHead(status, { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store" }).end(JSON.stringify(body));
 const readBody = (req) =>
   new Promise((resolve) => {
     let s = "";
@@ -47,6 +50,7 @@ const readBody = (req) =>
 
 async function api(req, res, url) {
   const path = url.pathname.slice("/hub/api/".length);
+  if (req.method === "OPTIONS") return void res.writeHead(204, CORS).end();
   if (path === "ping") return json(res, 200, { hub: true });
   if (path === "sos" && req.method === "GET") return json(res, 200, records);
   if (path === "sos" && req.method === "POST") {

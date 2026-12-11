@@ -54,8 +54,8 @@ export const localHub: Hub = {
   },
 };
 
-async function call(path: string, body?: unknown) {
-  const res = await fetch(`/hub/api/${path}`, {
+async function call(base: string, path: string, body?: unknown) {
+  const res = await fetch(`${base}/hub/api/${path}`, {
     method: body ? "POST" : "GET",
     headers: body ? { "Content-Type": "application/json" } : undefined,
     body: body ? JSON.stringify(body) : undefined,
@@ -65,21 +65,40 @@ async function call(path: string, body?: unknown) {
   return res.json();
 }
 
-export const serverHub: Hub = {
-  kind: "server",
-  postSos: (packet, channel) => call("sos", { packet, channel }),
-  list: () => call("sos"),
-  reply: (sosId, reply) => call("reply", { sosId, reply }),
-  replyFor: async (sosId) => (await call(`reply?id=${encodeURIComponent(sosId)}`)).reply ?? null,
-};
+function serverHubAt(base: string): Hub {
+  return {
+    kind: "server",
+    postSos: (packet, channel) => call(base, "sos", { packet, channel }),
+    list: () => call(base, "sos"),
+    reply: (sosId, reply) => call(base, "reply", { sosId, reply }),
+    replyFor: async (sosId) => (await call(base, `reply?id=${encodeURIComponent(sosId)}`)).reply ?? null,
+  };
+}
+
+export const serverHub: Hub = serverHubAt("");
+
+/**
+ * Where to look for the hub server: this page's own address first. During
+ * development (npm run dev) also the hub on port 8080 of the same computer, so a
+ * phone tab and a control-room tab share one hub whichever port they were opened on.
+ */
+function hubBases(): string[] {
+  const bases = [""];
+  const set = process.env.NEXT_PUBLIC_HUB_URL;
+  if (set) bases.unshift(set.replace(/\/$/, ""));
+  else if (process.env.NODE_ENV !== "production" && location.port !== "8080") bases.push(`${location.protocol}//${location.hostname}:8080`);
+  return bases;
+}
 
 /** The hub server answers /hub/api/ping; otherwise use this browser's storage. */
 export async function findHub(): Promise<Hub> {
-  try {
-    const res = await fetch("/hub/api/ping", { signal: AbortSignal.timeout(1500) });
-    if (res.ok && (await res.json()).hub === true) return serverHub;
-  } catch {
-    /* no server: fall through */
+  for (const base of hubBases()) {
+    try {
+      const res = await fetch(`${base}/hub/api/ping`, { signal: AbortSignal.timeout(1500) });
+      if (res.ok && (await res.json()).hub === true) return base ? serverHubAt(base) : serverHub;
+    } catch {
+      /* not here: try the next one */
+    }
   }
   return localHub;
 }

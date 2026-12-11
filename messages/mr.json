@@ -641,6 +641,23 @@
     "queueSent": "{time} पाठवले ({ago})",
     "queueReplied": "रस्ते पाठवले",
     "sendFailed": "पाठवता आले नाही. हब चालू आहे का ते तपासा आणि पुन्हा प्रयत्न करा.",
-    "replyOpen": "सुरक्षित ठिकाणापर्यंतचे रस्ते पाहण्यासाठी टॅप करा."
+    "replyOpen": "सुरक्षित ठिकाणापर्यंतचे रस्ते पाहण्यासाठी टॅप करा.",
+    "guideTitle": "मार्गदर्शन",
+    "guideStepOf": "{total} पैकी पायरी {n}",
+    "guideDone": "पोहोचलात",
+    "guideLeft": "पुढच्या वळणापर्यंत {dist}",
+    "guideThen": "नंतर: {road}",
+    "guideUnnamedRoad": "नाव नसलेला रस्ता",
+    "guidePrev": "मागे",
+    "guideNext": "पुढे",
+    "guideSoundOn": "आवाज चालू",
+    "guideSoundOff": "आवाज बंद",
+    "guideTarget": "या पायरीचा शेवट",
+    "turn": {
+      "left": "डावीकडे वळा",
+      "right": "उजवीकडे वळा",
+      "straight": "सरळ जा",
+      "start": "सुरू करा"
+    }
   }
 }

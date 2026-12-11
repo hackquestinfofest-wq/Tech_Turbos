@@ -641,6 +641,23 @@
     "queueSent": "{time} धाडलें ({ago})",
     "queueReplied": "रस्ते धाडले",
     "sendFailed": "धाडूंक जालें ना. हब चालू आसा काय तें तपासात आनी परत यत्न करात.",
-    "replyOpen": "सुरक्षीत जाग्या मेरेनचे रस्ते पळोवंक टॅप करात."
+    "replyOpen": "सुरक्षीत जाग्या मेरेनचे रस्ते पळोवंक टॅप करात.",
+    "guideTitle": "मार्गदर्शन",
+    "guideStepOf": "{total} मदली पावल {n}",
+    "guideDone": "पावले",
+    "guideLeft": "फुडल्या वळणा मेरेन {dist}",
+    "guideThen": "मागीर: {road}",
+    "guideUnnamedRoad": "नांव नाशिल्लो रस्तो",
+    "guidePrev": "फाटीं",
+    "guideNext": "फुडें",
+    "guideSoundOn": "आवाज चालू",
+    "guideSoundOff": "आवाज बंद",
+    "guideTarget": "ह्या पावलाचो शेवट",
+    "turn": {
+      "left": "दाव्यान वळात",
+      "right": "उजव्यान वळात",
+      "straight": "सरळ वचात",
+      "start": "सुरू करात"
+    }
   }
 }

@@ -641,6 +641,23 @@
     "queueSent": "sent {time} ({ago})",
     "queueReplied": "Roads sent",
     "sendFailed": "Could not send. Check that the hub is on and try again.",
-    "replyOpen": "Tap to see the roads to a safe place."
+    "replyOpen": "Tap to see the roads to a safe place.",
+    "guideTitle": "Guidance",
+    "guideStepOf": "Step {n} of {total}",
+    "guideDone": "Arrived",
+    "guideLeft": "{dist} to the next turn",
+    "guideThen": "Then: {road}",
+    "guideUnnamedRoad": "an unnamed road",
+    "guidePrev": "Back",
+    "guideNext": "Next",
+    "guideSoundOn": "Sound on",
+    "guideSoundOff": "Sound off",
+    "guideTarget": "End of this step",
+    "turn": {
+      "left": "Turn left",
+      "right": "Turn right",
+      "straight": "Go straight on",
+      "start": "Start"
+    }
   }
 }

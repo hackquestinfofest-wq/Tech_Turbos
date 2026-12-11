@@ -641,6 +641,23 @@
     "queueSent": "{time} भेजा ({ago})",
     "queueReplied": "रास्ते भेजे गए",
     "sendFailed": "भेजा नहीं जा सका। हब चालू है यह जाँचें और फिर कोशिश करें।",
-    "replyOpen": "सुरक्षित जगह तक के रास्ते देखने के लिए टैप करें।"
+    "replyOpen": "सुरक्षित जगह तक के रास्ते देखने के लिए टैप करें।",
+    "guideTitle": "रास्ता बताना",
+    "guideStepOf": "{total} में से चरण {n}",
+    "guideDone": "पहुँच गए",
+    "guideLeft": "अगले मोड़ तक {dist}",
+    "guideThen": "फिर: {road}",
+    "guideUnnamedRoad": "बिना नाम की सड़क",
+    "guidePrev": "पीछे",
+    "guideNext": "आगे",
+    "guideSoundOn": "आवाज़ चालू",
+    "guideSoundOff": "आवाज़ बंद",
+    "guideTarget": "इस चरण का अंत",
+    "turn": {
+      "left": "बाएँ मुड़ें",
+      "right": "दाएँ मुड़ें",
+      "straight": "सीधे चलें",
+      "start": "शुरू करें"
+    }
   }
 }
