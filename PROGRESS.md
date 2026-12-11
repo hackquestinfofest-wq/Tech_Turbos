@@ -88,3 +88,32 @@
 **Left**
 - Cloud Functions (`functions/`) typecheck but have not been deployed or run in the emulator.
 - Alert sending and escalation (FCM) are Phase 6; the rules screen only edits rules and shows the log.
+
+## Phase 4: Assistant ✅
+
+**Built**
+- **Chat screen** (`/assistant`): suggested questions as one-tap chips ("Nearby clinics", "Another road to Shel", "Is school open?"), a question box with voice input (en-IN, hi-IN, mr-IN; Konkani uses the Marathi recogniser), and answers that each show when the information was last checked. The question box stays above the bottom bar on phones.
+- **Safety:** questions that sound like emergencies show 108 and 112 first, in all four languages and with no signal. Medical questions get "I cannot give medical advice" and no advice.
+- **No signal or server down:** a saved answer to the same question (with its original check time), or the 3 nearest saved places and whether the road to each is open.
+- **Cloud Function `assistant`** (`functions/src/assistant/`): Gemini function calling with the 4 tools from the spec:
+  - `get_road_status`: road status from Firestore, using the same status rules as the app.
+  - `get_service_status`: whether each clinic, school, pharmacy or transport point can be reached.
+  - `find_alternate_route`: up to 3 routes, safest first, with OSRM road distance and time.
+  - `find_nearby_places`: OpenStreetMap places through Overpass, merged with the village's facilities.
+- The Gemini key stays on the server. The phone sends only the question, its language, the village and the person's Firebase ID token. 30 questions per person per hour.
+- Rules enforced in code: the model must use a tool; no tool data means a refusal; every answer carries the oldest check time behind it; errors never show details.
+
+**Tested**
+- Vitest: 102 tests, all passing. New ones:
+  - Server (24): refuses when the tools return nothing, when the model answers without a tool, and when it never stops calling tools; picks the oldest check time; each tool's matching, fallback when OSRM or Overpass is down, and Overpass parsing.
+  - Screen (10): chips ask in one tap; the answer shows "Information last checked 2 hours ago"; refusal text; 108/112 first for an emergency; saved answer and nearest places with no signal; emergency and medical detection in each language without false alarms on road questions.
+- Playwright against the test build: 63 passed, 32 skipped (phone-only tests on other sizes). New `assistant` tests on a 390px phone: one-tap answer with the checked time and no key in the request; refusal on no data; a server error shows no error details; offline emergency shows 108 and 112 links and the nearest saved places.
+- Checked by hand: Konkani at 360px has no sideways scroll and the chips wrap; desktop at 1440px.
+
+**Left**
+- The function is not deployed yet. To turn the assistant on:
+  1. `firebase functions:secrets:set GEMINI_API_KEY`
+  2. `firebase deploy --only functions`
+  3. Put the function's URL in `.env.local` as `NEXT_PUBLIC_ASSISTANT_URL` and rebuild.
+- Gemini model names change often: check `gemini-3.5-flash-lite` against the live models page before deploying, and set `GEMINI_MODEL` if needed.
+- Until it is deployed, the app shows the offline fallback (saved answers and nearest saved places).

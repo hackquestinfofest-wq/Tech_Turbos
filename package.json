@@ -9,11 +9,12 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build:test && playwright test",
     "test:rules": "firebase emulators:exec --only firestore \"vitest run --config vitest.rules.config.mts\"",
     "emulators": "firebase emulators:start",
     "serve:out": "node scripts/serve-out.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:test": "node scripts/build-test.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^9.1.1",

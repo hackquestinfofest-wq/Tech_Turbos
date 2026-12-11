@@ -214,7 +214,14 @@
     "nearestSaved": "Nearest saved places",
     "thinking": "Checking…",
     "you": "You",
-    "bot": "SaarthiLink"
+    "bot": "SaarthiLink",
+    "offlineIntro": "I cannot check right now. Here is what is saved on this phone.",
+    "tooMany": "You have asked many questions. Please try again in an hour.",
+    "noSavedPlaces": "No places are saved on this phone yet. Open the app once with signal to save them.",
+    "km": "{km} km",
+    "callPlace": "Call {name}",
+    "stopListening": "Stop listening",
+    "conversation": "Conversation"
   },
   "alerts": {
     "title": "Alerts",

@@ -10,6 +10,9 @@ export const firebaseConfig = {
 
 export const useEmulators = process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true";
 
+/** Forces sample data even when Firebase values are present (used for end-to-end test builds). */
+export const sampleMode = process.env.NEXT_PUBLIC_SAMPLE_MODE === "true";
+
 export function isFirebaseConfigured() {
-  return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+  return !sampleMode && Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 }
