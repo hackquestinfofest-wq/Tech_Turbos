@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "area": "Goa",
+  "source": "OpenStreetMap contributors (ODbL)",
+  "sizes": {
+    "roads.json": 3189821,
+    "places.json": 52751
+  },
+  "counts": {
+    "nodes": 46687,
+    "edges": 56610,
+    "safePlaces": 768,
+    "villages": 336
+  }
+}

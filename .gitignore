@@ -63,3 +63,6 @@ ml/.ipynb_checkpoints/
 
 # emulator logs
 *-debug.log
+
+# Simulation hub records (SOS packets)
+/hub-data/

@@ -176,3 +176,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Simulation screens: the brief's blue and white theme. */
+.sim {
+  --sl-primary: #1565C0;
+  --sl-sky: #1E88E5;
+  --sl-deep: #0D47A1;
+  --sl-active: #E3F2FD;
+  --sl-surface-alt: #FFFFFF;
+  --sl-line: #D6E4F5;
+}

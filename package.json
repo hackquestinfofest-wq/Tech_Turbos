@@ -13,6 +13,7 @@
     "test:rules": "firebase emulators:exec --only firestore \"vitest run --config vitest.rules.config.mts\"",
     "emulators": "firebase emulators:start",
     "serve:out": "node scripts/serve-out.mjs",
+    "hub": "node scripts/hub.mjs",
     "typecheck": "tsc --noEmit",
     "build:test": "node scripts/build-test.mjs"
   },

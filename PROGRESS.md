@@ -163,3 +163,11 @@
 - Offline vector map (PMTiles) and routing graph; the app still saves tiles from tile.openstreetmap.org, which the OSM tile policy does not allow for bulk download.
 - Road-risk model with rainfall data date; needs (service requests); restoration of dependent services; IndicTrans2 pre-translation and Konkani review file.
 - Cloud dependencies still in the core today: Firebase (stands in for the hub), Firebase phone sign-in for responders, tile.openstreetmap.org for map download.
+
+## Simulation build
+
+**Built:** SOS (3-second hold, GPS, packet under 200 bytes, channel fallback, saved-on-phone retry), safe places with offline routing over all of Goa and spoken guidance, danger zones with warnings, control room with priority queue and reply, hub server (`npm run hub`). See `docs/SIMULATION.md`.
+
+**Tested:** 13 unit tests (packet, size limit, channel order, routes never cross a zone, also on the real Goa pack); 12 browser tests (hold needs 3 s, SOS → control room → reply, airplane mode after first visit, zone source/review shown, no technical text, fits 360 px and desktop). Full suites: 159 unit, 76 browser passing.
+
+**Left:** real channels (need vendor, band, hardware), real danger-zone data with a reviewer, Capacitor Android build with native GPS, HTTPS for phones over the hub's Wi-Fi, review of the Hindi, Marathi and Konkani text.

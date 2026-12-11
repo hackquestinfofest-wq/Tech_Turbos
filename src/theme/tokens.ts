@@ -24,7 +24,16 @@ export const status = {
   blocked: "#C62828",
 } as const;
 
-export const tokens = { ...brand, ...status } as const;
+/** Simulation screens (SOS, safe places, danger zones, control room): the brief's blue and white. */
+export const sim = {
+  simPrimary: "#1565C0",
+  simSky: "#1E88E5",
+  simDeep: "#0D47A1",
+  simLight: "#E3F2FD",
+  simLine: "#D6E4F5",
+} as const;
+
+export const tokens = { ...brand, ...status, ...sim } as const;
 
 export type RoadStatusColour = keyof typeof status;
 

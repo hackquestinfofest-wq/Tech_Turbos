@@ -1,5 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { SimShell, isSimPath } from "@/components/sim/SimShell";
+import { usePathname } from "@/i18n/navigation";
 import { AppBootstrap } from "./AppBootstrap";
 import { BottomNav } from "./BottomNav";
 import { Sidebar } from "./Sidebar";
@@ -11,6 +13,8 @@ import { TopAppBar } from "./TopAppBar";
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("app");
+  const pathname = usePathname();
+  if (isSimPath(pathname)) return <SimShell>{children}</SimShell>;
   return (
     <>
       <a

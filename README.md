@@ -12,6 +12,8 @@
   Next.js · TypeScript · Tailwind CSS · Firebase · Leaflet · Offline-first PWA · Capacitor
 </p>
 
+> **Simulation (for presentations):** SOS with exact GPS → control room (NDRF) → roads to safe places back to the phone, on an offline map of all of Goa. Run `npm run build`, then `npm run hub`, and open `http://localhost:8080/en/control/` and `http://localhost:8080/en/sos/`. Channels, data and the field test checklist: [`docs/SIMULATION.md`](docs/SIMULATION.md).
+
 > **Status:** in active development. The resident app, offline reporting, volunteer verification, admin panel, AI assistant, SMS reporting and courier files are built; the road-risk model and alerts are being built next. See [`PROGRESS.md`](PROGRESS.md).
 
 ---
