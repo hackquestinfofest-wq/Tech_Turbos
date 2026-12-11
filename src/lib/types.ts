@@ -49,6 +49,8 @@ export interface Facility {
   location: LatLng;
   phone?: string;
   approved: boolean;
+  /** Set when an admin turns down a volunteer's suggestion */
+  rejected?: boolean;
   addedBy?: string;
 }
 

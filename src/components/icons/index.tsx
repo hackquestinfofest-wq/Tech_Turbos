@@ -106,3 +106,5 @@ export const Mail = make("Mail");
 export const QrCode = make("QrCode");
 export const Package = make("Package");
 export const Bolt = make("Bolt");
+export const LogOut = make("LogOut");
+export const Timer = make("Timer");

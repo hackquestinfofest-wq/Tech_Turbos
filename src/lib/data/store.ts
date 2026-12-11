@@ -46,11 +46,18 @@ export function setState(patch: Partial<AppState>) {
   emit();
 }
 
-/** Change the snapshot and save it on the phone. */
+/** Change the snapshot and save it on the phone (batched: live updates can arrive in bursts). */
 export function updateSnapshot(fn: (s: Snapshot) => Snapshot) {
   setState({ snapshot: fn(state.snapshot) });
   if (persistTimer) clearTimeout(persistTimer);
   persistTimer = setTimeout(() => void persistSnapshot(), 150);
+}
+
+/** Save now, cancelling any pending delayed save. Used after a user's own change. */
+export async function flushSnapshot() {
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = null;
+  await persistSnapshot();
 }
 
 export async function persistSnapshot() {

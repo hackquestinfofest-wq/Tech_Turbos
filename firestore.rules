@@ -21,7 +21,9 @@ service cloud.firestore {
     function onlyChanges(keys) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
-    function validStatus(s) { return s in ['open', 'blocked', 'unverified', 'conflicting']; }
+    function validVerified(d) {
+      return !('verifiedStatus' in d) || d.verifiedStatus == null || d.verifiedStatus in ['open', 'blocked'];
+    }
 
     // Villages: everyone can read; super admins create; village admins edit their own.
     match /villages/{villageId} {
@@ -30,20 +32,22 @@ service cloud.firestore {
       allow update: if isVillageAdmin(villageId);
     }
 
-    // Roads: everyone can read. Admins edit. Volunteers may only record a check.
+    // Roads: everyone can read. Admins edit. Volunteers may only record a check:
+    // the verified status, when, and themselves as the checker.
     match /roads/{roadId} {
       allow read: if signedIn();
       allow create: if isVillageAdmin(request.resource.data.villageId)
-                    && validStatus(request.resource.data.status);
+                    && validVerified(request.resource.data);
       allow delete: if isVillageAdmin(resource.data.villageId);
       allow update: if
         (isVillageAdmin(resource.data.villageId)
           && request.resource.data.villageId == resource.data.villageId
-          && validStatus(request.resource.data.status))
+          && validVerified(request.resource.data))
         || (isVolunteer(resource.data.villageId)
-          && onlyChanges(['status', 'lastCheckedAt', 'verifiedBy'])
+          && onlyChanges(['verifiedStatus', 'verifiedAt', 'verifiedBy'])
           && request.resource.data.verifiedBy == request.auth.uid
-          && request.resource.data.status in ['open', 'blocked']);
+          && request.resource.data.verifiedStatus in ['open', 'blocked']
+          && request.resource.data.verifiedAt is int);
     }
 
     // Facilities: approved ones are public. Volunteers suggest; admins approve.
@@ -71,13 +75,25 @@ service cloud.firestore {
       allow read: if signedIn()
         && (resource.data.reporterUid == request.auth.uid || isStaff(resource.data.villageId));
       allow update: if isVillageAdmin(resource.data.villageId)
-        && onlyChanges(['assignedTo', 'resolution', 'mergedInto', 'dismissed', 'syncStatus', 'resolvedAt', 'resolvedBy']);
+        && onlyChanges(['assignedTo', 'mergedInto', 'dismissed']);
       allow delete: if isSuper();
+    }
+
+    // "Check this route" requests from residents; volunteers and admins read them.
+    match /routeChecks/{id} {
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.roadIds is list
+        && request.resource.data.villageId is string;
+      allow read: if isStaff(resource.data.villageId)
+        || (signedIn() && resource.data.reporterUid == request.auth.uid);
+      allow update, delete: if false;
     }
 
     // Verifications: a volunteer's ground check. Immutable once written.
     match /verifications/{id} {
-      allow create: if isVolunteer(request.resource.data.villageId)
+      allow create: if (isVolunteer(request.resource.data.villageId)
+                        || isVillageAdmin(request.resource.data.villageId))
         && request.resource.data.volunteerUid == request.auth.uid
         && request.resource.data.outcome in ['open', 'blocked', 'unable'];
       allow read: if isStaff(resource.data.villageId);
@@ -115,8 +131,11 @@ service cloud.firestore {
     match /volunteers/{uid} {
       allow read: if request.auth.uid == uid
                   || isVillageAdmin(resource.data.villageId);
-      allow create: if isVillageAdmin(request.resource.data.villageId);
-      allow update: if isVillageAdmin(resource.data.villageId);
+      allow create: if isVillageAdmin(request.resource.data.villageId)
+                    && (!('role' in request.resource.data) || isSuper());
+      // Village admins manage their volunteers; only super admins change roles.
+      allow update: if isVillageAdmin(resource.data.villageId)
+                    && (isSuper() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']));
       allow delete: if isSuper();
     }
 

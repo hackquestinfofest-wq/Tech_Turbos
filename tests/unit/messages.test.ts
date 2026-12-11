@@ -16,7 +16,8 @@ function flatten(tree: Tree, prefix = ""): Record<string, string> {
   return out;
 }
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort();
+// A placeholder is {name} or {name, plural ...}; plural branch text like {No contacts} is not.
+const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
 const base = flatten(en as Tree);
 
 describe.each([

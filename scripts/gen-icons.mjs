@@ -18,6 +18,7 @@ export const MAP = {
   Settings: "settings", Pencil: "edit", Filter: "filter_list", Ban: "block",
   UserX: "person_off", Link: "link", Eye: "visibility", Calendar: "calendar_today", ArrowRight: "arrow_forward",
   Star: "star", Mail: "mail", QrCode: "qr_code_2", Package: "inventory_2", Bolt: "bolt",
+  LogOut: "logout", Timer: "timer",
 };
 
 const dir = "node_modules/@material-symbols/svg-400/outlined";

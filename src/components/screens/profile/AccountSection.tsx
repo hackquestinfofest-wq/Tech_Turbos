@@ -2,7 +2,9 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LogOut } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
+import { signOutStaff } from "@/lib/firebase/sign-in";
 import { useAppState } from "@/lib/data/store";
 import { setSession, useSession } from "@/lib/session";
 import type { Role } from "@/lib/types";
@@ -19,6 +21,7 @@ const ROLE_LABEL: Record<Role, string> = {
 export function AccountSection() {
   const t = useTranslations("profile");
   const tn = useTranslations("nav");
+  const ta = useTranslations("auth");
   const demo = useAppState((s) => s.demo);
   const { role } = useSession();
 
@@ -42,6 +45,12 @@ export function AccountSection() {
         </div>
       ) : (
         <p className="text-base text-ink">{t("role")}: {t(ROLE_LABEL[role])}</p>
+      )}
+      {role !== "resident" && !demo && (
+        <Button variant="outline" className="self-start" onClick={() => void signOutStaff()}>
+          <LogOut aria-hidden className="size-5" />
+          {ta("signOut")}
+        </Button>
       )}
       {role === "resident" && !demo && (
         <Button asChild variant="outline" className="self-start">

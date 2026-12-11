@@ -26,7 +26,7 @@ export function BottomSheet({
       >
         <div aria-hidden className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-outline" />
         <SheetHeader className="pr-14">
-          <SheetTitle className="text-[1.375rem] font-normal">{title}</SheetTitle>
+          <SheetTitle className="font-display text-[1.375rem] font-bold text-ink">{title}</SheetTitle>
           {description ? (
             <SheetDescription className="text-base text-ink-muted">{description}</SheetDescription>
           ) : (

@@ -9,7 +9,7 @@ import { deriveRoadStatus } from "../status";
 import type { AuditEntry, RoadStatus, StatusAlert } from "../types";
 import { flush } from "../sync/engine";
 import type { Snapshot } from "./seed";
-import { getState, refreshOutbox, updateSnapshot } from "./store";
+import { flushSnapshot, getState, refreshOutbox, updateSnapshot } from "./store";
 
 function statuses(s: Snapshot, now: number): Map<string, RoadStatus> {
   return new Map(s.roads.map((r) => [r.id, deriveRoadStatus(r, s.reports, now).status]));
@@ -83,7 +83,11 @@ export async function write(opts: WriteOptions): Promise<OutboxEntry> {
     syncStatus: "saved",
     attempts: 0,
     via: opts.via ?? "app",
+    ...(opts.auditEntry ? { audit: opts.auditEntry } : {}),
   };
+  // Save the change and the outbox entry before returning, so a reload or a
+  // closed tab right after a tap never loses what the person just did.
+  await flushSnapshot();
   await enqueue(entry);
   await refreshOutbox();
   void flush();

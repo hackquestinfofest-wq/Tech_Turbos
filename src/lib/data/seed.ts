@@ -8,6 +8,7 @@ import type {
   Facility,
   Report,
   Road,
+  Role,
   StatusAlert,
   Verification,
   Village,
@@ -26,6 +27,10 @@ export interface Volunteer {
   online: boolean;
   checksDone: number;
   lastActiveAt: number;
+  /** Staff role; volunteers by default. Mirrored into Auth custom claims by a Cloud Function. */
+  role?: Role;
+  /** Invited by phone but not signed in yet */
+  invited?: boolean;
 }
 
 export interface AlertRule {
@@ -152,6 +157,16 @@ export function createSeed(now = Date.now()): Snapshot {
   const volunteers: Volunteer[] = [
     { uid: "vol-asha", name: "Asha Gawde", phone: "9000000101", villageId: "shelwadi", villageIds: ["shelwadi"], active: true, online: true, checksDone: 14, lastActiveAt: now - 20 * M },
     { uid: "vol-ravi", name: "Ravi Naik", phone: "9000000102", villageId: "shelwadi", villageIds: ["shelwadi", "kasarde"], active: true, online: false, checksDone: 9, lastActiveAt: now - 3 * H },
+    { uid: "staff-meena", name: "Meena Desai", phone: "9000000103", villageId: "shelwadi", villageIds: ["shelwadi"], active: true, online: false, checksDone: 0, lastActiveAt: now - 26 * H, role: "viewer" },
+  ];
+
+  const verifications: Verification[] = [
+    { id: "ver-1", roadId: "r-shel", villageId: "shelwadi", volunteerUid: "vol-asha", outcome: "blocked", at: now - 2 * H, deviceId: "seed" },
+    { id: "ver-2", roadId: "r-kasarde", villageId: "shelwadi", volunteerUid: "vol-ravi", outcome: "open", at: now - 1 * H, deviceId: "seed" },
+  ];
+
+  const notificationLog: NotificationLogEntry[] = [
+    { id: "nl-1", villageId: "shelwadi", ruleId: "rule-blocked-30", roadId: "r-shel", sentTo: "Panchayat admin", at: now - 90 * M, escalationLevel: 0 },
   ];
 
   const alertRules: AlertRule[] = [
@@ -159,5 +174,5 @@ export function createSeed(now = Date.now()): Snapshot {
     { id: "rule-conflict", villageId: "shelwadi", kind: "conflict", minutes: 0, notify: ["volunteers"], escalateAfterMinutes: 45, escalateTo: ["Sarpanch"], enabled: true },
   ];
 
-  return { villages, roads, facilities, reports, verifications: [], alerts, routes, audit, volunteers, alertRules, notificationLog: [] };
+  return { villages, roads, facilities, reports, verifications, alerts, routes, audit, volunteers, alertRules, notificationLog };
 }

@@ -2,7 +2,7 @@
  * The outbox: every write is saved here first, then sent by the sync engine.
  * Each entry carries a client timestamp, a device id and a sync status.
  */
-import type { SyncStatus } from "../types";
+import type { AuditEntry, SyncStatus } from "../types";
 import { getDb } from "./db";
 
 export type OutboxKind =
@@ -26,6 +26,8 @@ export interface OutboxEntry {
   deviceId: string;
   syncStatus: SyncStatus;
   attempts: number;
+  /** Audit record written to the server together with this change */
+  audit?: AuditEntry;
   /** How the entry reached this phone */
   via?: "app" | "courier" | "nearby" | "hub";
 }

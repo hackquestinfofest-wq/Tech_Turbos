@@ -14,6 +14,7 @@ export default function RootRedirect() {
       </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: script }} />
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain link: this page sits outside the locale layout */}
         <a href="/en/">SaarthiLink</a>
       </body>
     </html>

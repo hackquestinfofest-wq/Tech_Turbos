@@ -50,3 +50,41 @@
 
 **Left**
 - Assistant screen is a stub until Phase 4. Courier export UI arrives in Phase 5. Risk badge arrives in Phase 6.
+
+## Phase 3: Verification queue and admin panel ✅ (rules tests written, not yet run)
+
+**Built**
+- **Sign-in** (`/signin`): volunteers sign in with phone number + SMS code; panchayat admins with email + password, then a code from an authenticator app (Firebase TOTP 2FA). Admin accounts without a second factor are refused. Residents never sign in. In sample mode the page points to the role picker instead. Staff can sign out from Profile.
+- **Volunteer queue** (`/volunteer`): roads sorted by priority (services cut off, then time waiting). Each card has a map drawing of the road (works offline, no tiles), the latest photo, report notes, "Confirm open", "Still blocked", "Unable to check" and a note field. A check updates the road status at once.
+- **Admin panel** (`/admin/...`), each screen limited to the roles allowed to use it:
+  - Dashboard: village counts by status, active alerts, reports in 24 hours, volunteers online; map left and "needs attention" queue right from 1024px.
+  - Live map: every road by status, filtered by village, service and time.
+  - Reports: grouped by road with trust score and conflict flag; mark open, mark blocked, assign volunteer, merge duplicates, dismiss spam (with one confirmation).
+  - Roads and services: edit names, SMS codes and endpoints, link services, and preview what a block would cut off.
+  - Villages: add (super admin only) or edit villages, centre, boundary points and contact lists.
+  - Facilities: approve or reject volunteers' suggestions.
+  - Volunteers: invite by phone, assign villages, see checks and last activity, deactivate and reactivate.
+  - Alert rules: plain-sentence rules with on/off, minutes, who to tell and escalation; notification log.
+  - Analytics: average time to verify, reports resolved per village, most-blocked roads, CSV export (spreadsheet formulas neutralised).
+  - Audit log: who, what and when for every change.
+  - Roles: what each role can do, and who has which role (super admin only).
+- **Server side:**
+  - `firestore.rules` now match the app's data model: roads use `verifiedStatus`/`verifiedAt`/`verifiedBy`; volunteers may only record a check signed with their own id; only super admins change roles; a `routeChecks` rule was added.
+  - Cloud Function `syncRoleClaims` mirrors the volunteers roster into Auth custom claims, which the rules read. `linkInvite` turns a phone invite into the volunteer's own record on first sign-in.
+  - The Firestore uplink writes a volunteer's check and the road's new status in one transaction, and writes audit entries to `auditLog`.
+- All new text is in en, hi, mr and kok.
+
+**Tested**
+- Vitest: 68 tests, all passing. New `src/lib/admin.test.ts` covers queue priority, duplicates, village scope, cut-off services, dashboard counts, time to verify, CSV quoting and formula safety, boundary parsing and phone numbers.
+- Playwright against the production build: 59 passed, 16 skipped (phone-only tests on other sizes).
+  - `staff-layout`: all 13 staff screens open for a super admin with no horizontal scroll, in en/hi/mr/kok at 360/390/768/1024/1440px. Residents and village admins get a sign-in prompt instead of screens they may not use.
+  - `admin-flow` (390px phone): an admin reaches Reports through the More sheet, marks a blocked road open and sees it in the audit log; dismisses spam after one confirmation; a volunteer's check changes the road status residents see. Repeated 4 times with no failures.
+- Fixed during testing:
+  - Admin actions could be lost if the page reloaded within 150 ms, because the snapshot save was delayed. User actions now save immediately.
+  - Long Konkani button labels overflowed 360px phones. Action buttons now wrap.
+- The admin pages are left out of the offline precache, so residents do not download them. Precache is 6.6 MB, 275 files.
+
+**Left**
+- **Firestore rules tests have not run.** `tests/rules/firestore.test.ts` (25 tests, 45 checks, across residents, volunteers, village admins, super admins, viewers and profiles) needs the Firestore emulator, which needs Java 25 or newer. This machine has Java 1.8. Run with `npm run test:rules` once Java is updated.
+- Cloud Functions (`functions/`) typecheck but have not been deployed or run in the emulator.
+- Alert sending and escalation (FCM) are Phase 6; the rules screen only edits rules and shows the log.
