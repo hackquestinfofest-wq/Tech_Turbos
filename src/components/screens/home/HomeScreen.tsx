@@ -44,9 +44,9 @@ export function HomeScreen() {
       <h1 className="sr-only">{t("home.title")}</h1>
       <NetworkBanner />
 
-      <section aria-labelledby="village-title" className="flex flex-col gap-5 rounded-3xl bg-background p-5 md:p-6">
+      <section aria-labelledby="village-title" className="card relative flex flex-col gap-5 overflow-hidden bg-grad-soft p-5 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="village-title" className="text-[1.375rem] leading-tight text-ink">
+          <h2 id="village-title" className="text-[1.625rem] leading-tight font-bold md:text-[2rem]">
             {t("home.villageStatus", { village: village?.name ?? "" })}
           </h2>
           <StatusPill status={overall} size="lg" />
@@ -70,9 +70,9 @@ export function HomeScreen() {
         </div>
       </section>
 
-      <section aria-labelledby="issues-title" className="flex flex-col gap-1 rounded-3xl bg-background p-2 md:p-3">
+      <section aria-labelledby="issues-title" className="flex flex-col gap-1 card p-2 md:p-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-2">
-          <h2 id="issues-title" className="text-lg font-medium text-ink">{t("home.nearestIssues")}</h2>
+          <h2 id="issues-title" className="text-xl font-semibold">{t("home.nearestIssues")}</h2>
           <Button asChild variant="secondary" className="hidden md:inline-flex">
             <Link href="/report">
               <SquarePen aria-hidden className="size-5" />
@@ -108,8 +108,8 @@ function HomeSkeleton() {
   return (
     <div className="flex flex-col gap-5" aria-busy="true">
       <Skeleton className="h-14 rounded-2xl bg-surface-container" />
-      <Skeleton className="h-48 rounded-3xl bg-background" />
-      <Skeleton className="h-64 rounded-3xl bg-background" />
+      <Skeleton className="h-48 card" />
+      <Skeleton className="h-64 card" />
     </div>
   );
 }

@@ -44,7 +44,7 @@ function MapScreenBody() {
     <>
       <PageHeader title={t("map.title")} />
       {network !== "online" && village && !isMapSaved(village.id) && <ErrorMessage kind="mapUnavailable" />}
-      <div className="h-[60dvh] min-h-80 rounded-3xl bg-background md:h-[70dvh]">
+      <div className="h-[60dvh] min-h-80 card md:h-[70dvh]">
         {village && (
           <LazyRoadMap
             center={village.center}
@@ -56,7 +56,7 @@ function MapScreenBody() {
           />
         )}
       </div>
-      <div className="rounded-3xl bg-background p-4">
+      <div className="card p-4">
         <MapLegend />
       </div>
       <RoadDetailsSheet road={selected} onClose={() => setSelected(null)} />

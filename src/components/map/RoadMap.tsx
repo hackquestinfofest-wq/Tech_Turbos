@@ -40,7 +40,7 @@ export default function RoadMap({ center, roads, statusOf, alternates = [], onSe
       >
         <TileLayer url={TILE_URL} attribution="&copy; OpenStreetMap" maxZoom={18} />
         {alternates.map((line, i) => (
-          <Polyline key={`alt-${i}`} positions={line} pathOptions={{ color: tokens.primary, weight: 7, opacity: 0.85 }} />
+          <Polyline key={`alt-${i}`} positions={line} pathOptions={{ color: tokens.periwinkle, weight: 7, opacity: 0.85 }} />
         ))}
         {roads.map((road) => {
           const status = statusOf(road.id);

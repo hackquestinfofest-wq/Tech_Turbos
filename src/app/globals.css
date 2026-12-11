@@ -1,55 +1,64 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* No dark theme yet: shadcn dark: styles apply only under an explicit .dark class */
+@custom-variant dark (&:is(.dark *));
+
 /*
- * SaarthiLink colour tokens — mirror of src/theme/tokens.ts.
- * Only these values may appear in the UI. Status colours are semantic only.
+ * SaarthiLink theme: Imperium Networks (imperiumnetworks.in), mirror of
+ * src/theme/tokens.ts. Road status colours are SPEC.md's and semantic only.
  */
 :root {
-  --sl-primary: #1565C0;
-  --sl-primary-dark: #0D47A1;
-  --sl-primary-light: #E3F2FD;
+  --sl-primary: #7445D1;
+  --sl-violet: #8B2CF5;
+  --sl-pink: #FF4FD8;
+  --sl-periwinkle: #7F8CF8;
+  --sl-lavender: #E9D5FF;
+  --sl-surface-alt: #F8F5FF;
+  --sl-line: #ECE6F7;
   --sl-background: #FFFFFF;
-  --sl-text: #1A1A1A;
-  --sl-text-muted: #5F6368;
+  --sl-ink: #0B0B12;
+  --sl-text: #4A4A5A;
+  --sl-text-muted: #6B6B7B;
   --sl-open: #2E7D32;
   --sl-unverified: #F9A825;
   --sl-blocked: #C62828;
 
-  /*
-   * Material 3 surface roles (Gmail-style), built only as tints of the tokens
-   * above. See DECISIONS.md.
-   */
-  --sl-surface: color-mix(in srgb, var(--sl-primary-light) 30%, var(--sl-background));
-  --sl-surface-container: color-mix(in srgb, var(--sl-primary-light) 70%, var(--sl-background));
-  --sl-secondary-container: color-mix(in srgb, var(--sl-primary) 16%, var(--sl-primary-light));
-  --sl-active: color-mix(in srgb, var(--sl-primary) 9%, var(--sl-primary-light));
-  --sl-outline: color-mix(in srgb, var(--sl-text-muted) 55%, var(--sl-background));
-  --sl-outline-variant: color-mix(in srgb, var(--sl-text-muted) 22%, var(--sl-background));
-  --sl-state-hover: color-mix(in srgb, var(--sl-text) 6%, transparent);
+  /* Derived roles: tints of the tokens above only */
+  --sl-active: color-mix(in srgb, var(--sl-primary) 11%, var(--sl-background));
+  --sl-surface-container: color-mix(in srgb, var(--sl-lavender) 35%, var(--sl-background));
+  --sl-outline: color-mix(in srgb, var(--sl-text-muted) 45%, var(--sl-background));
+  --sl-state-hover: color-mix(in srgb, var(--sl-primary) 7%, transparent);
+  --sl-grad-brand: linear-gradient(135deg, var(--sl-pink), var(--sl-violet) 50%, var(--sl-periwinkle));
+  --sl-grad-soft: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--sl-pink) 12%, var(--sl-background)),
+    color-mix(in srgb, var(--sl-violet) 9%, var(--sl-background)) 50%,
+    color-mix(in srgb, var(--sl-periwinkle) 12%, var(--sl-background))
+  );
+  --sl-shadow-card: 0 1px 2px rgb(11 11 18 / 0.04), 0 12px 32px -16px rgb(116 69 209 / 0.25);
+  --sl-shadow-glow: 0 10px 28px -8px rgb(139 44 245 / 0.5);
 
-  /* shadcn/ui variables mapped onto the tokens above */
+  /* shadcn/ui variables mapped onto the tokens */
   --background: var(--sl-background);
   --foreground: var(--sl-text);
   --card: var(--sl-background);
   --card-foreground: var(--sl-text);
   --popover: var(--sl-background);
   --popover-foreground: var(--sl-text);
-  --primary: var(--sl-primary-dark);
+  --primary: var(--sl-primary);
   --primary-foreground: var(--sl-background);
-  --secondary: var(--sl-primary-light);
-  --secondary-foreground: var(--sl-primary-dark);
-  --muted: var(--sl-primary-light);
+  --secondary: var(--sl-active);
+  --secondary-foreground: var(--sl-primary);
+  --muted: var(--sl-surface-alt);
   --muted-foreground: var(--sl-text-muted);
-  --accent: var(--sl-primary-light);
-  --accent-foreground: var(--sl-primary-dark);
+  --accent: var(--sl-active);
+  --accent-foreground: var(--sl-primary);
   --destructive: var(--sl-blocked);
-  --border: var(--sl-outline-variant);
+  --border: var(--sl-line);
   --input: var(--sl-outline);
   --ring: var(--sl-primary);
   --radius: 1rem;
-  --sl-elev-1: 0 1px 2px 0 rgb(26 26 26 / 0.18), 0 1px 3px 1px rgb(26 26 26 / 0.1);
-  --sl-elev-3: 0 4px 8px 3px rgb(26 26 26 / 0.1), 0 1px 3px 0 rgb(26 26 26 / 0.2);
 }
 
 @theme inline {
@@ -73,29 +82,64 @@
   --color-ring: var(--ring);
 
   --color-brand: var(--sl-primary);
-  --color-brand-dark: var(--sl-primary-dark);
-  --color-brand-light: var(--sl-primary-light);
-  --color-ink: var(--sl-text);
+  --color-violet: var(--sl-violet);
+  --color-pink: var(--sl-pink);
+  --color-periwinkle: var(--sl-periwinkle);
+  --color-lavender: var(--sl-lavender);
+  --color-line: var(--sl-line);
+  --color-ink: var(--sl-ink);
+  --color-body: var(--sl-text);
   --color-ink-muted: var(--sl-text-muted);
-  --color-surface: var(--sl-surface);
+  --color-surface: var(--sl-surface-alt);
   --color-surface-container: var(--sl-surface-container);
-  --color-secondary-container: var(--sl-secondary-container);
   --color-active: var(--sl-active);
   --color-outline: var(--sl-outline);
-  --color-outline-variant: var(--sl-outline-variant);
+  --color-outline-variant: var(--sl-line);
   --color-state-hover: var(--sl-state-hover);
-  --shadow-elev-1: var(--sl-elev-1);
-  --shadow-elev-3: var(--sl-elev-3);
   --color-status-open: var(--sl-open);
   --color-status-unverified: var(--sl-unverified);
   --color-status-blocked: var(--sl-blocked);
+  /* Earlier names still used by components, now on the new theme */
+  --color-brand-dark: var(--sl-primary);
+  --color-brand-light: var(--sl-active);
+  --color-secondary-container: var(--sl-active);
+
+  --shadow-card: var(--sl-shadow-card);
+  --shadow-glow: var(--sl-shadow-glow);
+  --shadow-elev-1: var(--sl-shadow-card);
+  --shadow-elev-3: var(--sl-shadow-glow);
 
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans: Roboto, "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+/* White card, hairline lavender border, soft purple shadow */
+@utility card {
+  background-color: var(--sl-background);
+  border: 1px solid var(--sl-line);
+  border-radius: 1.5rem;
+  box-shadow: var(--sl-shadow-card);
+}
+
+@utility bg-grad-brand {
+  background-image: var(--sl-grad-brand);
+}
+
+@utility bg-grad-soft {
+  background-image: var(--sl-grad-soft);
+}
+
+/* Gradient headline text, as on imperiumnetworks.in */
+@utility text-gradient {
+  background-image: var(--sl-grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @layer base {
@@ -107,12 +151,17 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-surface text-foreground font-sans;
+    @apply bg-surface text-body font-sans;
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: hidden;
   }
-  /* Visible focus for keyboard users on every interactive element */
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+  }
   :focus-visible {
     outline: 3px solid var(--sl-primary);
     outline-offset: 2px;

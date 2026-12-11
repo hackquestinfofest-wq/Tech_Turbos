@@ -30,8 +30,8 @@ export function StatusPill({ status, size = "md", className }: { status: RoadSta
     <span
       data-status={status}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg border bg-background font-medium whitespace-nowrap text-ink",
-        size === "lg" ? "h-10 px-3 text-lg" : "h-8 px-2.5 text-base",
+        "inline-flex items-center gap-1.5 rounded-full border-[1.5px] bg-background font-semibold whitespace-nowrap text-ink",
+        size === "lg" ? "h-10 px-4 text-lg" : "h-8 px-3 text-base",
         colour,
         className,
       )}

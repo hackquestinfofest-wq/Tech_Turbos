@@ -41,7 +41,7 @@ function AlertsScreenBody() {
       {mine.length === 0 ? (
         <EmptyState message={t("empty.noAlerts")} icon={BellOff} />
       ) : (
-        <div className="rounded-3xl bg-background p-2">
+        <div className="card p-2">
           <ShowMoreList
             items={mine}
             getKey={(a) => a.id}

@@ -58,7 +58,7 @@ export function StepRoad({ roads, onPick }: { roads: Road[]; onPick: (road: Road
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("report.searchPlaceholder")}
-            className="rounded-full border-0 bg-surface-container pl-12"
+            className="rounded-full border-line bg-background pl-12 shadow-card"
           />
         </span>
       </label>

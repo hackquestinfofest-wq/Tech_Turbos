@@ -11,8 +11,8 @@ import { NAV_ITEMS, isActive, type NavItem } from "./nav-items";
 const byHref = (href: string) => NAV_ITEMS.find((i) => i.href === href)!;
 
 /**
- * Material 3 navigation bar for phones (< 768px): Home, Assistant, Report
- * (centre, elevated FAB), Alerts, and Profile for residents or More for staff.
+ * Phone tab bar (< 768px): frosted white, purple active pill, and a raised
+ * gradient Report button in the centre. Profile for residents, More for staff.
  */
 export function BottomNav() {
   const t = useTranslations("nav");
@@ -21,48 +21,42 @@ export function BottomNav() {
   const [moreOpen, setMoreOpen] = useState(false);
   const staff = STAFF_ROLES.includes(role);
 
+  const tab = (label: string, icon: React.ReactNode, active: boolean) => (
+    <>
+      <span className={cn("flex h-8 w-14 items-center justify-center rounded-full transition-colors", active ? "bg-active text-brand" : "text-ink-muted group-hover:bg-state-hover")}>
+        {icon}
+      </span>
+      <span className={cn("max-w-full truncate text-base leading-tight", active ? "font-semibold text-brand" : "text-ink-muted")}>{label}</span>
+    </>
+  );
+
   const destination = (item: NavItem) => {
-    const label = item.href === "/assistant" ? "assistantShort" : item.label;
     const active = isActive(pathname, item.href);
     return (
-      <Link
-        href={item.href}
-        aria-current={active ? "page" : undefined}
-        className="group flex min-h-16 flex-col items-center justify-center gap-1 px-0.5"
-      >
-        <span className={cn("flex h-8 w-14 items-center justify-center rounded-full transition-colors", active ? "bg-active" : "group-hover:bg-state-hover")}>
-          <item.icon aria-hidden filled={active} className={cn("size-6", active ? "text-brand-dark" : "text-ink-muted")} />
-        </span>
-        <span className={cn("max-w-full truncate text-base leading-tight", active ? "font-bold text-ink" : "text-ink-muted")}>{t(label)}</span>
+      <Link href={item.href} aria-current={active ? "page" : undefined} className="group flex min-h-16 flex-col items-center justify-center gap-1 px-0.5">
+        {tab(t(item.href === "/assistant" ? "assistantShort" : item.label), <item.icon aria-hidden filled={active} className="size-6" />, active)}
       </Link>
     );
   };
 
   return (
-    <nav aria-label={t("main")} className="fixed inset-x-0 bottom-0 z-40 bg-surface-container pb-[env(safe-area-inset-bottom)] md:hidden">
-      <ul className="grid grid-cols-5 items-end px-1 pt-1 pb-1">
+    <nav aria-label={t("main")} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+      <ul className="grid grid-cols-5 items-end px-1 py-1">
         <li>{destination(byHref("/"))}</li>
         <li>{destination(byHref("/assistant"))}</li>
         <li className="flex justify-center">
-          <Link
-            href="/report"
-            aria-current={isActive(pathname, "/report") ? "page" : undefined}
-            className="-mt-6 flex flex-col items-center gap-1"
-          >
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-dark text-background shadow-elev-3">
+          <Link href="/report" aria-current={isActive(pathname, "/report") ? "page" : undefined} className="-mt-7 flex flex-col items-center gap-1">
+            <span className="flex size-14 items-center justify-center rounded-full bg-grad-brand text-background shadow-glow ring-4 ring-background">
               <SquarePen aria-hidden className="size-6" />
             </span>
-            <span className="text-base leading-tight font-bold text-ink">{t("report")}</span>
+            <span className="text-base leading-tight font-semibold text-ink">{t("report")}</span>
           </Link>
         </li>
         <li>{destination(byHref("/alerts"))}</li>
         <li>
           {staff ? (
             <button type="button" onClick={() => setMoreOpen(true)} aria-haspopup="dialog" className="group flex min-h-16 w-full flex-col items-center justify-center gap-1">
-              <span className="flex h-8 w-14 items-center justify-center rounded-full group-hover:bg-state-hover">
-                <Ellipsis aria-hidden className="size-6 text-ink-muted" />
-              </span>
-              <span className="text-base leading-tight text-ink-muted">{t("more")}</span>
+              {tab(t("more"), <Ellipsis aria-hidden className="size-6" />, false)}
             </button>
           ) : (
             destination(byHref("/profile"))

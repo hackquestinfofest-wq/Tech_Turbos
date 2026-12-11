@@ -23,8 +23,8 @@ export function AccountSection() {
   const { role } = useSession();
 
   return (
-    <section aria-labelledby="account" className="flex flex-col gap-3 rounded-3xl bg-background p-5">
-      <h2 id="account" className="text-lg font-medium text-ink">{t("account")}</h2>
+    <section aria-labelledby="account" className="flex flex-col gap-3 card p-5">
+      <h2 id="account" className="text-xl font-semibold">{t("account")}</h2>
       {demo ? (
         <div className="flex flex-col gap-2">
           <label htmlFor="role" className="text-base font-medium text-ink">{t("role")}</label>

@@ -32,7 +32,7 @@ function ProfileBody() {
   return (
     <>
       <PageHeader title={t("profile.title")} />
-      <section className="grid gap-5 rounded-3xl bg-background p-5 md:grid-cols-2">
+      <section className="grid gap-5 card p-5 md:grid-cols-2">
         <Field id="lang" label={t("profile.language")}>
           <Select value={locale} onValueChange={(l) => router.replace(pathname, { locale: l as Locale })}>
             <SelectTrigger id="lang" className="w-full rounded-full">
@@ -65,13 +65,13 @@ function ProfileBody() {
 
       <OfflineSection />
 
-      <section aria-labelledby="sos" className="flex flex-col gap-3 rounded-3xl bg-background p-5">
-        <h2 id="sos" className="text-lg font-medium text-ink">{t("profile.emergency")}</h2>
+      <section aria-labelledby="sos" className="flex flex-col gap-3 card p-5">
+        <h2 id="sos" className="text-xl font-semibold">{t("profile.emergency")}</h2>
         <div className="flex flex-wrap gap-3">
-          <a href="tel:108" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-dark px-5 text-base font-medium text-background">
+          <a href="tel:108" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-5 text-base font-medium text-background">
             <Phone aria-hidden className="size-5" /> {t("assistant.ambulance")}
           </a>
-          <a href="tel:112" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-dark px-5 text-base font-medium text-background">
+          <a href="tel:112" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-5 text-base font-medium text-background">
             <Phone aria-hidden className="size-5" /> {t("assistant.emergency")}
           </a>
         </div>

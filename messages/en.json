@@ -30,7 +30,8 @@
     "audit": "Audit log",
     "roles": "Roles",
     "examples": "Component examples",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "manage": "Manage"
   },
   "network": {
     "label": "Network",

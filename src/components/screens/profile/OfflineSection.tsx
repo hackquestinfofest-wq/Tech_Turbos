@@ -39,8 +39,8 @@ export function OfflineSection() {
   }
 
   return (
-    <section aria-labelledby="offline" className="flex flex-col gap-4 rounded-3xl bg-background p-5">
-      <h2 id="offline" className="text-lg font-medium text-ink">{t("profile.offline")}</h2>
+    <section aria-labelledby="offline" className="flex flex-col gap-4 card p-5">
+      <h2 id="offline" className="text-xl font-semibold">{t("profile.offline")}</h2>
       {saved && progress === null ? (
         <p className="flex items-center gap-2 text-base text-ink">
           <Check aria-hidden className="size-5 text-status-open" /> {t("profile.downloaded")}

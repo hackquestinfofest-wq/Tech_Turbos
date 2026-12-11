@@ -8,15 +8,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:shadow-elev-1 hover:bg-[color-mix(in_srgb,var(--sl-primary-dark),var(--sl-text)_12%)]",
-        outline: "border-outline bg-transparent text-brand-dark hover:bg-active",
-        secondary: "bg-secondary-container text-ink hover:shadow-elev-1",
-        ghost: "text-brand-dark hover:bg-active",
-        destructive: "bg-status-blocked text-background hover:shadow-elev-1",
+        default: "bg-primary font-semibold text-primary-foreground shadow-glow hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--sl-primary),var(--sl-ink)_14%)]",
+        outline: "border-line bg-background font-semibold text-ink hover:border-brand hover:text-brand",
+        secondary: "bg-active font-semibold text-brand hover:bg-[color-mix(in_srgb,var(--sl-primary)_18%,var(--sl-background))]",
+        ghost: "font-semibold text-brand hover:bg-active",
+        destructive: "bg-status-blocked font-semibold text-background hover:-translate-y-0.5",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "min-h-12 gap-2 px-5 text-base",
+        default: "min-h-12 gap-2 px-6 text-base",
         xs: "min-h-12 gap-1 px-3 text-base",
         sm: "min-h-12 gap-1.5 px-4 text-base",
         lg: "min-h-14 gap-2 px-6 text-lg",

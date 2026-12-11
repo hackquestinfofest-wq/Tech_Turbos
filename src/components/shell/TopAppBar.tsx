@@ -1,14 +1,15 @@
 "use client";
+import { MapPinned } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { NetworkPill } from "@/components/common/NetworkBanner";
 import { Link } from "@/i18n/navigation";
 import { useAppState } from "@/lib/data/store";
 import { useSession } from "@/lib/session";
-import { AppLogo } from "./AppLogo";
+import { AppLogo, Wordmark } from "./AppLogo";
 
 /**
- * Gmail-style top bar: a rounded "search bar" pill on the surface colour,
- * with the village name and the network status. Profile avatar on the right.
+ * Frosted white top bar, as on imperiumnetworks.in: wordmark on phones,
+ * the village as a lavender pill, network status, and the profile avatar.
  */
 export function TopAppBar() {
   const t = useTranslations();
@@ -18,26 +19,31 @@ export function TopAppBar() {
   const initial = (displayName ?? t(`profile.role${roleKey(role)}`)).charAt(0).toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 bg-surface pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex w-full max-w-[1200px] items-center gap-2 px-3 py-2 md:px-6 md:py-3">
-        <div className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-full bg-surface-container py-1 pr-2 pl-4 md:max-w-3xl">
-          <Link href="/" aria-label={t("app.name")} className="shrink-0 rounded-full md:hidden">
-            <AppLogo className="size-8" />
-          </Link>
-          <div className="flex min-w-0 flex-1 flex-col leading-tight">
-            <span className="truncate text-lg font-medium text-ink" data-testid="village-name">
+    <header className="sticky top-0 z-30 border-b border-line bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+      <div className="mx-auto flex min-h-16 w-full max-w-[1200px] items-center gap-2 px-4 md:min-h-[72px] md:px-8">
+        <Link href="/" aria-label={t("app.name")} className="flex shrink-0 items-center gap-2 md:hidden">
+          <AppLogo className="size-8" />
+          <Wordmark name={t("app.name")} className="text-xl max-[389px]:sr-only" />
+        </Link>
+        <div className="hidden min-w-0 items-center gap-2 rounded-full border border-line bg-background py-1.5 pr-4 pl-2 shadow-card md:flex">
+          <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-active text-brand">
+            <MapPinned className="size-5" />
+          </span>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-display text-lg font-semibold text-ink" data-testid="village-name">
               {village?.name ?? t("app.name")}
             </span>
-            <span className="truncate text-base text-ink-muted max-[380px]:hidden">{t("app.tagline")}</span>
-          </div>
-          <NetworkPill />
+            <span className="truncate text-base text-ink-muted">{t("app.tagline")}</span>
+          </span>
         </div>
+        <span className="flex-1" />
+        <NetworkPill />
         <Link
           href="/profile"
           aria-label={t("nav.profile")}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-state-hover"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full"
         >
-          <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-brand-dark text-lg font-medium text-background">
+          <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-grad-brand font-display text-lg font-semibold text-background ring-2 ring-background shadow-glow">
             {initial}
           </span>
         </Link>

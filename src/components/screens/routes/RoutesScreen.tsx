@@ -40,7 +40,7 @@ function RoutesScreenBody() {
         {ranked.map(({ route, km, minutes, safety, lastCheckedAt }) => {
           const sent = requested.includes(route.id);
           return (
-            <li key={route.id} className="flex flex-col gap-3 rounded-3xl bg-background p-5">
+            <li key={route.id} className="flex flex-col gap-3 card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-[1.375rem] leading-tight text-ink">{t("routes.to", { place: route.toPlace })}</h2>
                 <SafetyBadge safety={safety} />

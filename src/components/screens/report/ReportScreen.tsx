@@ -70,7 +70,7 @@ function ReportFlow() {
   return (
     <>
       <PageHeader title={t("report.title")} />
-      <section aria-labelledby="step-title" className="flex flex-col gap-5 rounded-3xl bg-background p-5 md:p-6">
+      <section aria-labelledby="step-title" className="flex flex-col gap-5 card p-5 md:p-6">
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2" aria-hidden>
             {[1, 2, 3].map((n) => (
@@ -125,7 +125,7 @@ function ChoiceButton({ icon: Icon, iconClass, label, onClick }: { icon: typeof 
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-24 items-center gap-4 rounded-3xl border border-outline-variant bg-background px-6 text-left text-xl font-medium text-ink transition-shadow hover:shadow-elev-1 active:bg-surface-container"
+      className="flex min-h-24 items-center gap-4 card px-6 text-left text-xl font-medium text-ink transition-shadow hover:shadow-elev-1 active:bg-surface-container"
     >
       <Icon aria-hidden className={`size-10 shrink-0 ${iconClass}`} />
       {label}

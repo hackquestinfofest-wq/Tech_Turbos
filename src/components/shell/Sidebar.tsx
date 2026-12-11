@@ -4,12 +4,12 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
-import { AppLogo } from "./AppLogo";
+import { AppLogo, Wordmark } from "./AppLogo";
 import { isActive, itemsForRole } from "./nav-items";
 
 const RESIDENT_HREFS = ["/", "/assistant", "/alerts", "/map", "/routes"];
 
-/** Gmail-style navigation drawer (>= 768px) with a "Compose"-style Report button. */
+/** Side navigation (>= 768px): white panel, gradient Report button, lavender active pill. */
 export function Sidebar() {
   const t = useTranslations();
   const pathname = usePathname();
@@ -26,8 +26,8 @@ export function Sidebar() {
           href={item.href}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "flex min-h-12 items-center gap-4 rounded-full px-4 text-base",
-            active ? "bg-active font-bold text-brand-dark" : "text-ink hover:bg-state-hover",
+            "flex min-h-12 items-center gap-3.5 rounded-full px-4 text-base font-medium transition-colors",
+            active ? "bg-active text-brand" : "text-body hover:bg-state-hover hover:text-ink",
           )}
         >
           <item.icon aria-hidden filled={active} className="size-6 shrink-0" />
@@ -38,24 +38,30 @@ export function Sidebar() {
   };
 
   return (
-    <nav aria-label={t("nav.main")} className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto bg-surface px-3 pb-4 md:flex">
-      <Link href="/" className="flex min-h-16 items-center gap-3 rounded-full px-3">
+    <nav
+      aria-label={t("nav.main")}
+      className="sticky top-0 hidden h-dvh w-68 shrink-0 flex-col overflow-y-auto border-r border-line bg-background/80 px-4 pb-6 backdrop-blur-xl md:flex"
+    >
+      <Link href="/" className="flex min-h-[72px] items-center gap-2.5 px-2">
         <AppLogo className="size-9" />
-        <span className="text-[1.375rem] text-ink-muted">{t("app.name")}</span>
+        <Wordmark name={t("app.name")} className="text-[1.375rem]" />
       </Link>
       <Link
         href="/report"
         aria-current={isActive(pathname, "/report") ? "page" : undefined}
-        className="my-3 flex min-h-14 w-fit items-center gap-3 rounded-2xl bg-secondary-container px-5 pr-7 text-base font-medium text-ink transition-shadow hover:shadow-elev-1"
+        className="mt-2 mb-5 flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-brand px-6 text-base font-semibold text-background shadow-glow transition-transform hover:-translate-y-0.5"
       >
-        <SquarePen aria-hidden className="size-6" />
+        <SquarePen aria-hidden className="size-5" />
         {t("nav.report")}
       </Link>
-      <ul className="flex flex-col">{main.map(row)}</ul>
+      <ul className="flex flex-col gap-1">{main.map(row)}</ul>
       {staff.length > 0 && (
         <>
-          <hr className="mx-4 my-3 border-outline-variant" />
-          <ul className="flex flex-col">{staff.map(row)}</ul>
+          <p className="mt-6 mb-2 flex items-center gap-2 px-4 text-base font-semibold text-brand">
+            <span aria-hidden className="h-px w-5 bg-brand" />
+            {t("nav.manage")}
+          </p>
+          <ul className="flex flex-col gap-1">{staff.map(row)}</ul>
         </>
       )}
     </nav>

@@ -22,7 +22,7 @@ const seed = createSeed(NOW);
 
 function Example({ name, children }: { name: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-background p-5">
+    <section className="flex flex-col gap-3 card p-5">
       <h2 className="font-mono text-base text-ink-muted">{name}</h2>
       <div className="flex flex-wrap items-start gap-3">{children}</div>
     </section>

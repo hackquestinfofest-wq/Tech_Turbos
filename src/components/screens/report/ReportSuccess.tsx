@@ -19,14 +19,14 @@ export function ReportSuccess({ reportId, onAnother }: { reportId: string; onAno
 
   return (
     <>
-      <section role="status" className="flex flex-col items-start gap-4 rounded-3xl bg-background p-6">
+      <section role="status" className="flex flex-col items-start gap-4 card p-6">
         <CircleCheck aria-hidden className="size-12 text-status-open" />
         <h1 className="text-[1.75rem] leading-tight text-ink">{t("report.success")}</h1>
         {latest && <SyncBadge status={latest.syncStatus} />}
         <Button onClick={onAnother}>{t("report.reportAnother")}</Button>
       </section>
-      <section aria-labelledby="mine-title" className="flex flex-col gap-2 rounded-3xl bg-background p-5">
-        <h2 id="mine-title" className="text-lg font-medium text-ink">{t("report.yourReports")}</h2>
+      <section aria-labelledby="mine-title" className="flex flex-col gap-2 card p-5">
+        <h2 id="mine-title" className="text-xl font-semibold">{t("report.yourReports")}</h2>
         <ShowMoreList
           items={mine}
           getKey={(r) => r.id}

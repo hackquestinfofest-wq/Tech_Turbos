@@ -53,7 +53,7 @@ export function RoadCard({
   );
 
   if (!onSelect) {
-    return <article className={cn("flex flex-col gap-2 p-4", flat ? "" : "rounded-3xl bg-background")}>{body}</article>;
+    return <article className={cn("flex flex-col gap-2 p-4", flat ? "" : "card")}>{body}</article>;
   }
   return (
     <button
@@ -61,7 +61,7 @@ export function RoadCard({
       onClick={() => onSelect(road)}
       className={cn(
         "flex w-full items-center gap-3 p-4 text-left",
-        flat ? "rounded-2xl hover:bg-state-hover active:bg-surface-container" : "rounded-3xl bg-background transition-shadow hover:shadow-elev-1 active:bg-surface-container",
+        flat ? "rounded-2xl hover:bg-state-hover active:bg-surface-container" : "card transition-shadow hover:shadow-elev-1 active:bg-surface-container",
       )}
     >
       <div className="flex flex-1 flex-col gap-2">{body}</div>
