@@ -22,7 +22,7 @@ export function TopAppBar() {
     <header className="sticky top-0 z-30 border-b border-line bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
       <div className="mx-auto flex min-h-16 w-full max-w-[1200px] items-center gap-2 px-4 md:min-h-[72px] md:px-8">
         <Link href="/" aria-label={t("app.name")} className="flex shrink-0 items-center gap-2 md:hidden">
-          <AppLogo className="size-8" />
+          <AppLogo className="size-10" />
           <Wordmark name={t("app.name")} className="text-xl max-[389px]:sr-only" />
         </Link>
         <div className="hidden min-w-0 items-center gap-2 rounded-full border border-line bg-background py-1.5 pr-4 pl-2 shadow-card md:flex">

@@ -1,13 +1,13 @@
 /**
- * SaarthiLink colours: the Imperium Networks theme (imperiumnetworks.in),
- * chosen by the product owner to replace the original SPEC.md blues.
+ * SaarthiLink colours: the Imperium Networks theme (imperiumnetworks.in) with
+ * blue actions taken from the SaarthiLink logo's water, chosen by the product owner.
  * Road status colours stay as SPEC.md defines them: semantic only, never decoration.
  * globals.css mirrors these values; tokens.test.ts keeps them in sync.
  */
 export const brand = {
-  primary: "#7445D1", // Imperium purple: primary actions
-  violet: "#8B2CF5",
-  pink: "#FF4FD8",
+  primary: "#0A5BC4", // logo blue: primary actions
+  sky: "#0098D8", // light end of the logo's water
+  deep: "#003E9C", // dark end of the logo's water
   periwinkle: "#7F8CF8", // alternate roads on the map ("blue")
   lavender: "#E9D5FF",
   surfaceAlt: "#F8F5FF", // app background

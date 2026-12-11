@@ -43,7 +43,7 @@ export function Sidebar() {
       className="sticky top-0 hidden h-dvh w-68 shrink-0 flex-col overflow-y-auto border-r border-line bg-background/80 px-4 pb-6 backdrop-blur-xl md:flex"
     >
       <Link href="/" className="flex min-h-[72px] items-center gap-2.5 px-2">
-        <AppLogo className="size-9" />
+        <AppLogo className="size-11" />
         <Wordmark name={t("app.name")} className="text-[1.375rem]" />
       </Link>
       <Link

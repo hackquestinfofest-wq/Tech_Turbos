@@ -5,13 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * SaarthiLink theme: Imperium Networks (imperiumnetworks.in), mirror of
+ * SaarthiLink theme: Imperium Networks layout and type, blue from the logo; mirror of
  * src/theme/tokens.ts. Road status colours are SPEC.md's and semantic only.
  */
 :root {
-  --sl-primary: #7445D1;
-  --sl-violet: #8B2CF5;
-  --sl-pink: #FF4FD8;
+  --sl-primary: #0A5BC4;
+  --sl-sky: #0098D8;
+  --sl-deep: #003E9C;
   --sl-periwinkle: #7F8CF8;
   --sl-lavender: #E9D5FF;
   --sl-surface-alt: #F8F5FF;
@@ -29,15 +29,15 @@
   --sl-surface-container: color-mix(in srgb, var(--sl-lavender) 35%, var(--sl-background));
   --sl-outline: color-mix(in srgb, var(--sl-text-muted) 45%, var(--sl-background));
   --sl-state-hover: color-mix(in srgb, var(--sl-primary) 7%, transparent);
-  --sl-grad-brand: linear-gradient(135deg, var(--sl-pink), var(--sl-violet) 50%, var(--sl-periwinkle));
+  --sl-grad-brand: linear-gradient(135deg, var(--sl-sky), var(--sl-primary) 55%, var(--sl-deep));
   --sl-grad-soft: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--sl-pink) 12%, var(--sl-background)),
-    color-mix(in srgb, var(--sl-violet) 9%, var(--sl-background)) 50%,
+    color-mix(in srgb, var(--sl-sky) 10%, var(--sl-background)),
+    color-mix(in srgb, var(--sl-lavender) 40%, var(--sl-background)) 50%,
     color-mix(in srgb, var(--sl-periwinkle) 12%, var(--sl-background))
   );
-  --sl-shadow-card: 0 1px 2px rgb(11 11 18 / 0.04), 0 12px 32px -16px rgb(116 69 209 / 0.25);
-  --sl-shadow-glow: 0 10px 28px -8px rgb(139 44 245 / 0.5);
+  --sl-shadow-card: 0 1px 2px rgb(11 11 18 / 0.04), 0 12px 32px -16px rgb(10 91 196 / 0.22);
+  --sl-shadow-glow: 0 10px 28px -8px rgb(10 91 196 / 0.45);
 
   /* shadcn/ui variables mapped onto the tokens */
   --background: var(--sl-background);
@@ -82,8 +82,8 @@
   --color-ring: var(--ring);
 
   --color-brand: var(--sl-primary);
-  --color-violet: var(--sl-violet);
-  --color-pink: var(--sl-pink);
+  --color-sky: var(--sl-sky);
+  --color-deep: var(--sl-deep);
   --color-periwinkle: var(--sl-periwinkle);
   --color-lavender: var(--sl-lavender);
   --color-line: var(--sl-line);

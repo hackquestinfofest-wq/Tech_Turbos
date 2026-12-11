@@ -21,12 +21,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: t("name"),
     description: t("tagline"),
     manifest: "/manifest.webmanifest",
-    icons: { icon: "/icon.svg", apple: "/icon-192.png" },
+    icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: "#7445D1",
+  themeColor: "#0A5BC4",
   width: "device-width",
   initialScale: 1,
 };

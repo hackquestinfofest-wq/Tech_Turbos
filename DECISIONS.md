@@ -21,9 +21,10 @@ Choices made where SPEC.md was open or the environment forced a call. Newest las
 17. *(Superseded by 19.)* **Dark blue for primary actions (user request).** Filled buttons, the Report FAB, the logo, the avatar and the PWA theme colour use the spec's dark blue #0D47A1; #1565C0 stays for map alternates, focus rings and tints. Tonal containers are saturated mixes of #1565C0 into #E3F2FD rather than greyish tints.
 18. **"3 taps" for reporting** is counted on the Report screen: road → status → send. The photo/voice step is optional and sits on the same screen as Send.
 19. **Imperium Networks theme (user request, replaces the SPEC.md blues).** Colours, fonts and shapes follow imperiumnetworks.in:
-    - Colours: purple #7445D1 for primary actions, with a pink #FF4FD8 → violet #8B2CF5 → periwinkle #7F8CF8 gradient for the logo, Report button and avatar. The background is #F8F5FF, card borders #ECE6F7 and tints #E9D5FF. Headings are #0B0B12, body text #4A4A5A and muted text #6B6B7B.
+    - Colours: buttons are blue #0A5BC4 rather than Imperium purple (user request), taken from the water in the SaarthiLink logo. The Report button and avatar use a sky #0098D8 → #0A5BC4 → deep #003E9C gradient from the same water. The background is #F8F5FF, card borders #ECE6F7 and tints #E9D5FF. Headings are #0B0B12, body text #4A4A5A and muted text #6B6B7B.
     - Fonts: Outfit for headings, DM Sans for body text, Noto Sans Devanagari for hi, mr and kok. All are self-hosted through Fontsource.
     - Shapes: white cards with a hairline border and a soft purple shadow; pill buttons; a frosted white top bar and tab bar.
     - Road status colours (green, amber, red) are unchanged from SPEC.md and used only for status. Alternate roads on the map use periwinkle.
     - `src/theme/tokens.ts` is the full palette; `tokens.test.ts` checks that `globals.css` uses no other hex colour.
     - The app has no dark theme, so the shadcn `dark:` variant applies only under an explicit `.dark` class.
+20. **Logo.** The user's artwork (`public/Saarthi Nature Logo with Children and Waves.png`) is the app logo. `public/logo.png` (256px, white made transparent) is shown beside the name, and `icon-192.png`/`icon-512.png` are padded on white for the home screen. The original 1.2 MB file is kept but left out of the offline precache.
