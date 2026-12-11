@@ -5,6 +5,8 @@ import { getFirebase } from "@/lib/firebase/client";
 import { isFirebaseConfigured } from "@/lib/firebase/config";
 import { getState, hydrate, updateSnapshot } from "@/lib/data/store";
 import { logError } from "@/lib/monitor";
+import { fetchGoaPlaces, withGoaPlaces } from "@/lib/data/goa-places";
+import { locate, readoptVillage } from "@/lib/location";
 import { getSession } from "@/lib/session";
 import { startSync } from "@/lib/sync/engine";
 import { DemoUplink, FirestoreUplink } from "@/lib/sync/uplink";
@@ -30,6 +32,13 @@ export function AppBootstrap() {
     void (async () => {
       try {
         await hydrate({ demo });
+        // All Goa villages, clinics and schools; then the device's GPS picks "my village".
+        locate();
+        const goa = await fetchGoaPlaces();
+        if (goa) {
+          updateSnapshot((s) => withGoaPlaces(s, goa));
+          readoptVillage();
+        }
         const fb = getFirebase();
         if (fb) {
           const [{ startAuth }, { startLiveData }] = await Promise.all([

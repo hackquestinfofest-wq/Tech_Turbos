@@ -171,3 +171,9 @@
 **Tested:** 13 unit tests (packet, size limit, channel order, routes never cross a zone, also on the real Goa pack); 12 browser tests (hold needs 3 s, SOS → control room → reply, airplane mode after first visit, zone source/review shown, no technical text, fits 360 px and desktop). Full suites: 159 unit, 76 browser passing.
 
 **Left:** real channels (need vendor, band, hardware), real danger-zone data with a reviewer, Capacitor Android build with native GPS, HTTPS for phones over the hub's Wi-Fi, review of the Hindi, Marathi and Konkani text.
+
+## Simulation: roles, GPS village, SOS button (2026-12-11)
+- Simulation mode is the default: any role is chosen in Profile, no sign-in (#59).
+- All Goa villages load from the map pack; the phone's GPS picks the nearest one. No village picker, no "Add village" (#60).
+- Red SOS button in the top bar on every resident screen, and an SOS card at the top of Home.
+- Checks: tsc, eslint, vitest 159/159, Playwright 76 passed (54 skipped by screen size).

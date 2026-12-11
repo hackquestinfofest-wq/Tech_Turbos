@@ -2,6 +2,7 @@
 import { MapPinned } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { NetworkPill } from "@/components/common/NetworkBanner";
+import { SosLink } from "@/components/common/SosLink";
 import { Link } from "@/i18n/navigation";
 import { useAppState } from "@/lib/data/store";
 import { useSession } from "@/lib/session";
@@ -23,7 +24,7 @@ export function TopAppBar() {
       <div className="mx-auto flex min-h-16 w-full max-w-[1200px] items-center gap-2 px-4 md:min-h-[72px] md:px-8">
         <Link href="/" aria-label={t("app.name")} className="flex shrink-0 items-center gap-2 md:hidden">
           <AppLogo className="size-10" />
-          <Wordmark name={t("app.name")} className="text-xl max-[389px]:sr-only" />
+          <Wordmark name={t("app.name")} className="text-xl max-[459px]:sr-only" />
         </Link>
         <div className="hidden min-w-0 items-center gap-2 rounded-full border border-line bg-background py-1.5 pr-4 pl-2 shadow-card md:flex">
           <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-active text-brand">
@@ -37,6 +38,7 @@ export function TopAppBar() {
           </span>
         </div>
         <span className="flex-1" />
+        <SosLink />
         <NetworkPill />
         <Link
           href="/profile"

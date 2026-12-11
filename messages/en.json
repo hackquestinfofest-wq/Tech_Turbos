@@ -31,7 +31,8 @@
     "roles": "Roles",
     "examples": "Component examples",
     "signIn": "Sign in",
-    "manage": "Manage"
+    "manage": "Manage",
+    "sosLabel": "SOS: send your position for help"
   },
   "network": {
     "label": "Sync",
@@ -141,7 +142,10 @@
     "showAlternates": "Show alternate roads",
     "nearestIssues": "Nearest problems",
     "reportRoad": "Report incident",
-    "seeMap": "See map"
+    "seeMap": "See map",
+    "sosTitle": "SOS",
+    "sosBody": "Hold to send your exact position for help",
+    "noRoadsNear": "No road reports near you yet. Nothing here has been checked."
   },
   "map": {
     "title": "Map",
@@ -250,7 +254,7 @@
   "profile": {
     "title": "Profile and settings",
     "language": "Language",
-    "village": "My village",
+    "village": "My village (from GPS)",
     "offline": "Use without signal",
     "downloadMap": "Save village map on phone",
     "downloading": "Saving map… {percent}%",
@@ -278,7 +282,11 @@
     "exported": "{count, plural, one {# report saved to a file.} other {# reports saved to a file.}} Bring it to a place with signal and open it in SaarthiLink.",
     "importSkipped": "{count, plural, one {# was already on this phone or could not be used.} other {# were already on this phone or could not be used.}}",
     "conflicts": "{count, plural, one {# change arrived after a newer check. It is kept for a responder to review.} other {# changes arrived after a newer check. They are kept for a responder to review.}}",
-    "openControlRoom": "Open the control room"
+    "openControlRoom": "Open the control room",
+    "locating": "Finding your position…",
+    "fromGps": "Nearest village to your phone's GPS, accurate to about {m} m.",
+    "noGpsVillage": "No GPS position yet. Allow location to find your village.",
+    "findMe": "Find my location"
   },
   "auth": {
     "title": "Sign in",

@@ -13,6 +13,7 @@ import { useSession } from "@/lib/session";
 import { isMapSaved } from "@/lib/tiles";
 import type { Road } from "@/lib/types";
 import { RoadDetailsSheet } from "./RoadDetailsSheet";
+import { useHere } from "@/lib/location";
 
 export function MapScreen() {
   return (
@@ -30,6 +31,7 @@ function MapScreenBody() {
   const network = useNetworkState();
   const [selected, setSelected] = useState<Road | null>(null);
   const village = villages.find((v) => v.id === villageId);
+  const here = useHere();
 
   // Alternates in blue: routes whose roads are all open.
   const alternates = useMemo(
@@ -47,7 +49,7 @@ function MapScreenBody() {
       <div className="h-[60dvh] min-h-80 card md:h-[70dvh]">
         {village && (
           <LazyRoadMap
-            center={village.center}
+            center={here?.at ?? village.center}
             roads={roads}
             statusOf={(id) => statuses.get(id)?.status ?? "unverified"}
             alternates={alternates}

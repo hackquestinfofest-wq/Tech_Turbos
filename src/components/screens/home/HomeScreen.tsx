@@ -1,7 +1,7 @@
 "use client";
 import { Map as MapIcon, Route, SquarePen } from "@/components/icons";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { EmptyState } from "@/components/common/EmptyState";
 import { NetworkBanner } from "@/components/common/NetworkBanner";
 import { RoadCard } from "@/components/common/RoadCard";
@@ -13,8 +13,20 @@ import { useRoadStatuses, villageStatus } from "@/hooks/useRoadStatuses";
 import { Link } from "@/i18n/navigation";
 import { useAppState } from "@/lib/data/store";
 import { kmToRoad } from "@/lib/geo";
+import { useHere } from "@/lib/location";
+import { SosCard } from "./SosCard";
 import { useSession } from "@/lib/session";
 import type { Road } from "@/lib/types";
+
+const NEAR_KM = 30;
+
+/** Roads within NEAR_KM of a point, nearest first. */
+function nearbyRoads(roads: Road[], from: [number, number]) {
+  return roads
+    .map((road) => ({ road, km: kmToRoad(from, road.geometry) }))
+    .filter((x) => x.km <= NEAR_KM)
+    .sort((a, b) => a.km - b.km);
+}
 
 export function HomeScreen() {
   const t = useTranslations();
@@ -24,25 +36,25 @@ export function HomeScreen() {
   const statuses = useRoadStatuses();
   const [selected, setSelected] = useState<Road | null>(null);
   const village = villages.find((v) => v.id === villageId);
+  const here = useHere();
+  const from = here?.at ?? village?.center;
 
-  const issues = useMemo(() => {
-    if (!village) return [];
-    return roads
-      .filter((r) => statuses.get(r.id)?.status !== "open")
-      .map((r) => ({ road: r, km: kmToRoad(village.center, r.geometry) }))
-      .sort((a, b) => a.km - b.km)
-      .slice(0, 3);
-  }, [roads, statuses, village]);
+  // Roads within 30 km of the device (or of the village when there is no GPS).
+  const near = from ? nearbyRoads(roads, from) : [];
+  const nearRoads = near.map((x) => x.road);
+  const issues = near.filter((x) => statuses.get(x.road.id)?.status !== "open").slice(0, 3);
 
   if (!ready) return <HomeSkeleton />;
 
-  const overall = villageStatus(roads.map((r) => statuses.get(r.id)?.status ?? "unverified"));
-  const blockedCount = roads.filter((r) => statuses.get(r.id)?.status === "blocked").length;
+  // With no roads on record nearby, nothing has been checked: never show "open".
+  const overall = nearRoads.length ? villageStatus(nearRoads.map((r) => statuses.get(r.id)?.status ?? "unverified")) : "unverified";
+  const blockedCount = nearRoads.filter((r) => statuses.get(r.id)?.status === "blocked").length;
 
   return (
     <>
       <h1 className="sr-only">{t("home.title")}</h1>
       <NetworkBanner />
+      <SosCard />
 
       <section aria-labelledby="village-title" className="card relative flex flex-col gap-5 overflow-hidden bg-grad-soft p-5 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -52,7 +64,7 @@ export function HomeScreen() {
           <StatusPill status={overall} size="lg" />
         </div>
         <p className="text-base text-ink-muted">
-          {blockedCount > 0 ? t("home.summaryBlocked", { count: blockedCount }) : overall === "open" ? t("home.summaryOpen") : t("status.unverifiedHint")}
+          {blockedCount > 0 ? t("home.summaryBlocked", { count: blockedCount }) : !nearRoads.length ? t("home.noRoadsNear") : overall === "open" ? t("home.summaryOpen") : t("status.unverifiedHint")}
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild>

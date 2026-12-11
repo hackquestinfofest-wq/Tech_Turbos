@@ -1,5 +1,5 @@
 "use client";
-import { Pencil, Phone, Plus } from "@/components/icons";
+import { Pencil, Phone } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ADMINS, StaffGate } from "@/components/admin/StaffGate";
@@ -7,8 +7,6 @@ import { useScope } from "@/components/admin/useScope";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ShowMoreList } from "@/components/common/ShowMoreList";
 import { Button } from "@/components/ui/button";
-import { newVillage } from "@/lib/data/admin-actions";
-import { useSession } from "@/lib/session";
 import type { Village } from "@/lib/types";
 import { VillageEditor } from "./VillageEditor";
 
@@ -24,22 +22,12 @@ export function VillagesScreen() {
 function VillagesBody() {
   const t = useTranslations();
   const { villages } = useScope();
-  const { role } = useSession();
   const [editing, setEditing] = useState<{ village: Village; isNew: boolean } | null>(null);
 
   return (
     <>
-      <PageHeader
-        title={t("nav.villages")}
-        action={
-          role === "super_admin" && (
-            <Button onClick={() => setEditing({ village: newVillage("", villages[0]?.center ?? [15.99, 73.71]), isNew: true })}>
-              <Plus aria-hidden className="size-5" />
-              {t("admin.addVillage")}
-            </Button>
-          )
-        }
-      />
+      {/* Villages come from the Goa map pack; they are not added by hand. */}
+      <PageHeader title={t("nav.villages")} />
       <section className="card p-2">
         <ShowMoreList
           label={t("nav.villages")}

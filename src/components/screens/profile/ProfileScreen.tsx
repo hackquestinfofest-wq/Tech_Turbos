@@ -6,9 +6,8 @@ import { WhenReady } from "@/components/common/ScreenSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { useAppState } from "@/lib/data/store";
-import { setSession, useSession } from "@/lib/session";
 import { AccountSection } from "./AccountSection";
+import { MyArea } from "./MyArea";
 import { OfflineSection } from "./OfflineSection";
 
 const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", hi: "हिन्दी", mr: "मराठी", kok: "कोंकणी" };
@@ -26,8 +25,6 @@ function ProfileBody() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const villages = useAppState((s) => s.snapshot.villages);
-  const { villageId } = useSession();
 
   return (
     <>
@@ -48,20 +45,7 @@ function ProfileBody() {
             </SelectContent>
           </Select>
         </Field>
-        <Field id="village" label={t("profile.village")}>
-          <Select value={villageId} onValueChange={(v) => setSession({ villageId: v })}>
-            <SelectTrigger id="village" className="w-full rounded-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {villages.map((v) => (
-                <SelectItem key={v.id} value={v.id}>
-                  {v.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
+        <MyArea />
       </section>
 
       <OfflineSection />
