@@ -31,6 +31,17 @@ export function SosScreen() {
 
   const channels = useMemo(() => simulatedChannels(async () => hub), [hub]);
 
+  // An SOS sent before the phone found the hub (saved on the phone only) goes to the hub once it is reachable.
+  const sentPacket = sent?.packet;
+  useEffect(() => {
+    if (hub?.kind !== "server" || !sentPacket) return;
+    const id = sentPacket.split("|")[2];
+    void hub
+      .list()
+      .then((all) => (all.some((r) => r.packet.split("|")[2] === id) ? undefined : hub.postSos(sentPacket, "lora")))
+      .catch(() => undefined);
+  }, [hub, sentPacket]);
+
   // Keep retrying a saved SOS, and check for the control room's reply.
   useEffect(() => {
     if (!hub || !sent) return;

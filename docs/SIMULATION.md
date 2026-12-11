@@ -82,3 +82,5 @@ With `npm run dev` (port 3000) running next to `npm run hub` (port 8080), every 
 2. Phone and laptop on the same Wi-Fi. If Windows asks whether Node.js may use the network, allow it on private networks.
 3. In the app, open SOS (or Control room), scroll to "Village hub address", type that address and tap Connect.
 4. Open the control room on the laptop at `http://localhost:8080/en/control/`. SOS calls from the phone appear there.
+
+If the phone still cannot reach the laptop: event and campus Wi-Fi often stop devices talking to each other (use the phone's hotspot instead), and a firewall rule that blocks all inbound connections (for example one added by another tool's sandbox) blocks the hub too. `npm run hub` logs every request from another device, so you can see whether the phone gets through.
