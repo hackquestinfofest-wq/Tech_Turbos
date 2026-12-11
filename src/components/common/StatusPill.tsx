@@ -1,5 +1,5 @@
 "use client";
-import { CircleCheck, CircleHelp, CircleX, TriangleAlert } from "lucide-react";
+import { CircleCheck, CircleHelp, CircleX, TriangleAlert } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { RoadStatus } from "@/lib/types";

@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { StatusPill } from "./StatusPill";
 import { cn } from "@/lib/utils";

@@ -2,7 +2,7 @@ import {
   Bell, BellRing, Building2, ChartColumn, ClipboardCheck, History, Hospital, House, Inbox,
   LayoutDashboard, Map, MapPinned, MessageCircle, Plus, Route, ShieldCheck, User, Users, Waypoints,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import type { Role } from "@/lib/types";
 
 export interface NavItem {

@@ -1,5 +1,5 @@
 "use client";
-import { CloudOff } from "lucide-react";
+import { CloudOff } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BottomSheet } from "@/components/common/BottomSheet";

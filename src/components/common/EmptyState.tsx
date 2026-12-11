@@ -1,5 +1,5 @@
-import type { LucideIcon } from "lucide-react";
-import { Inbox } from "lucide-react";
+import type { LucideIcon } from "@/components/icons";
+import { Inbox } from "@/components/icons";
 
 /** Explains what is (not) here and what to do next. */
 export function EmptyState({ message, icon: Icon = Inbox, action }: { message: string; icon?: LucideIcon; action?: React.ReactNode }) {

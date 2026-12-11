@@ -17,3 +17,6 @@ Choices made where SPEC.md was open or the environment forced a call. Newest las
 13. **Roles live in custom claims** (`role`, `villages`). Volunteer roster documents use `villageId` as the home village for rule checks.
 14. **Java for the Firestore emulator.** This machine has Java 1.8; current firebase-tools need Java 21+. See PROGRESS.md for whether rules tests could run.
 15. **Translations** for hi/mr/kok were written by the assistant and need review by native speakers, Konkani especially.
+16. **Icons: Google Material Symbols (Outlined, Apache-2.0)**, the set Gmail uses, replacing Lucide at the user's request. `scripts/gen-icons.mjs` inlines only the ~70 icons the app uses into `src/components/icons/symbols.ts`: no icon font download, works offline. Active navigation shows the filled variant, as in Gmail.
+17. **Dark blue for primary actions (user request).** Filled buttons, the Report FAB, the logo, the avatar and the PWA theme colour use the spec's dark blue #0D47A1; #1565C0 stays for map alternates, focus rings and tints. Tonal containers are saturated mixes of #1565C0 into #E3F2FD rather than greyish tints.
+18. **"3 taps" for reporting** is counted on the Report screen: road → status → send. The photo/voice step is optional and sits on the same screen as Send.

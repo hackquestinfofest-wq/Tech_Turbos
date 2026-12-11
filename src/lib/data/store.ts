@@ -22,7 +22,9 @@ const EMPTY: Snapshot = {
   routes: [], audit: [], volunteers: [], alertRules: [], notificationLog: [],
 };
 
-let state: AppState = { ready: false, snapshot: EMPTY, outbox: [], demo: true, refreshedAt: 0 };
+/** What the static HTML was rendered with; used for hydration so it always matches. */
+const SERVER_STATE: AppState = { ready: false, snapshot: EMPTY, outbox: [], demo: true, refreshedAt: 0 };
+let state: AppState = SERVER_STATE;
 const listeners = new Set<() => void>();
 let persistTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -83,12 +85,10 @@ export function resetStore(snapshot: Snapshot = EMPTY) {
   emit();
 }
 
-const getServerState = () => state;
-
 export function useAppState<T>(select: (s: AppState) => T): T {
   return useSyncExternalStore(
     subscribe,
     () => select(state),
-    () => select(getServerState()),
+    () => select(SERVER_STATE),
   );
 }

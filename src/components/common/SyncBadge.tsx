@@ -1,5 +1,5 @@
 "use client";
-import { Check, Clock, Smartphone, TriangleAlert } from "lucide-react";
+import { Check, Clock, Smartphone, TriangleAlert } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import type { SyncStatus } from "@/lib/types";
 

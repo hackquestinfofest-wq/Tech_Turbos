@@ -1,5 +1,5 @@
 "use client";
-import { Info } from "lucide-react";
+import { Info } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { UserErrorKind } from "@/lib/errors";

@@ -37,7 +37,7 @@ export function TopAppBar() {
           aria-label={t("nav.profile")}
           className="flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-state-hover"
         >
-          <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-brand text-lg font-medium text-background">
+          <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-brand-dark text-lg font-medium text-background">
             {initial}
           </span>
         </Link>

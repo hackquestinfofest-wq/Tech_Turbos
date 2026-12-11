@@ -1,5 +1,5 @@
 "use client";
-import { SquarePen } from "lucide-react";
+import { SquarePen } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useSession } from "@/lib/session";
@@ -27,10 +27,10 @@ export function Sidebar() {
           aria-current={active ? "page" : undefined}
           className={cn(
             "flex min-h-12 items-center gap-4 rounded-full px-4 text-base",
-            active ? "bg-secondary-container font-bold text-brand-dark" : "text-ink hover:bg-state-hover",
+            active ? "bg-active font-bold text-brand-dark" : "text-ink hover:bg-state-hover",
           )}
         >
-          <item.icon aria-hidden className="size-5 shrink-0" />
+          <item.icon aria-hidden filled={active} className="size-6 shrink-0" />
           <span className="truncate">{t(`nav.${item.label}`)}</span>
         </Link>
       </li>
@@ -46,7 +46,7 @@ export function Sidebar() {
       <Link
         href="/report"
         aria-current={isActive(pathname, "/report") ? "page" : undefined}
-        className="my-3 flex min-h-14 w-fit items-center gap-3 rounded-2xl bg-secondary-container px-5 pr-7 text-base font-medium text-brand-dark transition-shadow hover:shadow-elev-1"
+        className="my-3 flex min-h-14 w-fit items-center gap-3 rounded-2xl bg-secondary-container px-5 pr-7 text-base font-medium text-ink transition-shadow hover:shadow-elev-1"
       >
         <SquarePen aria-hidden className="size-6" />
         {t("nav.report")}

@@ -31,3 +31,22 @@
 
 **Left**
 - The 1024px breakpoint is covered by the Playwright viewport matrix in Phase 2/7.
+
+## Phase 2: Resident flows ✅
+
+**Built**
+- Home (village status, alternates button, 3 nearest problems as a Gmail-style list, Report), Map (Leaflet; blocked red, alternates blue, open green, unchecked amber dashed; tap a road for a details sheet), Report (3 steps: road by search or GPS → blocked/open → optional photo, voice note and note → send; success message from the spec with live sync status), Alternate roads (up to 3, distance, time, villages passed, safety badge, "Check this route"), Alerts (plain-language status changes), Profile (language, village, save village map for offline, sending status + "Send now", 108/112, account and sample-mode role picker).
+- Every write goes through the outbox; each report shows saved / queued / synced / conflict.
+- Offline map tiles: "Save village map" fills the same cache the service worker serves from.
+- Skeleton loading on every screen; no spinners.
+- UI restyled to Gmail (Material 3) at the user's request: Google Material Symbols, dark blue primary actions (DECISIONS #16–17).
+- Postbuild step `scripts/flatten-rsc.mjs`: Next 16's static export writes prefetch payloads as nested folders but the client requests flat names; without it, plain static hosts return 404s.
+
+**Tested**
+- Vitest: 56 tests (adds tile math and route ranking).
+- Playwright against the production build (`tests/e2e`):
+  - `report-offline`: on a 390px phone, report while offline → "Saved on phone", reload offline still shows 1 waiting, back online → "All reports sent". Passes.
+  - `layout`: every resident screen in en/hi/mr/kok at 360/390/768/1024/1440px has no horizontal scroll; bottom bar on phones, drawer from 768px. 25/25 pass.
+
+**Left**
+- Assistant screen is a stub until Phase 4. Courier export UI arrives in Phase 5. Risk badge arrives in Phase 6.

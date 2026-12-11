@@ -1,5 +1,5 @@
 "use client";
-import { Ellipsis, SquarePen } from "lucide-react";
+import { Ellipsis, SquarePen } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -30,8 +30,8 @@ export function BottomNav() {
         aria-current={active ? "page" : undefined}
         className="group flex min-h-16 flex-col items-center justify-center gap-1 px-0.5"
       >
-        <span className={cn("flex h-8 w-14 items-center justify-center rounded-full transition-colors", active ? "bg-secondary-container" : "group-hover:bg-state-hover")}>
-          <item.icon aria-hidden className={cn("size-6", active ? "text-brand-dark" : "text-ink-muted")} strokeWidth={active ? 2.4 : 2} />
+        <span className={cn("flex h-8 w-14 items-center justify-center rounded-full transition-colors", active ? "bg-active" : "group-hover:bg-state-hover")}>
+          <item.icon aria-hidden filled={active} className={cn("size-6", active ? "text-brand-dark" : "text-ink-muted")} />
         </span>
         <span className={cn("max-w-full truncate text-base leading-tight", active ? "font-bold text-ink" : "text-ink-muted")}>{t(label)}</span>
       </Link>
@@ -49,7 +49,7 @@ export function BottomNav() {
             aria-current={isActive(pathname, "/report") ? "page" : undefined}
             className="-mt-6 flex flex-col items-center gap-1"
           >
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-brand text-background shadow-elev-3">
+            <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-dark text-background shadow-elev-3">
               <SquarePen aria-hidden className="size-6" />
             </span>
             <span className="text-base leading-tight font-bold text-ink">{t("report")}</span>

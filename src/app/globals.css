@@ -20,9 +20,10 @@
    * Material 3 surface roles (Gmail-style), built only as tints of the tokens
    * above. See DECISIONS.md.
    */
-  --sl-surface: color-mix(in srgb, var(--sl-primary-light) 45%, var(--sl-background));
+  --sl-surface: color-mix(in srgb, var(--sl-primary-light) 30%, var(--sl-background));
   --sl-surface-container: color-mix(in srgb, var(--sl-primary-light) 70%, var(--sl-background));
-  --sl-secondary-container: color-mix(in srgb, var(--sl-primary) 18%, var(--sl-background));
+  --sl-secondary-container: color-mix(in srgb, var(--sl-primary) 16%, var(--sl-primary-light));
+  --sl-active: color-mix(in srgb, var(--sl-primary) 9%, var(--sl-primary-light));
   --sl-outline: color-mix(in srgb, var(--sl-text-muted) 55%, var(--sl-background));
   --sl-outline-variant: color-mix(in srgb, var(--sl-text-muted) 22%, var(--sl-background));
   --sl-state-hover: color-mix(in srgb, var(--sl-text) 6%, transparent);
@@ -34,7 +35,7 @@
   --card-foreground: var(--sl-text);
   --popover: var(--sl-background);
   --popover-foreground: var(--sl-text);
-  --primary: var(--sl-primary);
+  --primary: var(--sl-primary-dark);
   --primary-foreground: var(--sl-background);
   --secondary: var(--sl-primary-light);
   --secondary-foreground: var(--sl-primary-dark);
@@ -79,6 +80,7 @@
   --color-surface: var(--sl-surface);
   --color-surface-container: var(--sl-surface-container);
   --color-secondary-container: var(--sl-secondary-container);
+  --color-active: var(--sl-active);
   --color-outline: var(--sl-outline);
   --color-outline-variant: var(--sl-outline-variant);
   --color-state-hover: var(--sl-state-hover);

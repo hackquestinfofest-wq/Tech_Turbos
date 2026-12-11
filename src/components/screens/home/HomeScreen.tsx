@@ -1,5 +1,5 @@
 "use client";
-import { Map as MapIcon, Route, SquarePen } from "lucide-react";
+import { Map as MapIcon, Route, SquarePen } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/common/EmptyState";

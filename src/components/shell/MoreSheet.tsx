@@ -24,10 +24,10 @@ export function MoreSheet({ open, onOpenChange }: { open: boolean; onOpenChange:
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-12 items-center gap-4 rounded-full px-4 py-2 text-base",
-                  active ? "bg-secondary-container font-bold text-brand-dark" : "text-ink hover:bg-state-hover",
+                  active ? "bg-active font-bold text-brand-dark" : "text-ink hover:bg-state-hover",
                 )}
               >
-                <item.icon aria-hidden className="size-5 shrink-0" />
+                <item.icon aria-hidden filled={active} className="size-6 shrink-0" />
                 {t(item.label)}
               </Link>
             </li>

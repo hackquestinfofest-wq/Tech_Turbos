@@ -2,6 +2,9 @@
 // 1. bundle src/sw/sw.ts with esbuild, 2. inject the precache manifest.
 import { build } from "esbuild";
 import { injectManifest } from "@serwist/build";
+import { flattenRsc } from "./flatten-rsc.mjs";
+
+console.log(`Flattened ${flattenRsc("out")} prefetch files`);
 
 const swDest = "out/sw.js";
 

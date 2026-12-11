@@ -1,5 +1,5 @@
 "use client";
-import { MessageSquareText, Wifi, WifiOff } from "lucide-react";
+import { MessageSquareText, Wifi, WifiOff } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useNetworkState, type NetworkState } from "@/lib/network";
 import { cn } from "@/lib/utils";
