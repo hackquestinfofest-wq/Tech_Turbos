@@ -50,6 +50,8 @@ function MapScreenBody() {
         {village && (
           <LazyRoadMap
             center={here?.at ?? village.center}
+            you={here?.at}
+            youLabel={t("map.you")}
             roads={roads}
             statusOf={(id) => statuses.get(id)?.status ?? "unverified"}
             alternates={alternates}

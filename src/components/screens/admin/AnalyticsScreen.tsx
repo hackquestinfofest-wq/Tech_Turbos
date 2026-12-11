@@ -46,7 +46,8 @@ function AnalyticsBody() {
   const scope = useScope();
   const data = useMemo(() => scoped(snapshot, scope.has), [snapshot, scope]);
   const avg = averageMinutesToVerify(data);
-  const perVillage = resolvedPerVillage(data);
+  // Only villages with reports: most of the Goa villages have none yet.
+  const perVillage = resolvedPerVillage(data).filter((v) => v.total > 0);
   const blocked = mostBlockedRoads(data);
   const maxBlocked = Math.max(1, ...blocked.map((b) => b.count));
 

@@ -13,6 +13,7 @@ import { requestedRouteChecks, requestRouteCheck } from "@/lib/data/actions";
 import { useAppState } from "@/lib/data/store";
 import { rankRoutes } from "@/lib/routes";
 import { useSession } from "@/lib/session";
+import { RoutesFromHere } from "@/components/sim/RoutesFromHere";
 import { SafetyBadge } from "./SafetyBadge";
 
 export function RoutesScreen() {
@@ -42,7 +43,7 @@ function RoutesScreenBody() {
   return (
     <>
       <PageHeader title={t("routes.title")} />
-      {ranked.length === 0 && <EmptyState message={t("empty.noRoutes")} icon={Navigation} />}
+      <RoutesFromHere />
       {ranked.length > 0 && checked.length === 0 && <NoCheckedRoad />}
       <ul className="grid gap-4 lg:grid-cols-3">
         {checked.map(({ route, km, minutes, safety, lastCheckedAt }) => (

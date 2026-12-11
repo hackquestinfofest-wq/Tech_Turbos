@@ -5,10 +5,13 @@ import { ChevronLeft, ChevronRight, Square, Volume2, VolumeX } from "@/component
 import { kmBetween } from "@/lib/geo";
 import type { LatLng } from "@/lib/sim/pack";
 import type { Route } from "@/lib/sim/route";
+import { usePractice } from "@/lib/sim/hooks";
 import { useFormat } from "./RoutePanel";
 
 const VOICE: Record<string, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", kok: "hi-IN" };
 const ARRIVED_M = 30;
+/** Further than this from the step's end, the phone is not on this route: no distance, no auto-advance. */
+const OFF_ROUTE_M = 3000;
 
 /** A voice for the language if the phone has one, else any English voice, else the default. */
 function speak(text: string, locale: string) {
@@ -35,6 +38,8 @@ export function Guidance({ route, step, setStep, onStop }: { route: Route; step:
   const f = useFormat();
   const [sound, setSound] = useState(true);
   const [here, setHere] = useState<LatLng | null>(null);
+  // In practice mode the route starts at the practice position, so the real GPS is not used.
+  const [practice] = usePractice();
   const total = route.steps.length;
   const arrived = step >= total;
   const current = route.steps[Math.min(step, total - 1)];
@@ -45,12 +50,14 @@ export function Guidance({ route, step, setStep, onStop }: { route: Route; step:
 
   // Follow the phone's position while guiding.
   useEffect(() => {
-    if (!("geolocation" in navigator)) return;
+    if (practice || !("geolocation" in navigator)) return;
     const id = navigator.geolocation.watchPosition((p) => setHere([p.coords.latitude, p.coords.longitude]), () => undefined, { enableHighAccuracy: true, maximumAge: 5000 });
     return () => navigator.geolocation.clearWatch(id);
-  }, []);
+  }, [practice]);
 
-  const left = here && !arrived ? Math.round(kmBetween(here, current.at) * 1000) : null;
+  const away = here && !arrived && !practice ? Math.round(kmBetween(here, current.at) * 1000) : null;
+  const far = away !== null && away > OFF_ROUTE_M;
+  const left = far ? null : away;
   useEffect(() => {
     if (left !== null && left <= ARRIVED_M) setStep(step + 1);
   }, [left, step, setStep]);
@@ -67,6 +74,7 @@ export function Guidance({ route, step, setStep, onStop }: { route: Route; step:
       <p className="text-base">{arrived ? t("guideDone") : t("guideStepOf", { n: step + 1, total })}</p>
       <p className="font-display text-2xl leading-snug font-bold" data-testid="guidance-step">{text}</p>
       {left !== null && <p className="text-base">{t("guideLeft", { dist: f.dist(left) })}</p>}
+      {far && <p className="text-base">{t("guideFar")}</p>}
       {!arrived && step + 1 < total && (
         <p className="text-base opacity-90">
           {t("guideThen", { road: `${t(`turn.${route.steps[step + 1].turn}`)}, ${route.steps[step + 1].road || t("guideUnnamedRoad")}` })}

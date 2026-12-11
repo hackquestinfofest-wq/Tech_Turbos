@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { nearestVillage } from "./data/goa-places";
 import { getState } from "./data/store";
-import { setSession } from "./session";
+import { getSession, setSession } from "./session";
 import type { LatLng } from "./types";
 
 /**
@@ -19,7 +19,10 @@ const emit = () => listeners.forEach((l) => l());
 
 function adopt(at: LatLng) {
   const v = nearestVillage(getState().snapshot.villages, at);
-  if (v) setSession({ villageId: v.id, villages: [v.id] });
+  // "My village" follows the GPS; the villages a staff role looks after stay as they are.
+  if (!v) return;
+  const { villages } = getSession();
+  setSession({ villageId: v.id, villages: villages.includes(v.id) ? villages : [...villages, v.id] });
 }
 
 /** Asks the device for its position once, then picks the nearest village. */

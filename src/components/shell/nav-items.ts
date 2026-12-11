@@ -1,6 +1,6 @@
 import {
   Bell, BellRing, Building2, ChartColumn, ClipboardCheck, History, Hospital, House, Inbox,
-  LayoutDashboard, Map, MapPinned, MessageCircle, Plus, Route, ShieldCheck, User, Users, Waypoints,
+  LayoutDashboard, Map, MapPinned, MessageCircle, Plus, Route, ShieldCheck, Siren, User, Users, Waypoints,
   type LucideIcon,
 } from "@/components/icons";
 import type { Role } from "@/lib/types";
@@ -26,6 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/map", label: "map", icon: Map, roles: "all" },
   { href: "/routes", label: "routes", icon: Route, roles: "all" },
   { href: "/volunteer", label: "verify", icon: ClipboardCheck, roles: STAFF },
+  { href: "/control", label: "controlRoom", icon: Siren, roles: STAFF },
   { href: "/admin", label: "dashboard", icon: LayoutDashboard, roles: DASH },
   { href: "/admin/live-map", label: "liveMap", icon: MapPinned, roles: DASH },
   { href: "/admin/reports", label: "reportsQueue", icon: Inbox, roles: ADMINS },

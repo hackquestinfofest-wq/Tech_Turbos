@@ -32,7 +32,8 @@
     "examples": "Component examples",
     "signIn": "Sign in",
     "manage": "Manage",
-    "sosLabel": "SOS: send your position for help"
+    "sosLabel": "SOS: send your position for help",
+    "controlRoom": "Control room (SOS)"
   },
   "network": {
     "label": "Sync",
@@ -156,7 +157,8 @@
     "legendUnverified": "Not checked",
     "roadDetails": "Road details",
     "mapLabel": "Map of roads around {village}",
-    "loading": "Loading map"
+    "loading": "Loading map",
+    "you": "You are here"
   },
   "report": {
     "title": "Report incident",
@@ -658,6 +660,11 @@
       "right": "Turn right",
       "straight": "Go straight on",
       "start": "Start"
-    }
+    },
+    "guideFar": "Your phone's GPS is far from this route. Use Next to go through the steps.",
+    "allowLocation": "If your browser asks, allow location. No GPS here? Use the practice position in Valpoi.",
+    "usePractice": "Use practice position",
+    "fromHereTitle": "Roads from where you are",
+    "fromHereBody": "Worked out on this phone from your GPS position, on its own Goa map, to the nearest safe places. Danger zones are avoided."
   }
 }

@@ -45,7 +45,14 @@ export function ControlScreen() {
       rows
         .map((r) => ({ record: r, sos: decodePacket(r.packet) }))
         .filter((x): x is QueueItem => x.sos !== null)
-        .sort((a, b) => priority(b.sos, now) - priority(a.sos, now)),
+        // Waiting for roads first, most urgent on top; answered ones below, newest first.
+        .sort((a, b) =>
+          !a.record.reply !== !b.record.reply
+            ? a.record.reply ? 1 : -1
+            : a.record.reply
+              ? b.sos.at - a.sos.at
+              : priority(b.sos, now) - priority(a.sos, now),
+        ),
     [rows, now],
   );
   const current = items.find((i) => i.sos.id === selected) ?? null;

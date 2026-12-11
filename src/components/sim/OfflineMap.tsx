@@ -74,6 +74,8 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const overlay = useRef<L.LayerGroup | null>(null);
+  const centerRef = useRef<LatLng>(center);
+  const zoomRef = useRef(zoom);
 
   useEffect(() => {
     if (!box.current) return;
@@ -91,7 +93,28 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
     sync();
     overlay.current = L.layerGroup().addTo(m);
     map.current = m;
+    // A map built in a hidden tab, or before its box had a size, measures 0×0 and
+    // then shows the wrong place. Re-measure whenever the box changes size.
+    const box0 = box.current;
+    let sized = box0.clientWidth > 0 && box0.clientHeight > 0;
+    const fit = new ResizeObserver(() => {
+      if (!box0.clientWidth || !box0.clientHeight) return;
+      m.invalidateSize({ pan: false });
+      // The first real size: put the wanted place back in the middle.
+      if (!sized) m.setView(centerRef.current, zoomRef.current, { animate: false });
+      sized = true;
+    });
+    fit.observe(box0);
+    // Drawing is paused in a hidden tab: redraw when the tab comes back.
+    const back = () => {
+      if (document.visibilityState !== "visible" || !box0.clientWidth) return;
+      m.invalidateSize({ pan: false });
+      m.fire("moveend");
+    };
+    document.addEventListener("visibilitychange", back);
     return () => {
+      fit.disconnect();
+      document.removeEventListener("visibilitychange", back);
       m.off();
       m.stop();
       m.remove();
@@ -105,6 +128,8 @@ export default function OfflineMap({ pack, center, zoom = 13, zones = [], routes
   // Move only when the centre or zoom values change, so a re-render never undoes the user's panning.
   const [lat, lon] = center;
   useEffect(() => {
+    centerRef.current = [lat, lon];
+    zoomRef.current = zoom;
     map.current?.setView([lat, lon], zoom);
   }, [lat, lon, zoom]);
 

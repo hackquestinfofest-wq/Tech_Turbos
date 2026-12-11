@@ -100,7 +100,13 @@ export function SosScreen() {
             {fix.practice && <span className="font-semibold text-deep"> · {t("practicePosition")}</span>}
           </span>
         ) : (
-          <span>{denied ? t("noGps") : t("findingGps")}</span>
+          <span className="flex flex-col gap-2">
+            <span>{denied ? t("noGps") : t("findingGps")}</span>
+            <span className="text-ink-muted">{t("allowLocation")}</span>
+            <button type="button" onClick={() => setPractice(true)} className="min-h-12 self-start rounded-full bg-active px-4 font-semibold text-deep" data-testid="use-practice">
+              {t("usePractice")}
+            </button>
+          </span>
         )}
       </section>
 

@@ -1,6 +1,7 @@
 "use client";
 import "leaflet/dist/leaflet.css";
-import { MapContainer, Polyline, TileLayer } from "react-leaflet";
+import { useEffect, useRef } from "react";
+import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
 import { TILE_URL } from "@/lib/tiles";
 import { tokens } from "@/theme/tokens";
 import type { LatLng, Road, RoadStatus } from "@/lib/types";
@@ -23,10 +24,25 @@ export interface RoadMapProps {
   label: string;
   zoom?: number;
   interactive?: boolean;
+  /** The phone's GPS position, shown as a blue dot; the map moves there when it is first known. */
+  you?: LatLng | null;
+  youLabel?: string;
 }
 
 /** Leaflet map: blocked roads red, alternates blue, open green, unsure amber (dashed). */
-export default function RoadMap({ center, roads, statusOf, alternates = [], onSelectRoad, label, zoom = 14, interactive = true }: RoadMapProps) {
+/** Moves the map to the phone once, when its position first arrives, then leaves panning to the user. */
+function GoTo({ at }: { at: LatLng }) {
+  const map = useMap();
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current) return;
+    done.current = true;
+    map.setView(at, map.getZoom(), { animate: false });
+  }, [at, map]);
+  return null;
+}
+
+export default function RoadMap({ center, roads, statusOf, alternates = [], onSelectRoad, label, zoom = 14, interactive = true, you, youLabel }: RoadMapProps) {
   return (
     <div role="region" aria-label={label} className="h-full w-full overflow-hidden rounded-3xl">
       <MapContainer
@@ -39,6 +55,12 @@ export default function RoadMap({ center, roads, statusOf, alternates = [], onSe
         attributionControl
       >
         <TileLayer url={TILE_URL} attribution="&copy; OpenStreetMap" maxZoom={18} />
+        {you && <GoTo at={you} />}
+        {you && (
+          <CircleMarker center={you} radius={9} pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: tokens.simPrimary, fillOpacity: 1 }}>
+            {youLabel && <Tooltip permanent direction="top" offset={[0, -10]}>{youLabel}</Tooltip>}
+          </CircleMarker>
+        )}
         {alternates.map((line, i) => (
           <Polyline key={`alt-${i}`} positions={line} pathOptions={{ color: tokens.periwinkle, weight: 7, opacity: 0.85 }} />
         ))}
