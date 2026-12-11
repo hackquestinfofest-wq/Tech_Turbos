@@ -34,15 +34,22 @@ test.describe("staff on a phone", () => {
     await expect(dismiss).toHaveCount(before - 1);
   });
 
-  test("a volunteer's check updates the road status at once", async ({ page }) => {
+  test("a responder's open check waits for panchayat approval", async ({ page }) => {
     await useRole(page, "volunteer");
     await page.goto("/en/volunteer/");
     const card = page.getByTestId("verify-card").filter({ hasText: "River bridge road" });
     await card.getByRole("button", { name: "Confirm open" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Check saved" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "The panchayat will approve the road as open." })).toBeVisible();
     await expect(card).toHaveCount(0);
 
-    // Residents see the new status straight away.
+    // Residents do not see it as open until an admin approves it.
+    await page.goto("/en/report/");
+    await expect(page.getByRole("button", { name: /River bridge road/ }).locator("[data-status]")).not.toHaveAttribute("data-status", "open");
+
+    await useRole(page, "village_admin");
+    await page.goto("/en/admin/reports/");
+    const pending = page.getByTestId("pending-opens").getByRole("listitem").filter({ hasText: "River bridge road" });
+    await pending.getByRole("button", { name: "Approve open" }).click();
     await page.goto("/en/report/");
     await expect(page.getByRole("button", { name: /River bridge road/ }).locator("[data-status]")).toHaveAttribute("data-status", "open");
   });

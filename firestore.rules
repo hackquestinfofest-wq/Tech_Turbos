@@ -32,8 +32,9 @@ service cloud.firestore {
       allow update: if isVillageAdmin(villageId);
     }
 
-    // Roads: everyone can read. Admins edit. Volunteers may only record a check:
-    // the verified status, when, and themselves as the checker.
+    // Roads: everyone can read. Admins edit and approve. Responders (role id
+    // "volunteer") may mark a road blocked at once, or ask for it to be opened:
+    // an "open" only becomes the road's status when an admin approves it.
     match /roads/{roadId} {
       allow read: if signedIn();
       allow create: if isVillageAdmin(request.resource.data.villageId)
@@ -44,10 +45,15 @@ service cloud.firestore {
           && request.resource.data.villageId == resource.data.villageId
           && validVerified(request.resource.data))
         || (isVolunteer(resource.data.villageId)
-          && onlyChanges(['verifiedStatus', 'verifiedAt', 'verifiedBy'])
+          && onlyChanges(['verifiedStatus', 'verifiedAt', 'verifiedBy', 'pendingOpenAt', 'pendingOpenBy'])
           && request.resource.data.verifiedBy == request.auth.uid
-          && request.resource.data.verifiedStatus in ['open', 'blocked']
-          && request.resource.data.verifiedAt is int);
+          && request.resource.data.verifiedStatus == 'blocked'
+          && request.resource.data.verifiedAt is int
+          && request.resource.data.pendingOpenAt == null)
+        || (isVolunteer(resource.data.villageId)
+          && onlyChanges(['pendingOpenAt', 'pendingOpenBy'])
+          && request.resource.data.pendingOpenBy == request.auth.uid
+          && request.resource.data.pendingOpenAt is int);
     }
 
     // Facilities: approved ones are public. Volunteers suggest; admins approve.

@@ -108,7 +108,7 @@ export function createSeed(now = Date.now()): Snapshot {
   const roads: Road[] = [
     { id: "r-shel", villageId: "shelwadi", name: "Shelwadi–Shel main road", shortCode: "SHEL", from: "Shelwadi", to: "Shel",
       geometry: [SHELWADI, [15.997, 73.712], [16.004, 73.724], SHEL],
-      verifiedStatus: "blocked", verifiedAt: now - 2 * H, verifiedBy: "vol-asha", serviceIds: ["f-phc", "f-bus"] },
+      verifiedStatus: "blocked", verifiedAt: now - 2 * H, verifiedBy: "vol-asha", pendingOpenAt: now - 40 * M, pendingOpenBy: "vol-ravi", serviceIds: ["f-phc", "f-bus"] },
     { id: "r-bridge", villageId: "shelwadi", name: "River bridge road", shortCode: "BRIDGE", from: "Shelwadi", to: "Ambewadi",
       geometry: [SHELWADI, [15.988, 73.712], [15.986, 73.724], AMBEWADI],
       verifiedStatus: "open", verifiedAt: now - 9 * H, verifiedBy: "vol-ravi", serviceIds: ["f-subcentre"] },

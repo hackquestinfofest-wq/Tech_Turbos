@@ -4,9 +4,9 @@ import { useTranslations } from "next-intl";
 import type { Safety } from "@/lib/routes";
 
 const STYLE = {
-  safe: { icon: CircleCheck, border: "border-status-open", fg: "text-status-open" },
-  caution: { icon: TriangleAlert, border: "border-status-unverified", fg: "text-status-unverified" },
-  unsafe: { icon: CircleX, border: "border-status-blocked", fg: "text-status-blocked" },
+  checked: { icon: CircleCheck, border: "border-status-open", fg: "text-status-open" },
+  notChecked: { icon: TriangleAlert, border: "border-status-unverified", fg: "text-status-unverified" },
+  blocked: { icon: CircleX, border: "border-status-blocked", fg: "text-status-blocked" },
 };
 
 export function SafetyBadge({ safety }: { safety: Safety }) {

@@ -30,7 +30,7 @@ function VerifyBody() {
   const now = useNow();
   // "Unable to check" moves a road to the end of this session's list.
   const [skipped, setSkipped] = useState<string[]>([]);
-  const [saved, setSaved] = useState<"checked" | "skipped" | null>(null);
+  const [saved, setSaved] = useState<"checked" | "approval" | "skipped" | null>(null);
 
   const queue = useMemo(() => {
     const scope = role === "super_admin" ? "all" : villages;
@@ -42,7 +42,7 @@ function VerifyBody() {
     <>
       <PageHeader title={t("volunteer.title")} />
       <p role="status" aria-live="polite" className={saved ? "rounded-full border border-line bg-background px-5 py-3 text-base font-medium text-ink" : "sr-only"}>
-        {saved === "checked" ? t("volunteer.saved") : saved === "skipped" ? t("volunteer.skipped") : ""}
+        {saved ? t(saved === "checked" ? "volunteer.saved" : saved === "approval" ? "volunteer.sentForApproval" : "volunteer.skipped") : ""}
       </p>
       {queue.length === 0 ? (
         <EmptyState icon={ClipboardCheck} message={t("empty.noQueue")} />
@@ -56,7 +56,7 @@ function VerifyBody() {
             <VerifyCard
               item={item}
               onAnswered={(outcome) => {
-                setSaved(outcome === "unable" ? "skipped" : "checked");
+                setSaved(outcome === "unable" ? "skipped" : outcome === "open" ? "approval" : "checked");
                 if (outcome === "unable") setSkipped((s) => [...s, item.road.id]);
               }}
             />

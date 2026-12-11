@@ -68,6 +68,7 @@ export function ReportGroupCard({ group, onDone }: { group: RoadQueueItem; onDon
                   {t(`admin.reporter.${r.reporterRole}`)} · {t(`admin.source.${r.source}`)}
                   {r.assignedTo ? ` · ${t("admin.assigned", { name: name(r.assignedTo) ?? "" })}` : ""}
                 </span>
+                {r.condition && <span className="text-base font-medium text-ink">{t(`report.condition.${r.condition}`)}</span>}
                 {r.note && <span className="text-base text-ink">“{r.note}”</span>}
               </div>
               <Button size="sm" variant="ghost" onClick={() => setToDismiss(r)}>{t("admin.dismiss")}</Button>

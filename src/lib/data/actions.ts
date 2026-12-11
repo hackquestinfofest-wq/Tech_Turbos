@@ -1,7 +1,7 @@
-/** Resident and volunteer actions. Admin actions are in admin-actions.ts. */
+/** Resident and responder actions ("volunteer" is the responder role id). Admin actions are in admin-actions.ts. */
 import { getDeviceId, newId } from "../device";
 import { getSession } from "../session";
-import type { LatLng, Report, ReportedStatus, ReporterRole, Verification } from "../types";
+import type { LatLng, Report, ReportedStatus, ReporterRole, Road, RoadCondition, Verification } from "../types";
 import { getState } from "./store";
 import { audit, write } from "./write";
 
@@ -9,6 +9,7 @@ export interface NewReport {
   roadId: string;
   villageId: string;
   status: ReportedStatus;
+  condition?: RoadCondition;
   gps?: LatLng;
   photo?: string;
   voiceNote?: string;
@@ -43,7 +44,10 @@ export async function submitReport(input: NewReport): Promise<Report> {
   return report;
 }
 
-/** A volunteer's ground check. Updates the road status immediately. */
+/**
+ * A trained responder's check on the ground (SPEC.md › USERS AND ROLES).
+ * "Blocked" applies at once. "Open" waits for the panchayat's approval.
+ */
 export async function submitVerification(roadId: string, outcome: Verification["outcome"], note?: string) {
   const road = getState().snapshot.roads.find((r) => r.id === roadId);
   if (!road) return null;
@@ -67,13 +71,20 @@ export async function submitVerification(roadId: string, outcome: Verification["
     apply: (s) => ({
       ...s,
       verifications: [v, ...s.verifications],
-      roads: checked
-        ? s.roads.map((r) => (r.id === roadId ? { ...r, verifiedStatus: outcome, verifiedAt: now, verifiedBy: v.volunteerUid } : r))
-        : s.roads,
+      roads: checked ? s.roads.map((r) => (r.id === roadId ? { ...r, ...roadPatch(outcome, now, v.volunteerUid) } : r)) : s.roads,
     }),
-    auditEntry: checked ? audit("status", roadId, road.villageId, road.verifiedStatus ?? "unverified", outcome) : undefined,
+    auditEntry: checked
+      ? audit(outcome === "open" ? "openRequested" : "status", roadId, road.villageId, road.verifiedStatus ?? "unverified", outcome)
+      : undefined,
   });
   return v;
+}
+
+/** What a responder's check changes on the road. */
+export function roadPatch(outcome: "open" | "blocked", at: number, by: string): Partial<Road> {
+  return outcome === "open"
+    ? { pendingOpenAt: at, pendingOpenBy: by }
+    : { verifiedStatus: "blocked", verifiedAt: at, verifiedBy: by, pendingOpenAt: null, pendingOpenBy: null };
 }
 
 const ROUTE_CHECKS_KEY = "sl-route-checks";
@@ -86,7 +97,7 @@ export function requestedRouteChecks(): string[] {
   }
 }
 
-/** "Check this route": asks a volunteer to verify every road on it. */
+/** "Check this route": asks a responder to verify every road on it. */
 export async function requestRouteCheck(routeId: string, roadIds: string[], villageId: string) {
   const id = newId("rc");
   try {

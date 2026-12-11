@@ -17,7 +17,7 @@ test.describe("courier file", () => {
     });
     await context.setOffline(true);
     await page.getByRole("button", { name: /River bridge road/ }).click();
-    await page.getByRole("button", { name: "Blocked" }).click();
+    await page.getByRole("button", { name: "Road blocked" }).click();
     await page.getByRole("button", { name: "Send report" }).click();
     await expect(page.getByText("Saved on phone").first()).toBeVisible();
 
@@ -45,7 +45,7 @@ test.describe("courier file", () => {
 
     // A file that is not a reports file gets a plain message, no technical detail.
     await input.setInputFiles({ name: "photo.json", mimeType: "application/json", buffer: Buffer.from("{not json") });
-    await expect(phoneB.getByText("This file could not be read. Ask the volunteer to export it again.")).toBeVisible();
+    await expect(phoneB.getByText("This file could not be read. Ask the responder to export it again.")).toBeVisible();
     await other.close();
     await context.setOffline(false);
   });

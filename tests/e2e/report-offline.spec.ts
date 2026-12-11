@@ -15,23 +15,25 @@ test.describe("report a road", () => {
     });
 
     await context.setOffline(true);
-    await expect(page.locator("header [data-network=offline]")).toBeVisible();
+    // Nothing is waiting yet, so the pill still says everything reached the hub.
+    await expect(page.locator("header [data-network=hub]")).toBeVisible();
 
     // 3 taps on the Report screen: road, status, send
     await page.getByRole("button", { name: /River bridge road/ }).click();
-    await page.getByRole("button", { name: "Blocked" }).click();
+    await page.getByRole("button", { name: "Road blocked" }).click();
     await page.getByRole("button", { name: "Send report" }).click();
 
-    await expect(page.getByText("Thank you. Your report is saved and will be shared when we connect.")).toBeVisible();
+    await expect(page.getByText("Saved on your phone. It will reach the panchayat when phones meet or reach the hub.")).toBeVisible();
     const mine = page.getByTestId("my-report").first();
     await expect(mine.getByText("Saved on phone")).toBeVisible();
+    await expect(page.locator("header [data-network=offline]")).toBeVisible();
 
     // The report survives a reload while offline (it is in IndexedDB).
     await page.goto("/en/profile/");
     await expect(page.getByTestId("pending-count")).toHaveText("1 report waiting to send");
 
     await context.setOffline(false);
-    await expect(page.locator("header [data-network=online]")).toBeVisible();
+    await expect(page.locator("header [data-network=hub]")).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId("pending-count")).toHaveText("All reports sent", { timeout: 15_000 });
   });
 });

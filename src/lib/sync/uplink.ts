@@ -5,6 +5,7 @@
 import type { OutboxEntry } from "../offline/outbox";
 import type { FirebaseHandles } from "../firebase/client";
 import type { ConflictRecord } from "../types";
+import { roadPatch } from "../data/actions";
 import { conflictRecord, isLate, roadIdOf } from "./conflict";
 
 /** True when a copy of this entry also travelled by another route. */
@@ -91,8 +92,8 @@ export class FirestoreUplink implements Uplink {
           return "conflict";
         }
         if (entry.kind === "verification") {
-          const p = entry.payload as { outcome: string; at: number };
-          tx.update(roadRef, { verifiedStatus: p.outcome, verifiedAt: p.at, verifiedBy: this.uid() });
+          const p = entry.payload as { outcome: "open" | "blocked"; at: number };
+          tx.update(roadRef, roadPatch(p.outcome, p.at, this.uid() ?? ""));
         } else {
           tx.set(roadRef, entry.payload, { merge: true });
         }

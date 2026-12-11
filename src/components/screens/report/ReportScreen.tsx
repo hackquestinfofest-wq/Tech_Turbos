@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, CircleCheck, CircleX } from "@/components/icons";
+import { ArrowLeft, CircleCheck, CircleX, ShieldCheck, TriangleAlert } from "@/components/icons";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Suspense, useState } from "react";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { submitReport } from "@/lib/data/actions";
 import { useAppState } from "@/lib/data/store";
 import { handleError, type UserErrorKind } from "@/lib/errors";
-import type { LatLng, ReportedStatus, Road } from "@/lib/types";
+import { CONDITIONS, type LatLng, type ReportedStatus, type Road, type RoadCondition } from "@/lib/types";
 import { ReportSuccess } from "./ReportSuccess";
 import { StepExtras, type Extras } from "./StepExtras";
 import { StepRoad } from "./StepRoad";
@@ -33,7 +33,8 @@ function ReportFlow() {
   const preset = roads.find((r) => r.id === params.get("road")) ?? null;
   const [road, setRoad] = useState<Road | null>(preset);
   const [gps, setGps] = useState<LatLng | undefined>();
-  const [status, setStatus] = useState<ReportedStatus | null>(null);
+  const [condition, setCondition] = useState<RoadCondition | null>(null);
+  const status: ReportedStatus | null = condition ? (condition === "open" ? "open" : "blocked") : null;
   const [extras, setExtras] = useState<Extras>({});
   const [sentId, setSentId] = useState<string | null>(null);
   const [error, setError] = useState<UserErrorKind | null>(null);
@@ -42,7 +43,7 @@ function ReportFlow() {
 
   function reset() {
     setRoad(null);
-    setStatus(null);
+    setCondition(null);
     setExtras({});
     setGps(undefined);
     setSentId(null);
@@ -53,7 +54,7 @@ function ReportFlow() {
     setSending(true);
     setError(null);
     try {
-      const report = await submitReport({ roadId: road.id, villageId: road.villageId, status, gps, ...extras, note: extras.note?.trim() || undefined });
+      const report = await submitReport({ roadId: road.id, villageId: road.villageId, status, condition: condition ?? undefined, gps, ...extras, note: extras.note?.trim() || undefined });
       setSentId(report.id);
     } catch (e) {
       setError(handleError(e, "generic", { where: "submitReport" }));
@@ -64,7 +65,7 @@ function ReportFlow() {
 
   if (sentId) return <ReportSuccess reportId={sentId} onAnother={reset} />;
 
-  const back = () => (step === 3 ? setStatus(null) : setRoad(null));
+  const back = () => (step === 3 ? setCondition(null) : setRoad(null));
   const titles = { 1: t("report.step1Title"), 2: t("report.step2Title"), 3: t("report.step3Title") };
 
   return (
@@ -77,6 +78,10 @@ function ReportFlow() {
               <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? "bg-brand" : "bg-surface-container"}`} />
             ))}
           </div>
+          <p data-testid="safety-line" className="flex items-start gap-2 rounded-2xl bg-brand-light px-4 py-3 text-base font-medium text-ink">
+            <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+            {t("report.safetyLine")}
+          </p>
           <p className="text-base text-ink-muted">{t("report.step", { current: step, total: 3 })}</p>
           <div className="flex items-center gap-2">
             {step > 1 && (
@@ -101,8 +106,15 @@ function ReportFlow() {
 
         {step === 2 && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <ChoiceButton icon={CircleX} iconClass="text-status-blocked" label={t("report.blocked")} onClick={() => setStatus("blocked")} />
-            <ChoiceButton icon={CircleCheck} iconClass="text-status-open" label={t("report.open")} onClick={() => setStatus("open")} />
+            {CONDITIONS.map((c) => (
+              <ChoiceButton
+                key={c}
+                icon={c === "open" ? CircleCheck : c === "blocked" ? CircleX : TriangleAlert}
+                iconClass={c === "open" ? "text-status-open" : "text-status-blocked"}
+                label={t(`report.condition.${c}`)}
+                onClick={() => setCondition(c)}
+              />
+            ))}
           </div>
         )}
 

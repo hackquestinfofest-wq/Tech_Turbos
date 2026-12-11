@@ -54,11 +54,11 @@ export function ExamplesScreen() {
 
       <Example name="NetworkBanner / NetworkPill">
         <div className="flex w-full flex-col gap-2">
-          {(["online", "offline", "sms"] as const).map((s) => (
+          {(["offline", "village", "hub"] as const).map((s) => (
             <NetworkBanner key={s} state={s} />
           ))}
         </div>
-        {(["online", "offline", "sms"] as const).map((s) => (
+        {(["offline", "village", "hub"] as const).map((s) => (
           <span key={s} className="rounded-full bg-surface-container p-2">
             <NetworkPill state={s} />
           </span>

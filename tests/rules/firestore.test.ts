@@ -64,8 +64,17 @@ describe("residents", () => {
   });
 });
 
-describe("volunteers", () => {
-  const check = (uid = "vol-1") => ({ verifiedStatus: "blocked", verifiedAt: 5_000, verifiedBy: uid });
+describe("responders (role id volunteer)", () => {
+  const check = (uid = "vol-1") => ({ verifiedStatus: "blocked", verifiedAt: 5_000, verifiedBy: uid, pendingOpenAt: null, pendingOpenBy: null });
+
+  it("cannot open a road themselves", async () => {
+    await assertFails(updateDoc(doc(who.volunteer(), "roads/r-shel"), { ...check(), verifiedStatus: "open" }));
+  });
+
+  it("can ask for a road to be opened, in their own name", async () => {
+    await assertSucceeds(updateDoc(doc(who.volunteer(), "roads/r-shel"), { pendingOpenAt: 5_000, pendingOpenBy: "vol-1" }));
+    await assertFails(updateDoc(doc(who.volunteer(), "roads/r-shel"), { pendingOpenAt: 5_000, pendingOpenBy: "vol-2" }));
+  });
 
   it("can record a check on a road in their village", async () => {
     await assertSucceeds(updateDoc(doc(who.volunteer(), "roads/r-shel"), check()));

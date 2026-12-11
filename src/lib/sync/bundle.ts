@@ -11,7 +11,7 @@
  *    cannot prove who wrote it. A volunteer check settles the road.
  */
 import type { OutboxEntry } from "../offline/outbox";
-import type { LatLng } from "../types";
+import { CONDITIONS, type LatLng, type RoadCondition } from "../types";
 
 export const BUNDLE_FORMAT = "saarthilink-bundle";
 export const BUNDLE_VERSION = 1;
@@ -89,6 +89,7 @@ function cleanReport(p: Record<string, unknown>, e: { recordId: string; clientTi
   const optional = {
     gps,
     note: shortText(p.note, 500),
+    condition: CONDITIONS.includes(p.condition as RoadCondition) ? (p.condition as RoadCondition) : undefined,
     photo: dataUrl(p.photo, "image", MAX_PHOTO),
     voiceNote: dataUrl(p.voiceNote, "audio", MAX_VOICE),
   };

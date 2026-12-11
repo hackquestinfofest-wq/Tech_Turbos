@@ -3,6 +3,9 @@ export type LatLng = [number, number];
 
 export type RoadStatus = "open" | "blocked" | "unverified" | "conflicting";
 export type ReportedStatus = "open" | "blocked";
+/** What a resident saw, picked from fixed phrase buttons (no typing or voice needed). */
+export type RoadCondition = "blocked" | "bridge" | "water" | "landslide" | "open";
+export const CONDITIONS: RoadCondition[] = ["blocked", "bridge", "water", "landslide", "open"];
 export type SyncStatus = "saved" | "queued" | "synced" | "conflict";
 export type ReportSource = "app" | "sms" | "courier" | "nearby" | "hub";
 /** Trust tiers from SPEC.md › ML: volunteer 3, GPS resident 2, unverified 1. */
@@ -33,10 +36,13 @@ export interface Road {
   from: string;
   to: string;
   geometry: LatLng[];
-  /** Last status confirmed by a volunteer or admin */
+  /** Last status confirmed by a responder (blocked) or approved by an admin (open) */
   verifiedStatus: ReportedStatus | null;
   verifiedAt: number | null;
   verifiedBy: string | null;
+  /** A responder marked the road open; it shows as open only after an admin approves */
+  pendingOpenAt?: number | null;
+  pendingOpenBy?: string | null;
   /** Ids of facilities this road gives access to */
   serviceIds: string[];
 }
@@ -59,6 +65,7 @@ export interface Report {
   roadId: string;
   villageId: string;
   status: ReportedStatus;
+  condition?: RoadCondition;
   clientTimestamp: number;
   deviceId: string;
   syncStatus: SyncStatus;

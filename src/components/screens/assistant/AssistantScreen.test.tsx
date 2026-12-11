@@ -8,7 +8,8 @@ import { createSeed } from "@/lib/data/seed";
 import { resetStore } from "@/lib/data/store";
 import { AssistantScreen } from "./AssistantScreen";
 
-vi.mock("@/lib/assistant/client", () => ({ askAssistant: vi.fn() }));
+let url: string | undefined = "/__test/assistant";
+vi.mock("@/lib/assistant/client", () => ({ askAssistant: vi.fn(), assistantUrl: () => url }));
 const ask = vi.mocked(askAssistant);
 const HOUR = 60 * 60 * 1000;
 
@@ -20,17 +21,27 @@ async function send(text: string) {
 describe("AssistantScreen", () => {
   beforeEach(() => {
     ask.mockReset();
+    url = "/__test/assistant";
     resetStore(createSeed());
   });
 
-  it("shows the three suggested questions and asks one in a single tap", async () => {
-    ask.mockResolvedValue({ ok: true, reply: { kind: "noData" } });
+  it("answers fixed questions from the phone, without the AI or a connection", async () => {
+    url = undefined;
     renderWithIntl(<AssistantScreen />);
-    for (const chip of ["Nearby clinics", "Another road to Shel", "Is school open?"]) {
-      expect(screen.getByRole("button", { name: chip })).toBeInTheDocument();
-    }
-    await userEvent.click(screen.getByRole("button", { name: "Nearby clinics" }));
-    expect(ask).toHaveBeenCalledWith(expect.objectContaining({ question: "Nearby clinics", locale: "en" }));
+    expect(screen.queryByTestId("online-extra-ask")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Can I reach a clinic?" }));
+    const answer = screen.getByTestId("local-answer");
+    expect(answer).toHaveTextContent("Shel Primary Health Centre");
+    expect(answer).toHaveTextContent("Follow the instructions of trained responders.");
+    expect(answer.textContent).not.toMatch(/\bsafe\b/i);
+    await userEvent.click(screen.getByRole("button", { name: "Emergency help" }));
+    expect(screen.getByTestId("emergency-card")).toHaveTextContent("Ambulance 108");
+    expect(ask).not.toHaveBeenCalled();
+  });
+
+  it("offers typed questions only as an online extra", () => {
+    renderWithIntl(<AssistantScreen />);
+    expect(screen.getByTestId("online-extra-ask")).toHaveTextContent("Online extra");
   });
 
   it("shows the answer with its last-checked time", async () => {

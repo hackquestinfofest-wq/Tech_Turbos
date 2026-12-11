@@ -13,6 +13,7 @@ import { useRoadStatuses } from "@/hooks/useRoadStatuses";
 import { roadQueue } from "@/lib/admin";
 import { useAppState } from "@/lib/data/store";
 import { LateChanges } from "./LateChanges";
+import { PendingOpens } from "./PendingOpens";
 import { ReportGroupCard } from "./ReportGroupCard";
 
 export function ReportsQueueScreen() {
@@ -59,6 +60,7 @@ function ReportsQueueBody() {
           render={(group) => <ReportGroupCard group={group} onDone={setMessage} />}
         />
       )}
+      <PendingOpens villageIds={village === "all" ? scope.ids : [village]} />
       <LateChanges villageIds={village === "all" ? scope.ids : [village]} />
     </>
   );

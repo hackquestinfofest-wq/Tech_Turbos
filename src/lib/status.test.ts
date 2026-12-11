@@ -64,6 +64,29 @@ describe("deriveRoadStatus", () => {
     expect(d.verified).toBe(true);
   });
 
+  it("never lets resident reports open a road", () => {
+    const opens = [report({ status: "open" }), report({ status: "open" }), report({ status: "open" })];
+    expect(deriveRoadStatus(road({ verifiedStatus: null, verifiedAt: null }), opens, NOW).status).toBe("unverified");
+    expect(deriveRoadStatus(road({ verifiedStatus: "blocked" }), opens, NOW).status).toBe("blocked");
+  });
+
+  it("does not treat a responder's open report as a check", () => {
+    const d = deriveRoadStatus(road({ verifiedStatus: "blocked" }), [report({ status: "open", reporterRole: "volunteer" })], NOW);
+    expect(d.status).toBe("blocked");
+  });
+
+  it("lets an open check expire after 24 hours", () => {
+    const d = deriveRoadStatus(road({ verifiedAt: NOW - 25 * 60 * 60 * 1000 }), [], NOW);
+    expect(d.status).toBe("unverified");
+    expect(d.verified).toBe(false);
+  });
+
+  it("flags a responder's open check that waits for approval", () => {
+    const d = deriveRoadStatus(road({ verifiedStatus: "blocked", pendingOpenAt: NOW - H, pendingOpenBy: "vol" }), [], NOW);
+    expect(d.status).toBe("blocked");
+    expect(d.pendingOpen).toBe(true);
+  });
+
   it("ignores dismissed and merged reports", () => {
     const d = deriveRoadStatus(road(), [report({ dismissed: true }), report({ mergedInto: "x" })], NOW);
     expect(d.status).toBe("open");

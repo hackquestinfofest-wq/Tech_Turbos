@@ -142,3 +142,24 @@
 - SMS needs a gateway account, DLT registration and `firebase functions:secrets:set SMS_WEBHOOK_SECRET` before it can be used.
 - Phone-to-phone (Nearby Connections plugin) and the village hub are stubs.
 - Conflict records can be read by admins but not yet marked "reviewed".
+
+## Plan change: offline-only (in progress)
+
+**Changed in the web app**
+- Safety rules in the status code: residents never open a road; responder "Open" needs panchayat approval (also enforced by database rules); Open checks expire after 24 hours.
+- Responders replace volunteers on every screen, in all four languages. Admin Reports screen has "Waiting for your approval".
+- Network pill: Offline / Synced to village / Synced to hub, with "Online extra" as a separate chip.
+- Report: safety line first, then five phrase buttons.
+- Other roads: only fully checked routes are offered; otherwise "Stay where you are" with 108 and 112.
+- Ask: fixed questions answered on the phone; typed AI questions only as an online extra.
+
+**Tested**
+- Vitest: 146 passing (new: safety rules, local answers, sync states, routes).
+- Firestore rules: 31 passing (new: responders cannot open a road; can request it in their own name).
+- Playwright: 64 passed, 36 skipped (size-specific). Updated: report, courier, admin approval flow, Ask.
+
+**Left (needs native Android work or field data)**
+- SQLite storage, Nearby Connections phone-to-phone sync, the village hub app and its local Wi-Fi sync, QR enrolment of responders, signed records.
+- Offline vector map (PMTiles) and routing graph; the app still saves tiles from tile.openstreetmap.org, which the OSM tile policy does not allow for bulk download.
+- Road-risk model with rainfall data date; needs (service requests); restoration of dependent services; IndicTrans2 pre-translation and Konkani review file.
+- Cloud dependencies still in the core today: Firebase (stands in for the hub), Firebase phone sign-in for responders, tile.openstreetmap.org for map download.

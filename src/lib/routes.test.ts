@@ -8,11 +8,16 @@ describe("rankRoutes", () => {
   const seed = createSeed(now);
   const statuses = new Map(seed.roads.map((r) => [r.id, deriveRoadStatus(r, seed.reports, now)]));
 
-  it("puts the safe route first and flags blocked ones", () => {
+  it("puts the checked route first and flags blocked ones", () => {
     const ranked = rankRoutes(seed.routes, statuses);
     expect(ranked[0].route.id).toBe("alt-kasarde");
-    expect(ranked[0].safety).toBe("safe");
-    expect(ranked.find((r) => r.route.id === "alt-ambewadi")?.safety).toBe("unsafe");
+    expect(ranked[0].safety).toBe("checked");
+    expect(ranked.find((r) => r.route.id === "alt-ambewadi")?.safety).toBe("blocked");
+  });
+
+  it("never counts a road as checked from resident reports alone", () => {
+    const open = new Map([...statuses].map(([id, d]) => [id, { ...d, status: "open" as const, verified: false }]));
+    expect(rankRoutes(seed.routes, open).every((r) => r.safety === "notChecked")).toBe(true);
   });
 
   it("returns at most 3 routes with distance and time", () => {

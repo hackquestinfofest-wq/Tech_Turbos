@@ -13,12 +13,12 @@ import { audit, write } from "./write";
 
 const actor = () => getSession().uid ?? getDeviceId();
 
-/** Mark verified / mark blocked: an admin's own check of the road. */
+/** Mark open / mark blocked by an admin. Marking open also approves a responder's pending check. */
 export async function setRoadStatus(roadId: string, status: ReportedStatus) {
   const road = getState().snapshot.roads.find((r) => r.id === roadId);
   if (!road) return;
   const now = Date.now();
-  const patch = { verifiedStatus: status, verifiedAt: now, verifiedBy: actor() };
+  const patch = { verifiedStatus: status, verifiedAt: now, verifiedBy: actor(), pendingOpenAt: null, pendingOpenBy: null };
   await write({
     kind: "roadUpdate",
     recordId: roadId,
@@ -26,6 +26,20 @@ export async function setRoadStatus(roadId: string, status: ReportedStatus) {
     clientTimestamp: now,
     apply: (s) => ({ ...s, roads: s.roads.map((r) => (r.id === roadId ? { ...r, ...patch } : r)) }),
     auditEntry: audit("status", roadId, road.villageId, road.verifiedStatus ?? "unverified", status),
+  });
+}
+
+/** Turn down a responder's "open" check; the road keeps its current status. */
+export async function rejectPendingOpen(roadId: string) {
+  const road = getState().snapshot.roads.find((r) => r.id === roadId);
+  if (!road) return;
+  const patch = { pendingOpenAt: null, pendingOpenBy: null };
+  await write({
+    kind: "roadUpdate",
+    recordId: roadId,
+    payload: { ...patch, villageId: road.villageId },
+    apply: (s) => ({ ...s, roads: s.roads.map((r) => (r.id === roadId ? { ...r, ...patch } : r)) }),
+    auditEntry: audit("openRejected", roadId, road.villageId, "open", road.verifiedStatus ?? "unverified"),
   });
 }
 

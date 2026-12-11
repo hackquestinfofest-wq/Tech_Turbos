@@ -1,33 +1,45 @@
-import { act, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { renderWithIntl } from "../../../tests/render";
+import { syncState } from "@/lib/network";
+import type { OutboxEntry } from "@/lib/offline/outbox";
 import { NetworkBanner, NetworkPill } from "./NetworkBanner";
 
-afterEach(() => vi.restoreAllMocks());
+const entry = (p: Partial<OutboxEntry> = {}) =>
+  ({ id: "e", kind: "report", recordId: "r", payload: {}, clientTimestamp: 1, deviceId: "d", syncStatus: "queued", attempts: 0, ...p }) as OutboxEntry;
+
+describe("syncState", () => {
+  it("is offline while a report is only on this phone", () => {
+    expect(syncState([entry()])).toBe("offline");
+  });
+  it("is synced to village once every waiting report has left this phone", () => {
+    expect(syncState([entry({ exportedAt: 5 }), entry({ via: "courier" })])).toBe("village");
+  });
+  it("is synced to hub when nothing is waiting", () => {
+    expect(syncState([entry({ syncStatus: "synced" })])).toBe("hub");
+    expect(syncState([])).toBe("hub");
+  });
+});
 
 describe("NetworkBanner", () => {
   it.each([
-    ["online", "Online. Reports are sent right away."],
-    ["offline", "Offline. Reports are saved on your phone."],
-    ["sms", "SMS only. Send BLOCK or OPEN with the road name to report."],
+    ["offline", "Offline. Your reports are saved on this phone."],
+    ["village", "Synced to village. Your reports are on another phone, on their way to the panchayat."],
+    ["hub", "Synced to hub. The panchayat has your reports."],
   ] as const)("describes the %s state", (state, text) => {
-    renderWithIntl(<NetworkBanner state={state} />);
+    renderWithIntl(<NetworkBanner state={state} online={false} />);
     expect(screen.getByRole("status")).toHaveTextContent(text);
   });
 
-  it("follows the browser going offline", () => {
-    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
-    renderWithIntl(<NetworkBanner />);
-    expect(screen.getByRole("status")).toHaveAttribute("data-network", "online");
-    onLine.mockReturnValue(false);
-    act(() => void window.dispatchEvent(new Event("offline")));
-    expect(screen.getByRole("status")).toHaveAttribute("data-network", "offline");
+  it("marks online features as an extra, never the main state", () => {
+    renderWithIntl(<NetworkBanner state="hub" online />);
+    expect(screen.getByTestId("online-extra")).toHaveTextContent("Online extra");
   });
 });
 
 describe("NetworkPill", () => {
   it("has a screen-reader label", () => {
-    renderWithIntl(<NetworkPill state="offline" />);
-    expect(screen.getByText("Offline").textContent).toContain("Network:");
+    renderWithIntl(<NetworkPill state="hub" />);
+    expect(screen.getByText("Sync: Synced to hub")).toBeInTheDocument();
   });
 });

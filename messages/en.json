@@ -24,7 +24,7 @@
     "roads": "Roads and services",
     "villages": "Villages",
     "facilities": "Facilities",
-    "volunteers": "Volunteers",
+    "volunteers": "Responders",
     "alertRules": "Alert rules",
     "analytics": "Analytics",
     "audit": "Audit log",
@@ -34,23 +34,27 @@
     "manage": "Manage"
   },
   "network": {
-    "label": "Network",
-    "online": "Online",
+    "label": "Sync",
     "offline": "Offline",
-    "sms": "SMS only",
-    "onlineBanner": "Online. Reports are sent right away.",
-    "offlineBanner": "Offline. Reports are saved on your phone.",
-    "smsBanner": "SMS only. Send BLOCK or OPEN with the road name to report."
+    "village": "Synced to village",
+    "hub": "Synced to hub",
+    "onlineExtra": "Online extra",
+    "offlineBanner": "Offline. Your reports are saved on this phone.",
+    "villageBanner": "Synced to village. Your reports are on another phone, on their way to the panchayat.",
+    "hubBanner": "Synced to hub. The panchayat has your reports.",
+    "offlineShort": "Offline",
+    "villageShort": "Village",
+    "hubShort": "Hub"
   },
   "status": {
     "open": "Open",
     "blocked": "Blocked",
     "unverified": "Unverified",
     "conflicting": "Conflicting",
-    "openHint": "A volunteer checked this road and it is open.",
+    "openHint": "A responder checked this road and it is open.",
     "blockedHint": "This road is blocked. Use another road.",
     "unverifiedHint": "Not checked yet. Take care.",
-    "conflictingHint": "People disagree. A volunteer will check."
+    "conflictingHint": "People disagree. A responder will check."
   },
   "sync": {
     "saved": "Saved on phone",
@@ -107,7 +111,7 @@
     "cameraUnavailable": "Could not open the camera. You can send the report without a photo.",
     "mapUnavailable": "The map is not saved on this phone yet. Download it from Profile when you have signal.",
     "assistantUnavailable": "The assistant needs signal. Here is what is saved on your phone.",
-    "importFailed": "This file could not be read. Ask the volunteer to export it again.",
+    "importFailed": "This file could not be read. Ask the responder to export it again.",
     "signInFailed": "Could not sign in. Check the number or code and try again.",
     "permissionDenied": "You do not have access to this. Ask your panchayat admin.",
     "wrongCode": "That code did not work. Check the SMS and try again.",
@@ -119,7 +123,7 @@
     "noIssues": "No road problems reported. If you see one, tap Report.",
     "noAlerts": "No changes for your village yet. We will show them here.",
     "noReports": "You have not sent any reports yet.",
-    "noRoutes": "No other road is known yet. Ask a volunteer or call the panchayat.",
+    "noRoutes": "No other road is known yet. Ask a responder or call the panchayat.",
     "noQueue": "Nothing to check right now. Thank you!",
     "noResults": "Nothing found. Try another name.",
     "noAudit": "No changes recorded yet."
@@ -158,7 +162,7 @@
     "searchPlaceholder": "Type a road or village name",
     "useGps": "Use my location",
     "gpsFound": "Nearest road: {road}",
-    "step2Title": "Is the road blocked or open?",
+    "step2Title": "What can you see?",
     "blocked": "Blocked",
     "open": "Open",
     "step3Title": "Add a photo or voice note",
@@ -171,10 +175,18 @@
     "photoAlt": "Photo of the road",
     "noteLabel": "Anything else? (optional)",
     "submit": "Send report",
-    "success": "Thank you. Your report is saved and will be shared when we connect.",
+    "success": "Saved on your phone. It will reach the panchayat when phones meet or reach the hub.",
     "reportAnother": "Report another incident",
     "yourReports": "Your reports",
-    "chosenRoad": "Road: {road}"
+    "chosenRoad": "Road: {road}",
+    "safetyLine": "Report only what you can see from a safe place. Do not go near flood water to check.",
+    "condition": {
+      "blocked": "Road blocked",
+      "bridge": "Bridge washed away",
+      "water": "Water over road",
+      "landslide": "Landslide",
+      "open": "Road looks open"
+    }
   },
   "routes": {
     "title": "Other roads",
@@ -183,15 +195,20 @@
     "duration": "{min} min",
     "via": "Passes {villages}",
     "direct": "Direct",
-    "safe": "All roads open",
-    "caution": "Some roads not checked",
-    "unsafe": "A road on this route is blocked",
-    "checkRoute": "Check this route",
-    "requestSent": "Request sent. A volunteer will check this route.",
+    "checkRoute": "Ask for a check",
+    "requestSent": "Request saved. The panchayat will send a responder.",
     "risk": "Weather risk: {level}",
     "riskLow": "low",
     "riskMedium": "medium",
-    "riskHigh": "high"
+    "riskHigh": "high",
+    "checked": "All roads checked open",
+    "notChecked": "Not checked yet",
+    "blocked": "A road on it is blocked",
+    "checkedNote": "Checked by trained responders. Conditions can change: follow responders' instructions.",
+    "waitingTitle": "Waiting for a check",
+    "waitingHint": "Do not use these roads until a trained responder checks them.",
+    "noCheckedTitle": "No road is checked open yet",
+    "noCheckedBody": "Stay where you are. If any phone has signal, call 108 or 112. You can ask the panchayat to send a responder to check a road."
   },
   "assistant": {
     "title": "Assistant",
@@ -205,7 +222,7 @@
     "chipRoad": "Another road to Shel",
     "chipSchool": "Is school open?",
     "lastChecked": "Information last checked {time}",
-    "noData": "I do not have checked information about this yet. Please ask a volunteer or call the panchayat.",
+    "noData": "I do not have checked information about this yet. Please ask a responder or call the panchayat.",
     "emergencyTitle": "In an emergency, call now",
     "ambulance": "Ambulance 108",
     "emergency": "Emergency 112",
@@ -227,7 +244,7 @@
     "title": "Alerts",
     "blocked": "{road} is blocked.",
     "opened": "{road} is open again.",
-    "conflict": "People disagree about {road}. A volunteer will check.",
+    "conflict": "People disagree about {road}. A responder will check.",
     "unverified": "{road} was reported. Not checked yet."
   },
   "profile": {
@@ -251,7 +268,7 @@
     "account": "Account",
     "role": "Using as",
     "roleResident": "Resident",
-    "roleVolunteer": "Volunteer",
+    "roleVolunteer": "Responder",
     "roleVillageAdmin": "Village admin",
     "roleSuperAdmin": "Super admin",
     "roleViewer": "Service provider",
@@ -260,11 +277,11 @@
     "courierNothing": "No reports are waiting. Everything on this phone has been sent.",
     "exported": "{count, plural, one {# report saved to a file.} other {# reports saved to a file.}} Bring it to a place with signal and open it in SaarthiLink.",
     "importSkipped": "{count, plural, one {# was already on this phone or could not be used.} other {# were already on this phone or could not be used.}}",
-    "conflicts": "{count, plural, one {# change arrived after a newer check. It is kept for a volunteer to review.} other {# changes arrived after a newer check. They are kept for a volunteer to review.}}"
+    "conflicts": "{count, plural, one {# change arrived after a newer check. It is kept for a responder to review.} other {# changes arrived after a newer check. They are kept for a responder to review.}}"
   },
   "auth": {
     "title": "Sign in",
-    "volunteerTab": "Volunteer",
+    "volunteerTab": "Responder",
     "adminTab": "Panchayat admin",
     "phone": "Phone number",
     "sendCode": "Send code",
@@ -274,7 +291,7 @@
     "password": "Password",
     "mfaCode": "Code from your authenticator app",
     "residentNote": "Residents do not need to sign in.",
-    "sampleMode": "This copy of SaarthiLink uses sample data, so there is no real sign-in. Choose a role in Profile to try the volunteer and admin screens.",
+    "sampleMode": "This copy of SaarthiLink uses sample data, so there is no real sign-in. Choose a role in Profile to try the responder and admin screens.",
     "chooseRole": "Choose a role",
     "phoneHint": "10-digit mobile number. We will send a code by SMS.",
     "invalidPhone": "Enter a 10-digit mobile number.",
@@ -294,7 +311,8 @@
     "waiting": "First reported {time}",
     "noPhoto": "No photo with these reports.",
     "photoAlt": "Photo sent with a report about {road}",
-    "skipped": "Marked as not checked. The road stays in the list for someone else."
+    "skipped": "Marked as not checked. The road stays in the list for someone else.",
+    "sentForApproval": "Check saved. The panchayat will approve the road as open."
   },
   "admin": {
     "dashboard": "Dashboard",
@@ -303,7 +321,7 @@
     "villagesUnverified": "Villages not checked",
     "activeAlerts": "Active alerts",
     "reports24h": "Reports in 24 hours",
-    "volunteersOnline": "Volunteers online",
+    "volunteersOnline": "Responders online",
     "filterVillage": "Village",
     "filterService": "Service",
     "filterTime": "Time",
@@ -311,7 +329,7 @@
     "last7d": "Last 7 days",
     "trust": "Trust {score}",
     "conflict": "Conflict",
-    "assign": "Assign volunteer",
+    "assign": "Assign responder",
     "markVerified": "Mark open",
     "markBlocked": "Mark blocked",
     "merge": "Merge duplicates",
@@ -355,15 +373,15 @@
     "auditChange": "{target}: {from} → {to}",
     "rolesIntro": "Roles are checked by the database, not only by this screen.",
     "roleSuperAdmin": "Super admin: everything, in every village.",
-    "roleVillageAdmin": "Village admin: roads, reports, volunteers and alerts in their villages.",
-    "roleVolunteer": "Volunteer: checks roads and suggests facilities in their villages.",
+    "roleVillageAdmin": "Village admin: roads, reports, responders and alerts in their villages.",
+    "roleVolunteer": "Trained responder (fire and rescue, NDRF/SDRF, police, PWD, panchayat staff, ASHA): checks roads in person. Blocked applies at once; open needs panchayat approval.",
     "roleViewer": "Viewer: read-only view of cut-off services.",
     "who": {
       "admin": "admins",
-      "volunteers": "volunteers",
+      "volunteers": "responders",
       "residents": "residents"
     },
-    "noAccess": "This page is for volunteers and panchayat staff. Sign in to use it.",
+    "noAccess": "This page is for responders and panchayat staff. Sign in to use it.",
     "summary": "Summary",
     "needsAttention": "Needs attention",
     "openQueue": "Open reports",
@@ -375,7 +393,7 @@
     "mergedDone": "{count, plural, one {# duplicate merged.} other {# duplicates merged.}}",
     "dismissedDone": "Report dismissed as spam.",
     "reporter": {
-      "volunteer": "Volunteer",
+      "volunteer": "Responder",
       "resident_gps": "Resident with location",
       "unverified": "Resident, no location"
     },
@@ -404,7 +422,7 @@
     "addContact": "Add contact",
     "removeContact": "Remove contact {name}",
     "noPendingFacilities": "Nothing waiting for approval.",
-    "noFacilities": "No approved facilities yet. Volunteers can suggest them.",
+    "noFacilities": "No approved facilities yet. Responders can suggest them.",
     "rejectConfirm": "Reject {name}? It will not be shown to residents.",
     "unknownPerson": "someone",
     "alreadyVolunteer": "This number is already in the team.",
@@ -439,19 +457,46 @@
       "villageAdd": "Village added",
       "approve": "Facility approved",
       "reject": "Facility rejected",
-      "invite": "Volunteer invited",
-      "deactivate": "Volunteer deactivated",
-      "activate": "Volunteer activated",
+      "invite": "Responder invited",
+      "deactivate": "Responder deactivated",
+      "activate": "Responder activated",
       "role": "Role changed",
       "villages": "Villages changed",
       "alertRule": "Alert rule changed"
     },
     "lateTitle": "Changes that arrived late",
     "lateHint": "These were made before the road's latest check, so they did not change it. They are kept for review.",
-    "lateItem": "said {claimed} {made}; newer check {checked}"
+    "lateItem": "said {claimed} {made}; newer check {checked}",
+    "pendingOpenTitle": "Waiting for your approval",
+    "pendingOpenHint": "A responder marked these roads open. Residents see a road as open only after you approve it.",
+    "pendingOpenItem": "marked open by {name} {time}",
+    "approveOpen": "Approve open",
+    "keepStatus": "Keep current status",
+    "aResponder": "a responder"
   },
   "examples": {
     "title": "Component examples",
     "intro": "Every shared component in each state."
+  },
+  "ask": {
+    "title": "Ask",
+    "intro": "Tap a question. Answers come from the information saved on this phone, and work with no signal.",
+    "q": {
+      "clinic": "Can I reach a clinic?",
+      "school": "Can I reach the school?",
+      "roads": "Which roads are open?",
+      "emergency": "Emergency help"
+    },
+    "place": "{name}, {km} km:",
+    "reachable": "reachable by {road}, checked open {time}.",
+    "cutOff": "cut off. {road} is blocked.",
+    "notChecked": "no road to it is checked yet. Do not travel until a responder checks it.",
+    "noPlaces": "No such place is saved for your village yet.",
+    "roadsNone": "No road in your village is checked open right now.",
+    "roadOpen": "{road}: checked open {time}",
+    "roadsOthers": "{count, plural, one {# other road is blocked or not checked.} other {# other roads are blocked or not checked.}}",
+    "noSafeClaim": "Conditions can change. Follow the instructions of trained responders.",
+    "onlineTitle": "Online extra: ask in your own words",
+    "onlineHint": "This needs internet. The questions above work without it."
   }
 }
