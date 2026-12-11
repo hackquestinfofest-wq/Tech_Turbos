@@ -1,26 +1,127 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+/*
+ * SaarthiLink colour tokens — mirror of src/theme/tokens.ts.
+ * Only these values may appear in the UI. Status colours are semantic only.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sl-primary: #1565C0;
+  --sl-primary-dark: #0D47A1;
+  --sl-primary-light: #E3F2FD;
+  --sl-background: #FFFFFF;
+  --sl-text: #1A1A1A;
+  --sl-text-muted: #5F6368;
+  --sl-open: #2E7D32;
+  --sl-unverified: #F9A825;
+  --sl-blocked: #C62828;
+
+  /*
+   * Material 3 surface roles (Gmail-style), built only as tints of the tokens
+   * above. See DECISIONS.md.
+   */
+  --sl-surface: color-mix(in srgb, var(--sl-primary-light) 45%, var(--sl-background));
+  --sl-surface-container: color-mix(in srgb, var(--sl-primary-light) 70%, var(--sl-background));
+  --sl-secondary-container: color-mix(in srgb, var(--sl-primary) 18%, var(--sl-background));
+  --sl-outline: color-mix(in srgb, var(--sl-text-muted) 55%, var(--sl-background));
+  --sl-outline-variant: color-mix(in srgb, var(--sl-text-muted) 22%, var(--sl-background));
+  --sl-state-hover: color-mix(in srgb, var(--sl-text) 6%, transparent);
+
+  /* shadcn/ui variables mapped onto the tokens above */
+  --background: var(--sl-background);
+  --foreground: var(--sl-text);
+  --card: var(--sl-background);
+  --card-foreground: var(--sl-text);
+  --popover: var(--sl-background);
+  --popover-foreground: var(--sl-text);
+  --primary: var(--sl-primary);
+  --primary-foreground: var(--sl-background);
+  --secondary: var(--sl-primary-light);
+  --secondary-foreground: var(--sl-primary-dark);
+  --muted: var(--sl-primary-light);
+  --muted-foreground: var(--sl-text-muted);
+  --accent: var(--sl-primary-light);
+  --accent-foreground: var(--sl-primary-dark);
+  --destructive: var(--sl-blocked);
+  --border: var(--sl-outline-variant);
+  --input: var(--sl-outline);
+  --ring: var(--sl-primary);
+  --radius: 1rem;
+  --sl-elev-1: 0 1px 2px 0 rgb(26 26 26 / 0.18), 0 1px 3px 1px rgb(26 26 26 / 0.1);
+  --sl-elev-3: 0 4px 8px 3px rgb(26 26 26 / 0.1), 0 1px 3px 0 rgb(26 26 26 / 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--sl-primary);
+  --color-brand-dark: var(--sl-primary-dark);
+  --color-brand-light: var(--sl-primary-light);
+  --color-ink: var(--sl-text);
+  --color-ink-muted: var(--sl-text-muted);
+  --color-surface: var(--sl-surface);
+  --color-surface-container: var(--sl-surface-container);
+  --color-secondary-container: var(--sl-secondary-container);
+  --color-outline: var(--sl-outline);
+  --color-outline-variant: var(--sl-outline-variant);
+  --color-state-hover: var(--sl-state-hover);
+  --shadow-elev-1: var(--sl-elev-1);
+  --shadow-elev-3: var(--sl-elev-3);
+  --color-status-open: var(--sl-open);
+  --color-status-unverified: var(--sl-unverified);
+  --color-status-blocked: var(--sl-blocked);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: Roboto, "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface text-foreground font-sans;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  /* Visible focus for keyboard users on every interactive element */
+  :focus-visible {
+    outline: 3px solid var(--sl-primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

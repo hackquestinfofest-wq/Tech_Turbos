@@ -1,0 +1,131 @@
+rules_version = '2';
+
+// SaarthiLink security rules. Roles come from Firebase Auth custom claims:
+//   role: 'super_admin' | 'village_admin' | 'volunteer' | 'viewer'
+//   villages: list of village ids the user works in
+// Residents sign in anonymously and have no role claim.
+// Cloud Functions use the Admin SDK and bypass these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function role() { return signedIn() ? request.auth.token.get('role', '') : ''; }
+    function myVillages() { return signedIn() ? request.auth.token.get('villages', []) : []; }
+    function isSuper() { return role() == 'super_admin'; }
+    function inVillage(v) { return v in myVillages(); }
+    function isVillageAdmin(v) { return isSuper() || (role() == 'village_admin' && inVillage(v)); }
+    function isVolunteer(v) { return role() == 'volunteer' && inVillage(v); }
+    function isStaff(v) {
+      return isVillageAdmin(v) || isVolunteer(v) || (role() == 'viewer' && inVillage(v));
+    }
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    function validStatus(s) { return s in ['open', 'blocked', 'unverified', 'conflicting']; }
+
+    // Villages: everyone can read; super admins create; village admins edit their own.
+    match /villages/{villageId} {
+      allow read: if signedIn();
+      allow create, delete: if isSuper();
+      allow update: if isVillageAdmin(villageId);
+    }
+
+    // Roads: everyone can read. Admins edit. Volunteers may only record a check.
+    match /roads/{roadId} {
+      allow read: if signedIn();
+      allow create: if isVillageAdmin(request.resource.data.villageId)
+                    && validStatus(request.resource.data.status);
+      allow delete: if isVillageAdmin(resource.data.villageId);
+      allow update: if
+        (isVillageAdmin(resource.data.villageId)
+          && request.resource.data.villageId == resource.data.villageId
+          && validStatus(request.resource.data.status))
+        || (isVolunteer(resource.data.villageId)
+          && onlyChanges(['status', 'lastCheckedAt', 'verifiedBy'])
+          && request.resource.data.verifiedBy == request.auth.uid
+          && request.resource.data.status in ['open', 'blocked']);
+    }
+
+    // Facilities: approved ones are public. Volunteers suggest; admins approve.
+    match /facilities/{facilityId} {
+      allow read: if signedIn()
+                  && (resource.data.approved == true || isStaff(resource.data.villageId));
+      allow create: if (isVolunteer(request.resource.data.villageId)
+                        && request.resource.data.approved == false
+                        && request.resource.data.addedBy == request.auth.uid)
+                    || isVillageAdmin(request.resource.data.villageId);
+      allow update, delete: if isVillageAdmin(resource.data.villageId);
+    }
+
+    // Reports: anyone signed in (including anonymous residents) can file one.
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.status in ['open', 'blocked']
+        && request.resource.data.clientTimestamp is int
+        && request.resource.data.deviceId is string
+        && request.resource.data.roadId is string
+        && request.resource.data.villageId is string
+        && (request.resource.data.reporterRole != 'volunteer'
+            || isVolunteer(request.resource.data.villageId));
+      allow read: if signedIn()
+        && (resource.data.reporterUid == request.auth.uid || isStaff(resource.data.villageId));
+      allow update: if isVillageAdmin(resource.data.villageId)
+        && onlyChanges(['assignedTo', 'resolution', 'mergedInto', 'dismissed', 'syncStatus', 'resolvedAt', 'resolvedBy']);
+      allow delete: if isSuper();
+    }
+
+    // Verifications: a volunteer's ground check. Immutable once written.
+    match /verifications/{id} {
+      allow create: if isVolunteer(request.resource.data.villageId)
+        && request.resource.data.volunteerUid == request.auth.uid
+        && request.resource.data.outcome in ['open', 'blocked', 'unable'];
+      allow read: if isStaff(resource.data.villageId);
+      allow update, delete: if false;
+    }
+
+    // Audit log: append-only, readable by admins.
+    match /auditLog/{id} {
+      allow create: if (isVillageAdmin(request.resource.data.villageId)
+                        || isVolunteer(request.resource.data.villageId))
+                    && request.resource.data.actorUid == request.auth.uid;
+      allow read: if isVillageAdmin(resource.data.villageId);
+      allow update, delete: if false;
+    }
+
+    // Public status-change alerts are written by Cloud Functions only.
+    match /alerts/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /alertRules/{id} {
+      allow read: if isVillageAdmin(resource.data.villageId);
+      allow create: if isVillageAdmin(request.resource.data.villageId);
+      allow update, delete: if isVillageAdmin(resource.data.villageId);
+    }
+
+    match /notificationLog/{id} {
+      allow read: if isVillageAdmin(resource.data.villageId);
+      allow write: if false;
+    }
+
+    // Volunteer roster: admins invite, assign and deactivate. villageId is the
+    // home village; extra villages live in villageIds (mirrored into claims).
+    match /volunteers/{uid} {
+      allow read: if request.auth.uid == uid
+                  || isVillageAdmin(resource.data.villageId);
+      allow create: if isVillageAdmin(request.resource.data.villageId);
+      allow update: if isVillageAdmin(resource.data.villageId);
+      allow delete: if isSuper();
+    }
+
+    // Own profile: language, village and push token only. Roles are claims.
+    match /users/{uid} {
+      allow read: if request.auth.uid == uid || isSuper();
+      allow create, update: if request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['language', 'villageId', 'fcmToken', 'updatedAt']);
+      allow delete: if request.auth.uid == uid || isSuper();
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Decisions
+
+Choices made where SPEC.md was open or the environment forced a call. Newest last.
+
+1. **SPEC.md source.** No SPEC.md existed; it was created verbatim from the product brief in the first message.
+2. **Next.js 16 static export (`output: "export"`).** Capacitor needs a static `webDir`, and offline-first is easier when the whole shell is plain files the service worker can precache. Consequence: no Next.js server routes. Gemini, the SMS webhook, alert rules and ML inference run in Cloud Functions/Cloud Run, as the spec asks.
+3. **Removed `cacheComponents` / `partialPrefetching`** from the scaffolded config. They are server-rendering features that a static export does not use.
+4. **i18n routing:** `/[locale]/...` with `localePrefix: "always"`, static params for en/hi/mr/kok. `/` is a static page that redirects to the last language used (saved in localStorage) or English.
+5. **Serwist without its Next.js plugin.** `@serwist/next` targets server builds. `scripts/build-sw.mjs` bundles `src/sw/sw.ts` with esbuild and runs `@serwist/build` `injectManifest` over `out/`.
+6. **Gmail-style Material 3 look (requested by the user).** The spec allows only its 9 colour tokens, but Gmail uses extra surface colours. Material 3 surface roles (surface, surface container, secondary container, outline, outline variant) are built as `color-mix` tints of the spec tokens in `globals.css`, so no new hex values exist anywhere. `tokens.test.ts` enforces this.
+7. **Font:** Roboto for Latin (Material's font) and Noto Sans Devanagari for Hindi, Marathi and Konkani, self-hosted with @fontsource so text renders offline. Google Sans is not licensed for redistribution.
+8. **Bottom bar has 5 slots.** The spec asks for 4 items with Report in the centre; a true centre needs an odd number. Residents get Profile as the fifth slot. Staff get "More" there, which the spec already requires.
+9. **"SMS only" network state** = the browser is online but `navigator.connection.effectiveType` is `slow-2g`, i.e. data is unusable but SMS still works. A browser cannot detect SMS capability directly.
+10. **Sample mode.** With no `NEXT_PUBLIC_FIREBASE_*` config, the app runs on seed data in IndexedDB (`src/lib/data/seed.ts`) and a `DemoUplink` that "sends" whenever the browser is online. Place names are illustrative. In sample mode the role can be picked in Profile so every screen can be tried; with Firebase, roles come only from Auth custom claims.
+11. **Road status rules** (`src/lib/status.ts`): verified status is the baseline; reports at or before the last check are "late" and never applied; newer reports are weighted by trust with a 3-hour half-life; opposing evidence with the minority at ≥40% of the majority is "conflicting"; ≥2.5 weighted "blocked" evidence shows red before a volunteer check (safety first). A newer volunteer report counts as a verification.
+12. **Sync statuses:** `saved` = on the phone, `queued` = being sent, `synced`, `conflict` = server had a newer verified status. A failed send returns to `saved`. Outbox ids are reused as Firestore document ids, so retries never duplicate.
+13. **Roles live in custom claims** (`role`, `villages`). Volunteer roster documents use `villageId` as the home village for rule checks.
+14. **Java for the Firestore emulator.** This machine has Java 1.8; current firebase-tools need Java 21+. See PROGRESS.md for whether rules tests could run.
+15. **Translations** for hi/mr/kok were written by the assistant and need review by native speakers, Konkani especially.
