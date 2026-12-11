@@ -60,3 +60,6 @@ ml/.ipynb_checkpoints/
 # cloud functions
 /functions/node_modules
 /functions/lib
+
+# emulator logs
+*-debug.log

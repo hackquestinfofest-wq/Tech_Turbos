@@ -51,7 +51,7 @@
 **Left**
 - Assistant screen is a stub until Phase 4. Courier export UI arrives in Phase 5. Risk badge arrives in Phase 6.
 
-## Phase 3: Verification queue and admin panel ✅ (rules tests written, not yet run)
+## Phase 3: Verification queue and admin panel ✅
 
 **Built**
 - **Sign-in** (`/signin`): volunteers sign in with phone number + SMS code; panchayat admins with email + password, then a code from an authenticator app (Firebase TOTP 2FA). Admin accounts without a second factor are refused. Residents never sign in. In sample mode the page points to the role picker instead. Staff can sign out from Profile.
@@ -79,12 +79,12 @@
 - Playwright against the production build: 59 passed, 16 skipped (phone-only tests on other sizes).
   - `staff-layout`: all 13 staff screens open for a super admin with no horizontal scroll, in en/hi/mr/kok at 360/390/768/1024/1440px. Residents and village admins get a sign-in prompt instead of screens they may not use.
   - `admin-flow` (390px phone): an admin reaches Reports through the More sheet, marks a blocked road open and sees it in the audit log; dismisses spam after one confirmation; a volunteer's check changes the road status residents see. Repeated 4 times with no failures.
+- Firestore rules against the emulator (`npm run test:rules`, Java 25): 25 tests, 45 checks across residents, volunteers, village admins, super admins, viewers and profiles, all passing. As a check that the tests can fail, letting village admins change roles made the matching test fail.
 - Fixed during testing:
   - Admin actions could be lost if the page reloaded within 150 ms, because the snapshot save was delayed. User actions now save immediately.
   - Long Konkani button labels overflowed 360px phones. Action buttons now wrap.
 - The admin pages are left out of the offline precache, so residents do not download them. Precache is 6.6 MB, 275 files.
 
 **Left**
-- **Firestore rules tests have not run.** `tests/rules/firestore.test.ts` (25 tests, 45 checks, across residents, volunteers, village admins, super admins, viewers and profiles) needs the Firestore emulator, which needs Java 25 or newer. This machine has Java 1.8. Run with `npm run test:rules` once Java is updated.
 - Cloud Functions (`functions/`) typecheck but have not been deployed or run in the emulator.
 - Alert sending and escalation (FCM) are Phase 6; the rules screen only edits rules and shows the log.
