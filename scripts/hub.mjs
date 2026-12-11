@@ -80,7 +80,12 @@ async function api(req, res, url) {
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
-  if (url.pathname.startsWith("/hub/api/")) return api(req, res, url).catch(() => json(res, 500, { ok: false }));
+  if (url.pathname.startsWith("/hub/api/")) {
+    // Log calls from other devices, so a phone that cannot reach the hub is easy to spot.
+    const from = req.socket.remoteAddress ?? "";
+    if (!/^(::1|127\.|::ffff:127\.)/.test(from)) console.log(`${new Date().toLocaleTimeString()} ${req.method} ${url.pathname} from ${from}`);
+    return api(req, res, url).catch(() => json(res, 500, { ok: false }));
+  }
   let path = normalize(join(root, decodeURIComponent(url.pathname)));
   if (!path.startsWith(root)) return void res.writeHead(403).end();
   let status = 200;
