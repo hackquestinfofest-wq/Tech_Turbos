@@ -136,7 +136,7 @@
     "summaryOpen": "All roads open",
     "showAlternates": "Show alternate roads",
     "nearestIssues": "Nearest problems",
-    "reportRoad": "Report a road",
+    "reportRoad": "Report incident",
     "seeMap": "See map"
   },
   "map": {
@@ -151,7 +151,7 @@
     "loading": "Loading map"
   },
   "report": {
-    "title": "Report a road",
+    "title": "Report incident",
     "step": "Step {current} of {total}",
     "step1Title": "Which road?",
     "searchLabel": "Search road name",
@@ -172,7 +172,7 @@
     "noteLabel": "Anything else? (optional)",
     "submit": "Send report",
     "success": "Thank you. Your report is saved and will be shared when we connect.",
-    "reportAnother": "Report another road",
+    "reportAnother": "Report another incident",
     "yourReports": "Your reports",
     "chosenRoad": "Road: {road}"
   },
