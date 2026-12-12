@@ -1,0 +1,123 @@
+1
+00:00:00,900 --> 00:00:06,483
+July 23rd, 2021. The Ragada river rises in Sattari,
+
+2
+00:00:06,483 --> 00:00:07,022
+Goa.
+
+3
+00:00:07,222 --> 00:00:10,218
+By morning, the Paikul bridge is gone.
+
+4
+00:00:10,418 --> 00:00:12,719
+The villages of Guleli are cut off from the
+
+5
+00:00:12,719 --> 00:00:13,495
+mainland.
+
+6
+00:00:13,695 --> 00:00:16,109
+No mobile signal. No internet.
+
+7
+00:00:16,109 --> 00:00:18,370
+Just water on every road.
+
+8
+00:00:18,570 --> 00:00:21,542
+And nobody can tell which road still leads out.
+
+9
+00:00:22,292 --> 00:00:26,306
+SaarthiLink. Help that works with no signal at all.
+
+10
+00:00:27,056 --> 00:00:30,531
+Stuck? Hold the SOS button for three seconds.
+
+11
+00:00:30,731 --> 00:00:33,150
+The phone takes its position from NavIC,
+
+12
+00:00:33,150 --> 00:00:35,453
+India's own satellite navigation.
+
+13
+00:00:35,653 --> 00:00:39,270
+Position, people and injuries fit in under two hundred
+
+14
+00:00:39,270 --> 00:00:39,922
+bytes.
+
+15
+00:00:40,122 --> 00:00:42,715
+It leaves by the first link that works:
+
+16
+00:00:42,715 --> 00:00:45,641
+satellite, LoRa radio, or the next phone.
+
+17
+00:00:45,841 --> 00:00:48,524
+A paired messenger like ZOLEO carries it over the
+
+18
+00:00:48,524 --> 00:00:50,279
+Iridium satellite network.
+
+19
+00:00:51,029 --> 00:00:52,420
+In the control room,
+
+20
+00:00:52,420 --> 00:00:55,540
+every SOS appears, the most urgent first.
+
+21
+00:00:55,740 --> 00:00:58,260
+The team answers with three safe places,
+
+22
+00:00:58,260 --> 00:00:59,656
+in just a few bytes.
+
+23
+00:00:59,856 --> 00:01:02,120
+The phone draws the roads itself,
+
+24
+00:01:02,120 --> 00:01:04,633
+on a map of all Goa stored offline.
+
+25
+00:01:04,833 --> 00:01:07,008
+Every route avoids the danger zones,
+
+26
+00:01:07,008 --> 00:01:09,215
+and guidance calls out each turn.
+
+27
+00:01:09,415 --> 00:01:11,390
+NavIC also broadcasts alerts,
+
+28
+00:01:11,390 --> 00:01:14,485
+the way ISRO already warns fishermen at sea.
+
+29
+00:01:15,235 --> 00:01:17,170
+No tower. No internet.
+
+30
+00:01:17,170 --> 00:01:18,786
+Still a way out.
+
+31
+00:01:18,986 --> 00:01:22,452
+SaarthiLink. Ready before the next monsoon.
