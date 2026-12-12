@@ -26,6 +26,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // The app has its own text-size button; the phone's font scale on top of it pushed buttons into each other.
+        bridge.getWebView().getSettings().setTextZoom(100);
         // The phone's back button goes back a page; it closes the app only on the first page.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

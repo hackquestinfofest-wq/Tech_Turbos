@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <TopAppBar />
-          <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-3 pt-2 pb-32 outline-none md:px-6 md:pt-2 md:pb-10">
+          <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-3 pt-2 pb-[calc(8rem+env(safe-area-inset-bottom))] outline-none md:px-6 md:pt-2 md:pb-10">
             {children}
           </main>
         </div>

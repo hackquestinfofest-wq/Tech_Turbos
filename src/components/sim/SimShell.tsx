@@ -83,7 +83,7 @@ export function SimShell({ children }: { children: React.ReactNode }) {
         </div>
         </div>
       </header>
-      <main id="main" tabIndex={-1} className={cn("mx-auto flex w-full flex-1 flex-col gap-4 px-3 pt-3 outline-none", control ? "max-w-[1400px] pb-6" : "max-w-[640px] pb-28")}>
+      <main id="main" tabIndex={-1} className={cn("mx-auto flex w-full flex-1 flex-col gap-4 px-3 pt-3 outline-none", control ? "max-w-[1400px] pb-6" : "max-w-[640px] pb-[calc(7.5rem+env(safe-area-inset-bottom))]")}>
         {children}
       </main>
       {!control && (
